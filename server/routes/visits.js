@@ -88,15 +88,12 @@ function normalizePaymentInput({ amount, payment_date, notes }) {
     };
 }
 
-// Rows the payment routes may touch: scoped to the patient when mounted under /patients/:id.
+// A visit can only be read or changed through the patient it belongs to.
 async function lockVisit(db, req) {
-    const values = [req.params.visitId];
-    let sql = 'SELECT id, patient_id, cost, payment_status FROM visits WHERE id = $1';
-    if (req.params.id) {
-        values.push(req.params.id);
-        sql += ' AND patient_id = $2';
-    }
-    const result = await db.query(`${sql} FOR UPDATE`, values);
+    const result = await db.query(
+        'SELECT id, patient_id, cost, payment_status FROM visits WHERE id = $1 AND patient_id = $2 FOR UPDATE',
+        [req.params.visitId, req.params.id]
+    );
     return result.rows[0] || null;
 }
 
@@ -268,7 +265,7 @@ router.post('/', verifyToken, async (req, res) => {
     }
 });
 
-// PUT /api/visits/:id
+// PUT /api/patients/:id/visits/:visitId
 // Payment status follows the payment ledger; only "insurance" can be set directly here.
 router.put('/:visitId', verifyToken, async (req, res) => {
     const {
@@ -325,12 +322,12 @@ router.put('/:visitId', verifyToken, async (req, res) => {
     }
 });
 
-// DELETE /api/visits/:id
+// DELETE /api/patients/:id/visits/:visitId
 router.delete('/:visitId', verifyToken, async (req, res) => {
     try {
         const result = await pool.query(
-            'DELETE FROM visits WHERE id=$1 RETURNING id',
-            [req.params.visitId]
+            'DELETE FROM visits WHERE id=$1 AND patient_id=$2 RETURNING id',
+            [req.params.visitId, req.params.id]
         );
         if (result.rows.length === 0) return res.status(404).json({ error: 'Visit not found' });
         res.json({ message: 'Visit deleted successfully' });

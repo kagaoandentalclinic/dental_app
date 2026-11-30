@@ -11,6 +11,7 @@ import { useAuth } from '../context/AuthContext';
 import { formatDate } from '../utils/helpers';
 import { useToast } from '../components/Toast';
 import ConfirmDialog from '../components/ConfirmDialog';
+import DialogOverlay from '../components/DialogOverlay';
 
 const ALL_TABS = [
     { key: 'account', label: 'Account', icon: User },
@@ -461,7 +462,7 @@ function UserModal({ user, currentAdminId, onClose, onSaved }) {
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/50">
+        <DialogOverlay label={isEdit ? 'Edit staff member' : 'Add staff member'} onClose={onClose} className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/50">
             <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -569,7 +570,7 @@ function UserModal({ user, currentAdminId, onClose, onSaved }) {
                     </div>
                 </form>
             </motion.div>
-        </div>
+        </DialogOverlay>
     );
 }
 

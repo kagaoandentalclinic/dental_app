@@ -4,6 +4,7 @@ import client from '../../api/client';
 import { useToast } from '../../components/Toast';
 import ConfirmDialog from '../../components/ConfirmDialog';
 import LoadingSpinner from '../../components/LoadingSpinner';
+import DialogOverlay from '../../components/DialogOverlay';
 
 const TYPE_LABELS = {
     before: 'Before',
@@ -274,7 +275,7 @@ export default function PhotosTab({ patient }) {
 
             {/* Camera modal */}
             {cameraOpen && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
+                <DialogOverlay label="Take photo" onClose={closeCamera} className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
                     <div className="bg-white rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl">
                         <div className="flex items-center justify-between px-5 py-4 border-b border-border">
                             <h3 className="font-semibold text-text-primary">Take Photo</h3>
@@ -306,12 +307,12 @@ export default function PhotosTab({ patient }) {
                             )}
                         </div>
                     </div>
-                </div>
+                </DialogOverlay>
             )}
 
             {/* Save form modal */}
             {saveFormOpen && capturedImage && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
+                <DialogOverlay label="Save photo" onClose={() => { setSaveFormOpen(false); setCapturedImage(null); }} className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
                     <div className="bg-white rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl">
                         <div className="flex items-center justify-between px-5 py-4 border-b border-border">
                             <h3 className="font-semibold text-text-primary">Save Photo</h3>
@@ -377,12 +378,12 @@ export default function PhotosTab({ patient }) {
                             </div>
                         </div>
                     </div>
-                </div>
+                </DialogOverlay>
             )}
 
             {/* Lightbox */}
             {lightboxPhoto && (
-                <div
+                <DialogOverlay label="Photo preview" onClose={() => setLightboxPhoto(null)}
                     className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
                     onClick={() => setLightboxPhoto(null)}
                 >
@@ -412,7 +413,7 @@ export default function PhotosTab({ patient }) {
                             {lightboxPhoto.notes && <p className="opacity-70 italic">{lightboxPhoto.notes}</p>}
                         </div>
                     </div>
-                </div>
+                </DialogOverlay>
             )}
 
             {/* Delete confirm */}

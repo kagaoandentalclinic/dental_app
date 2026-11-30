@@ -8,6 +8,7 @@ import { useToast } from '../../components/Toast';
 import { TOOTH_STATUSES, TOOTH_STATUS_MAP } from '../../utils/constants';
 import ToothStatusModal from './ToothStatusModal';
 import ConfirmDialog from '../../components/ConfirmDialog';
+import DialogOverlay from '../../components/DialogOverlay';
 
 const STANDARD_TOOTH_NUMBERS = Array.from({ length: 32 }, (_, index) => index + 1);
 const NOTATION_OPTIONS = ['Universal', 'FDI', 'Palmer'];
@@ -428,7 +429,7 @@ export default function DentalChartTab({ patient }) {
 
             {/* Add Extra Tooth modal */}
             {addExtraOpen && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+                <DialogOverlay label="Add extra tooth" onClose={() => setAddExtraOpen(false)} className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
                     <div className="bg-white rounded-2xl w-full max-w-sm shadow-2xl">
                         <div className="flex items-center justify-between px-5 py-4 border-b border-border">
                             <h3 className="font-semibold text-text-primary">Add Extra Tooth</h3>
@@ -463,7 +464,7 @@ export default function DentalChartTab({ patient }) {
                             </div>
                         </div>
                     </div>
-                </div>
+                </DialogOverlay>
             )}
 
             {/* Tooth status modal */}

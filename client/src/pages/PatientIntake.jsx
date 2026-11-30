@@ -8,6 +8,7 @@ import {
 import axios from 'axios';
 import { BasicInfoSection, ContactSection, InsuranceSection, PreferencesSection, Section } from '../features/patient-form/PatientFormFields';
 import { buildPatientPayload, createPatientFormState, validatePatientForm } from '../features/patient-form/utils';
+import DialogOverlay from '../components/DialogOverlay';
 
 const API_BASE = import.meta.env.VITE_API_URL || '/api';
 const api = axios.create({ baseURL: API_BASE });
@@ -476,7 +477,7 @@ export default function PatientIntake() {
             </div>
 
             {cameraOpen && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
+                <DialogOverlay label="Take your photo" onClose={() => { stopCamera(); setCameraOpen(false); setCameraError(''); }} className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
                     <div className="bg-white rounded-2xl w-full max-w-sm overflow-hidden shadow-2xl">
                         <div className="flex items-center justify-between px-5 py-4 border-b border-border">
                             <h3 className="font-semibold text-text-primary">Take Your Photo</h3>
@@ -513,7 +514,7 @@ export default function PatientIntake() {
                             )}
                         </div>
                     </div>
-                </div>
+                </DialogOverlay>
             )}
         </div>
     );

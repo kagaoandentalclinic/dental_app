@@ -1,9 +1,12 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useId, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
+import useDialogFocus from './useDialogFocus';
 
 export default function Modal({ isOpen, onClose, title, children, size = 'md', footer }) {
     const overlayRef = useRef(null);
+    const dialogRef = useRef(null);
+    const titleId = useId();
 
     useEffect(() => {
         if (isOpen) document.body.style.overflow = 'hidden';
@@ -11,11 +14,8 @@ export default function Modal({ isOpen, onClose, title, children, size = 'md', f
         return () => { document.body.style.overflow = ''; };
     }, [isOpen]);
 
-    useEffect(() => {
-        const handler = (e) => { if (e.key === 'Escape') onClose(); };
-        if (isOpen) window.addEventListener('keydown', handler);
-        return () => window.removeEventListener('keydown', handler);
-    }, [isOpen, onClose]);
+    // Escape to close, Tab kept inside, focus returned to the opener.
+    useDialogFocus(isOpen, dialogRef, onClose);
 
     const sizeClasses = {
         sm: 'max-w-md',
@@ -36,8 +36,14 @@ export default function Modal({ isOpen, onClose, title, children, size = 'md', f
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         onClick={onClose}
+                        aria-hidden="true"
                     />
                     <motion.div
+                        ref={dialogRef}
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby={titleId}
+                        tabIndex={-1}
                         className={`relative bg-white rounded-t-2xl sm:rounded-2xl shadow-modal w-full ${sizeClasses[size] || sizeClasses.md} max-h-[92dvh] sm:max-h-[90vh] flex flex-col z-10`}
                         initial={{ opacity: 0, scale: 0.92, y: 16 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -46,14 +52,14 @@ export default function Modal({ isOpen, onClose, title, children, size = 'md', f
                     >
                         {/* Header */}
                         <div className="flex items-center justify-between gap-3 px-4 sm:px-6 py-4 border-b border-border shrink-0">
-                            <h2 className="text-base sm:text-lg font-semibold text-text-primary truncate">{title}</h2>
-                            <button onClick={onClose} className="btn-icon">
-                                <X className="w-5 h-5" />
+                            <h2 id={titleId} className="text-base sm:text-lg font-semibold text-text-primary truncate">{title}</h2>
+                            <button type="button" onClick={onClose} className="btn-icon" aria-label="Close dialog">
+                                <X className="w-5 h-5" aria-hidden="true" />
                             </button>
                         </div>
 
                         {/* Body */}
-                        <div className="overflow-y-auto flex-1 p-4 sm:p-6">
+                        <div className="overflow-y-auto flex-1 p-4 sm:p-6" data-dialog-body>
                             {children}
                         </div>
 

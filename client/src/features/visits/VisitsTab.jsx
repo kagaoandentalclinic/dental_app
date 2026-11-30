@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, Pencil, Trash2, Calendar, User, RefreshCw, Printer, Receipt, FileText, CheckCircle, Smile, Wallet } from 'lucide-react';
 
 import client from '../../api/client';
@@ -11,6 +11,7 @@ import Modal from '../../components/Modal';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import EmptyState from '../../components/EmptyState';
 import ConfirmDialog from '../../components/ConfirmDialog';
+import Collapse from '../../components/Collapse';
 import {
     printVisitReceipt,
     printPrescription,
@@ -412,7 +413,7 @@ function VisitForm({ patientId, visit, orthoCase, onSave, onClose }) {
                     </p>
                 )}
             </div>
-            {orthoAvailable && (
+            <Collapse open={orthoAvailable}>
                 <div className="rounded-xl border border-purple-200 bg-purple-50/60 px-3 py-3 space-y-3">
                     <label className="flex items-start gap-2 text-sm text-text-primary">
                         <input
@@ -465,7 +466,7 @@ function VisitForm({ patientId, visit, orthoCase, onSave, onClose }) {
                         </div>
                     )}
                 </div>
-            )}
+            </Collapse>
             {!isEdit && hasBraces && !orthoAvailable && (
                 <p className="text-xs text-text-secondary">
                     {orthoCase
@@ -563,7 +564,7 @@ function VisitForm({ patientId, visit, orthoCase, onSave, onClose }) {
                     </p>
                 </div>
             )}
-            {!isEdit && form.payment_status === 'partial' && (
+            <Collapse open={!isEdit && form.payment_status === 'partial'}>
                 <div>
                     <label className="form-label">Partial Amount Paid (PHP)</label>
                     <input
@@ -595,7 +596,7 @@ function VisitForm({ patientId, visit, orthoCase, onSave, onClose }) {
                         </div>
                     </div>
                 </div>
-            )}
+            </Collapse>
             </>)}
             <div>
                 <label className="form-label">{orthoMode ? 'Next Adjustment Date' : 'Next Appointment'}</label>
@@ -748,11 +749,20 @@ function FinancialSummary({ visits, orthoCase }) {
 function PaymentLedger({ visit, onPrint, onEdit, onDelete }) {
     if (!visit.payments || visit.payments.length === 0) return null;
     return (
-        <div className="mt-3 rounded-xl border border-slate-200 divide-y divide-slate-100">
+        <div className="mt-3 rounded-xl border border-slate-200 divide-y divide-slate-100 overflow-hidden">
+            <AnimatePresence initial={false}>
             {visit.payments.map((payment, index) => {
                 const balance = toAmount(payment.balance_after);
                 return (
-                    <div key={payment.id} className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-3 px-3 py-2 text-xs">
+                    <motion.div
+                        key={payment.id}
+                        layout
+                        initial={{ opacity: 0, backgroundColor: 'rgba(16,185,129,0.12)' }}
+                        animate={{ opacity: 1, backgroundColor: 'rgba(16,185,129,0)' }}
+                        exit={{ opacity: 0, height: 0, transition: { duration: 0.18 } }}
+                        transition={{ duration: 0.6, layout: { duration: 0.25 } }}
+                        className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-3 px-3 py-2 text-xs"
+                    >
                         <div className="flex flex-wrap items-center gap-2 min-w-0">
                             <span className="text-text-secondary">#{index + 1}</span>
                             <span className="font-medium text-text-primary">{formatDate(payment.payment_date)}</span>
@@ -782,9 +792,10 @@ function PaymentLedger({ visit, onPrint, onEdit, onDelete }) {
                                 </button>
                             </div>
                         </div>
-                    </div>
+                    </motion.div>
                 );
             })}
+            </AnimatePresence>
         </div>
     );
 }
@@ -794,9 +805,11 @@ function OrthoVisitCard({ entry, index, onPrintReceipt }) {
     const balance = toAmount(entry.balance_after);
     return (
         <motion.div
+            layout
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: index * 0.04 }}
+            exit={{ opacity: 0, x: -16, transition: { duration: 0.18 } }}
+            transition={{ delay: index * 0.04, layout: { duration: 0.25 } }}
             className="card border-l-4 border-l-purple-400"
         >
             <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
@@ -848,6 +861,7 @@ export default function VisitsTab({ patient }) {
     const [orthoEntries, setOrthoEntries] = useState([]);
     const [orthoCase, setOrthoCase] = useState(null);
     const [loading, setLoading] = useState(true);
+    const [hasLoaded, setHasLoaded] = useState(false);
     const [modalOpen, setModalOpen] = useState(false);
     const [editVisit, setEditVisit] = useState(null);
     const [deleteVisit, setDeleteVisit] = useState(null);
@@ -866,6 +880,7 @@ export default function VisitsTab({ patient }) {
         } catch {
             toast.error('Failed to load visits');
         } finally {
+            setHasLoaded(true);
             setLoading(false);
         }
     }, [patient.id]);
@@ -978,7 +993,7 @@ export default function VisitsTab({ patient }) {
                     <button className="btn-ghost text-xs" onClick={fetchVisits} disabled={loading}>
                         <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
                     </button>
-                    {!loading && (visits.length > 0 || orthoCase) && (
+                    {hasLoaded && (visits.length > 0 || orthoCase) && (
                         <button className="btn-secondary text-sm" onClick={handlePrintStatement} title="Print statement of account">
                             <Printer className="w-4 h-4" /> Statement
                         </button>
@@ -991,9 +1006,10 @@ export default function VisitsTab({ patient }) {
                 </div>
             </div>
 
-            {!loading && <FinancialSummary visits={visits} orthoCase={orthoCase} />}
+            {hasLoaded && <FinancialSummary visits={visits} orthoCase={orthoCase} />}
 
-            {loading ? (
+            {/* Spinner only on first load; refreshes keep the list so changes can animate in place. */}
+            {!hasLoaded ? (
                 <div className="flex justify-center py-12"><LoadingSpinner size="lg" /></div>
             ) : timeline.length === 0 ? (
                 <EmptyState
@@ -1008,6 +1024,7 @@ export default function VisitsTab({ patient }) {
                 />
             ) : (
                 <div className="space-y-3">
+                    <AnimatePresence initial={false}>
                     {timeline.map((item, i) => {
                         if (item.kind === 'ortho') {
                             return (
@@ -1026,9 +1043,11 @@ export default function VisitsTab({ patient }) {
                         return (
                             <motion.div
                                 key={v.id}
+                                layout
                                 initial={{ opacity: 0, y: 8 }}
                                 animate={{ opacity: 1, y: 0 }}
-                                transition={{ delay: i * 0.04 }}
+                                exit={{ opacity: 0, x: -16, transition: { duration: 0.18 } }}
+                                transition={{ delay: i * 0.04, layout: { duration: 0.25 } }}
                                 className="card"
                             >
                                 <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
@@ -1096,8 +1115,15 @@ export default function VisitsTab({ patient }) {
                                             >
                                                 <Printer className="w-4 h-4" />
                                             </button>
+                                            <AnimatePresence>
                                             {printMenu === v.id && (
-                                                <div className="absolute right-0 top-8 z-20 bg-white border border-border rounded-xl shadow-lg py-1 w-44"
+                                                <motion.div
+                                                    initial={{ opacity: 0, y: -4, scale: 0.96 }}
+                                                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                                                    exit={{ opacity: 0, y: -4, scale: 0.96 }}
+                                                    transition={{ duration: 0.14, ease: 'easeOut' }}
+                                                    style={{ transformOrigin: 'top right' }}
+                                                    className="absolute right-0 top-8 z-20 bg-white border border-border rounded-xl shadow-lg py-1 w-44"
                                                     onMouseLeave={() => setPrintMenu(null)}>
                                                     <button
                                                         className="w-full flex items-center gap-2 px-3 py-2 text-sm hover:bg-bg text-text-primary"
@@ -1113,8 +1139,9 @@ export default function VisitsTab({ patient }) {
                                                         <FileText className="w-4 h-4 text-text-secondary" />
                                                         Print Prescription
                                                     </button>
-                                                </div>
+                                                </motion.div>
                                             )}
+                                            </AnimatePresence>
                                         </div>
                                         <button className="btn-icon" onClick={() => openEdit(v)}>
                                             <Pencil className="w-4 h-4" />
@@ -1136,6 +1163,7 @@ export default function VisitsTab({ patient }) {
                             </motion.div>
                         );
                     })}
+                    </AnimatePresence>
                 </div>
             )}
 

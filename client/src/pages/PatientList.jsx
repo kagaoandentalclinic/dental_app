@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { Search, UserPlus, Eye, Pencil, ChevronUp, ChevronDown, ChevronLeft, ChevronRight, Users } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Search, UserPlus, Eye, Pencil, ChevronUp, ChevronDown, ChevronLeft, ChevronRight, Users, CalendarDays, X } from 'lucide-react';
 import client from '../api/client';
 import { formatName, calcAge, formatDate, debounce } from '../utils/helpers';
 import EmptyState from '../components/EmptyState';
@@ -144,16 +144,60 @@ export default function PatientList() {
                 </Link>
             </div>
 
-            {/* Search */}
-            <div className="relative w-full">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary" />
-                <input
-                    type="text"
-                    placeholder="Search by name, phone, email..."
-                    className="form-input pl-10"
-                    value={search}
-                    onChange={e => { setSearch(e.target.value); setPage(1); }}
-                />
+            {/* Filters: search + visit date */}
+            <div className="space-y-2">
+                <div className="flex flex-col sm:flex-row gap-3">
+                    <div className="relative flex-1 min-w-0">
+                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary" />
+                        <input
+                            type="text"
+                            placeholder="Search by name, phone, email..."
+                            aria-label="Search patients"
+                            className="form-input pl-10"
+                            value={search}
+                            onChange={e => { setSearch(e.target.value); setPage(1); }}
+                        />
+                    </div>
+                    <div className="relative sm:w-56 shrink-0">
+                        <CalendarDays className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary pointer-events-none" />
+                        <input
+                            type="date"
+                            aria-label="Filter by visit date"
+                            title="Show patients who had a visit on this date"
+                            className={`form-input pl-10 ${hasVisitDateFilter ? 'border-primary ring-2 ring-primary/15' : ''}`}
+                            value={visitDate}
+                            onChange={e => {
+                                setVisitDate(e.target.value);
+                                setPage(1);
+                            }}
+                        />
+                    </div>
+                </div>
+                <AnimatePresence initial={false}>
+                    {hasVisitDateFilter && (
+                        <motion.div
+                            key="visit-date-chip"
+                            initial={{ opacity: 0, y: -4 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -4 }}
+                            transition={{ duration: 0.16 }}
+                            className="flex items-center gap-2 text-sm"
+                        >
+                            <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 font-medium text-primary">
+                                <CalendarDays className="w-3.5 h-3.5" />
+                                Visits on {formatDate(`${visitDate}T00:00:00`)}
+                                <button
+                                    type="button"
+                                    onClick={clearVisitDateFilter}
+                                    aria-label="Clear visit date filter"
+                                    className="ml-0.5 -mr-1 rounded-full p-0.5 hover:bg-primary/15"
+                                >
+                                    <X className="w-3.5 h-3.5" />
+                                </button>
+                            </span>
+                        </motion.div>
+                    )}
+                </AnimatePresence>
             </div>
 
             {/* Table */}
@@ -196,29 +240,7 @@ export default function PatientList() {
                                         Registered <SortIcon col="created_at" />
                                     </span>
                                 </th>
-                                <th className="hidden sm:table-cell whitespace-nowrap align-top">
-                                    <div className="flex flex-col gap-2 min-w-[10rem]">
-                                        <span>Last Visit</span>
-                                        <input
-                                            type="date"
-                                            className="form-input text-xs min-w-0"
-                                            value={visitDate}
-                                            onChange={e => {
-                                                setVisitDate(e.target.value);
-                                                setPage(1);
-                                            }}
-                                        />
-                                        {hasVisitDateFilter && (
-                                            <button
-                                                type="button"
-                                                onClick={clearVisitDateFilter}
-                                                className="text-[11px] font-medium text-primary hover:text-primary-light text-left"
-                                            >
-                                                Clear date
-                                            </button>
-                                        )}
-                                    </div>
-                                </th>
+                                <th className="hidden sm:table-cell whitespace-nowrap">Last Visit</th>
                                 <th className="whitespace-nowrap">Issues</th>
                                 <th className="whitespace-nowrap">Actions</th>
                             </tr>

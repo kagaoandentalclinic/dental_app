@@ -207,6 +207,8 @@ export default function DentalChartTab({ patient }) {
     const healthy = allTeeth.filter(t => t.status === 'healthy').length;
     const issues = allTeeth.filter(t => ISSUE_STATUS_VALUES.has(t.status)).length;
     const hasChanges = Object.keys(changes).length > 0;
+    // Text list of every non-healthy tooth, so the chart never relies on colour alone.
+    const chartedTeeth = standardTeeth.filter(tooth => tooth.status && tooth.status !== 'healthy');
     const isMobile = viewportMode === 'mobile';
     const isTablet = viewportMode === 'tablet';
     const odontogramLayout = isMobile ? 'square' : 'circle';
@@ -289,8 +291,8 @@ export default function DentalChartTab({ patient }) {
                                 <option key={option} value={option}>{option} Notation</option>
                             ))}
                         </select>
-                        <button className="btn-ghost text-xs" onClick={fetchChart} disabled={loading}>
-                            <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
+                        <button aria-label="Refresh" className="btn-ghost text-xs" onClick={fetchChart} disabled={loading}>
+                            <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" />
                         </button>
                         <button
                             className={`btn-primary text-sm flex-1 sm:flex-none ${!hasChanges ? 'opacity-50 cursor-not-allowed' : ''}`}
@@ -339,6 +341,47 @@ export default function DentalChartTab({ patient }) {
                             <p className="text-xs text-text-secondary mt-3 text-center">
                                 Healthy teeth use the default odontogram outline. Colored teeth indicate saved or unsaved chart conditions.
                             </p>
+                            <ul className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-2" aria-label="Chart legend">
+                                {TOOTH_STATUSES.filter(s => s.value !== 'healthy').map(s => (
+                                    <li key={s.value} className="inline-flex items-center gap-1.5 text-xs text-text-secondary">
+                                        <span
+                                            className="w-3 h-3 rounded-sm border"
+                                            style={{ backgroundColor: s.bg, borderColor: s.color }}
+                                            aria-hidden="true"
+                                        />
+                                        {s.label}
+                                    </li>
+                                ))}
+                            </ul>
+                            <div className="mt-5 border-t border-border/60 pt-4">
+                                <h4 className="text-sm font-semibold text-text-primary mb-2">
+                                    Charted conditions{chartedTeeth.length > 0 ? ` (${chartedTeeth.length})` : ''}
+                                </h4>
+                                {chartedTeeth.length === 0 ? (
+                                    <p className="text-sm text-text-secondary">All teeth are marked healthy. Select a tooth to record a condition.</p>
+                                ) : (
+                                    <ul className="flex flex-wrap gap-2">
+                                        {chartedTeeth.map(tooth => {
+                                            const cfg = TOOTH_STATUS_MAP[tooth.status] || TOOTH_STATUS_MAP.healthy;
+                                            return (
+                                                <li key={tooth.tooth_number}>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => setSelectedTooth({ number: tooth.tooth_number, tooth, isExtra: false })}
+                                                        className="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium min-h-[32px] transition-transform active:scale-95"
+                                                        style={{ backgroundColor: cfg.bg, borderColor: cfg.color, color: cfg.text }}
+                                                    >
+                                                        <span className="font-bold tabular-nums">#{getNotationLabel(tooth.tooth_number, notation)}</span>
+                                                        {cfg.label}
+                                                        {tooth.surface ? ` · ${tooth.surface}` : ''}
+                                                        {changes[tooth.tooth_number] ? ' (unsaved)' : ''}
+                                                    </button>
+                                                </li>
+                                            );
+                                        })}
+                                    </ul>
+                                )}
+                            </div>
                         </div>
                     </div>
                 )}
@@ -400,11 +443,11 @@ export default function DentalChartTab({ patient }) {
                                     style={{ backgroundColor: currentCfg.bg }}
                                     onClick={() => setSelectedTooth({ number: et.tooth_number, tooth: current, isExtra: true })}
                                 >
-                                    <button
+                                    <button aria-label="Remove extra tooth"
                                         className="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-red-100 text-red-700 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-200 z-10"
                                         onClick={(e) => { e.stopPropagation(); setDeleteExtraTarget(et); }}
                                     >
-                                        <Trash2 className="w-3 h-3" />
+                                        <Trash2 className="w-3 h-3" aria-hidden="true" />
                                     </button>
                                     <p className="text-xs font-bold text-text-secondary mb-1">#{et.tooth_number}</p>
                                     <p className="text-sm font-semibold text-text-primary leading-tight pr-5">{et.extra_label}</p>
@@ -433,8 +476,8 @@ export default function DentalChartTab({ patient }) {
                     <div className="bg-white rounded-2xl w-full max-w-sm shadow-2xl">
                         <div className="flex items-center justify-between px-5 py-4 border-b border-border">
                             <h3 className="font-semibold text-text-primary">Add Extra Tooth</h3>
-                            <button className="p-1 rounded-lg hover:bg-surface" onClick={() => setAddExtraOpen(false)}>
-                                <X className="w-5 h-5 text-text-secondary" />
+                            <button aria-label="Close" className="p-1 rounded-lg hover:bg-surface" onClick={() => setAddExtraOpen(false)}>
+                                <X className="w-5 h-5 text-text-secondary" aria-hidden="true" />
                             </button>
                         </div>
                         <div className="p-5 space-y-4">

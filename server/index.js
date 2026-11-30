@@ -66,7 +66,6 @@ const intakeRoutes = require('./routes/intake');
 const appointmentFormRoutes = require('./routes/appointmentForm');
 const kioskRoutes = require('./routes/kiosk');
 const portalRoutes = require('./routes/portal');
-const visitsRouter = require('./routes/visits');
 
 app.use('/api/auth', authRoutes);
 app.use('/api/patients', patientRoutes);
@@ -75,7 +74,6 @@ app.use('/api/patients/:id/visits', visitsRoutes);
 app.use('/api/patients/:id/medical-history', medicalHistoryRoutes);
 app.use('/api/patients/:id/orthodontics', orthodonticsRoutes);
 app.use('/api/patients/:id/photos', photosRoutes);
-app.use('/api/visits', visitsRouter);
 app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/settings', settingsRoutes);
 app.use('/api/appointments', appointmentsRoutes);

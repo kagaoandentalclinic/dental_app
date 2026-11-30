@@ -170,11 +170,18 @@ export default function PatientDetail() {
                     {TABS.map(t => (
                         <button
                             key={t.id}
-                            className={`tab flex items-center gap-2 whitespace-nowrap ${activeTab === t.id ? 'active' : ''}`}
+                            className={`tab relative flex items-center gap-2 whitespace-nowrap ${activeTab === t.id ? 'text-primary' : ''}`}
                             onClick={() => setTab(t.id)}
                         >
                             <t.icon className="w-4 h-4" />
                             {t.label}
+                            {activeTab === t.id && (
+                                <motion.span
+                                    layoutId="patient-tab-underline"
+                                    className="absolute left-0 right-0 -bottom-0.5 h-0.5 rounded-full bg-primary"
+                                    transition={{ type: 'spring', stiffness: 500, damping: 38 }}
+                                />
+                            )}
                         </button>
                     ))}
                 </div>

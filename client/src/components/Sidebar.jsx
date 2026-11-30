@@ -67,12 +67,20 @@ export default function Sidebar({ open, onClose }) {
                                 key={item.to}
                                 to={item.to}
                                 onClick={onClose}
-                                className={({ isActive: linkActive }) =>
-                                    `nav-item ${(linkActive || isActive) ? 'active' : ''}`
-                                }
+                                // A className function stops NavLink adding its own "active" class;
+                                // the highlight is the sliding element below instead.
+                                className={() => `nav-item relative ${isActive ? 'font-semibold' : ''}`}
                             >
-                                <item.icon className="w-5 h-5 shrink-0" />
-                                <span>{item.label}</span>
+                                {isActive && (
+                                    <motion.span
+                                        layoutId="sidebar-active"
+                                        className="absolute inset-0 rounded-xl bg-white/20"
+                                        style={{ boxShadow: 'inset 3px 0 0 rgba(255,255,255,0.85)' }}
+                                        transition={{ type: 'spring', stiffness: 500, damping: 38 }}
+                                    />
+                                )}
+                                <item.icon className="relative w-5 h-5 shrink-0" />
+                                <span className="relative">{item.label}</span>
                             </NavLink>
                         );
                     })}

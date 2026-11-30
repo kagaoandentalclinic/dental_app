@@ -22,7 +22,7 @@ export default function PortalLayout() {
                             <img src="/logo.png" alt="Kagaoan Dental Clinic" className="h-8 w-auto object-contain sm:h-10" />
                         </div>
                         <div className="min-w-0">
-                            <p className="truncate text-[11px] font-semibold uppercase tracking-[0.2em] text-emerald-100 sm:text-xs">Kagaoan Dental Clinic</p>
+                            <p className="truncate text-xs font-semibold uppercase tracking-[0.2em] text-emerald-100 sm:text-xs">Kagaoan Dental Clinic</p>
                             <h1 className="text-base font-bold text-white sm:text-lg">Patient Portal</h1>
                         </div>
                     </div>

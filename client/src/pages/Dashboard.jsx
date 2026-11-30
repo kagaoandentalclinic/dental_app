@@ -152,7 +152,7 @@ export default function Dashboard() {
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                 <div>
                     <h1 className="text-xl font-bold text-text-primary">Dashboard Overview</h1>
-                    <p className="text-sm text-slate-400 mt-0.5">
+                    <p className="text-sm text-slate-500 mt-0.5">
                         {new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
                     </p>
                 </div>
@@ -215,7 +215,7 @@ export default function Dashboard() {
                     <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100">
                         <div>
                             <h2 className="font-semibold text-text-primary">Recent Patients</h2>
-                            <p className="text-xs text-slate-400 mt-0.5">Latest registered patients</p>
+                            <p className="text-xs text-slate-500 mt-0.5">Latest registered patients</p>
                         </div>
                         <Link
                             to="/patients?sort=created_at&order=desc"
@@ -255,7 +255,7 @@ export default function Dashboard() {
                                             <td className="hidden sm:table-cell text-slate-500">{calcAge(p.date_of_birth)} yrs</td>
                                             <td className="hidden sm:table-cell text-slate-500 text-sm">
                                                 {p.last_visit ? formatDate(p.last_visit) : (
-                                                    <span className="text-slate-300 italic">No visits</span>
+                                                    <span className="text-slate-500 italic">No visits</span>
                                                 )}
                                             </td>
                                             <td>
@@ -277,7 +277,7 @@ export default function Dashboard() {
                                     ))
                                 ) : (
                                     <tr>
-                                        <td colSpan={5} className="py-12 text-center text-slate-400">
+                                        <td colSpan={5} className="py-12 text-center text-slate-500">
                                             <Users className="w-8 h-8 mx-auto mb-2 text-slate-200" />
                                             <p>No patients yet</p>
                                         </td>
@@ -293,11 +293,11 @@ export default function Dashboard() {
                     <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100">
                         <div className="flex items-center gap-2">
                             <div className="w-6 h-6 rounded-lg bg-red-50 flex items-center justify-center">
-                                <AlertTriangle className="w-3.5 h-3.5 text-red-500" />
+                                <AlertTriangle className="w-3.5 h-3.5 text-red-700" />
                             </div>
                             <div>
                                 <h2 className="font-semibold text-text-primary">Outstanding Balances</h2>
-                                <p className="text-xs text-slate-400 mt-0.5">Patients with unpaid visits</p>
+                                <p className="text-xs text-slate-500 mt-0.5">Patients with unpaid visits</p>
                             </div>
                         </div>
                         <Link
@@ -339,7 +339,7 @@ export default function Dashboard() {
                                                 </span>
                                             </td>
                                             <td>
-                                                <span className="font-semibold text-red-600">
+                                                <span className="font-semibold text-red-700">
                                                     {formatCurrency(parseFloat(p.outstanding_amount))}
                                                 </span>
                                             </td>
@@ -359,9 +359,9 @@ export default function Dashboard() {
                                     ))
                                 ) : (
                                     <tr>
-                                        <td colSpan={5} className="py-12 text-center text-slate-400">
+                                        <td colSpan={5} className="py-12 text-center text-slate-500">
                                             <div className="w-8 h-8 mx-auto mb-2 rounded-full bg-green-100 flex items-center justify-center">
-                                                <span className="text-green-500 text-lg">✓</span>
+                                                <span className="text-green-700 text-lg">✓</span>
                                             </div>
                                             <p>No outstanding balances</p>
                                         </td>

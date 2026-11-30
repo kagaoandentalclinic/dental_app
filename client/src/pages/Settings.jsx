@@ -11,6 +11,7 @@ import { useAuth } from '../context/AuthContext';
 import { formatDate } from '../utils/helpers';
 import { useToast } from '../components/Toast';
 import ConfirmDialog from '../components/ConfirmDialog';
+import DialogOverlay from '../components/DialogOverlay';
 
 const ALL_TABS = [
     { key: 'account', label: 'Account', icon: User },
@@ -221,7 +222,7 @@ function AccountTab() {
                         <p className="text-sm font-medium text-text-primary">
                             {admin?.full_name || 'Admin'}
                         </p>
-                        <p className="text-xs text-slate-400 capitalize mb-3">{admin?.role}</p>
+                        <p className="text-xs text-slate-500 capitalize mb-3">{admin?.role}</p>
 
                         <div className="flex flex-wrap items-center gap-2">
                             <button
@@ -260,7 +261,7 @@ function AccountTab() {
                                     type="button"
                                     onClick={handlePhotoRemove}
                                     disabled={photoLoading}
-                                    className="btn-ghost text-xs py-1.5 px-3 gap-1.5 text-red-500 hover:bg-red-50 hover:text-red-600"
+                                    className="btn-ghost text-xs py-1.5 px-3 gap-1.5 text-red-700 hover:bg-red-50 hover:text-red-700"
                                 >
                                     <Trash2 className="w-3.5 h-3.5" />
                                     Remove
@@ -268,7 +269,7 @@ function AccountTab() {
                             )}
                         </div>
 
-                        <p className="text-xs text-slate-400 mt-2">
+                        <p className="text-xs text-slate-500 mt-2">
                             JPG, PNG or WebP · Max 2 MB · Click on the photo to browse
                         </p>
                     </div>
@@ -461,7 +462,7 @@ function UserModal({ user, currentAdminId, onClose, onSaved }) {
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/50">
+        <DialogOverlay label={isEdit ? 'Edit staff member' : 'Add staff member'} onClose={onClose} className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/50">
             <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -472,8 +473,8 @@ function UserModal({ user, currentAdminId, onClose, onSaved }) {
                     <h2 className="font-semibold text-lg text-text-primary">
                         {isEdit ? 'Edit Staff Member' : 'Add Staff Member'}
                     </h2>
-                    <button onClick={onClose} className="btn-icon">
-                        <X className="w-4 h-4" />
+                    <button aria-label="Close" onClick={onClose} className="btn-icon">
+                        <X className="w-4 h-4" aria-hidden="true" />
                     </button>
                 </div>
                 <form onSubmit={handleSubmit} className="space-y-4">
@@ -569,7 +570,7 @@ function UserModal({ user, currentAdminId, onClose, onSaved }) {
                     </div>
                 </form>
             </motion.div>
-        </div>
+        </DialogOverlay>
     );
 }
 
@@ -725,7 +726,7 @@ function UsersTab() {
                                                         </button>
                                                         <button
                                                             onClick={() => setConfirmDelete(u)}
-                                                            className="btn-icon text-red-600 hover:text-red-700"
+                                                            className="btn-icon text-red-700 hover:text-red-700"
                                                             title="Delete"
                                                         >
                                                             <Trash2 className="w-4 h-4" />
@@ -809,7 +810,7 @@ function FormSettingsCard({
                         <input className="form-input flex-1 font-mono text-xs bg-surface cursor-default select-all"
                             value={formUrl || 'Save a slug below to generate the URL'} readOnly />
                         <button type="button" className="btn-secondary shrink-0 gap-1.5 w-full sm:w-auto" onClick={onCopy} disabled={!formUrl}>
-                            {copied ? <><Check className="w-4 h-4 text-green-600" />Copied</> : <><Copy className="w-4 h-4" />Copy</>}
+                            {copied ? <><Check className="w-4 h-4 text-green-700" />Copied</> : <><Copy className="w-4 h-4" />Copy</>}
                         </button>
                     </div>
                     <p className="text-xs text-text-secondary mt-1">
@@ -971,7 +972,7 @@ function KioskCard() {
                         <input className="form-input flex-1 font-mono text-xs bg-surface cursor-default select-all"
                             value={kioskUrl} readOnly />
                         <button type="button" className="btn-secondary shrink-0 gap-1.5 w-full sm:w-auto" onClick={copyUrl}>
-                            {copied === 'url' ? <><Check className="w-4 h-4 text-green-600" />Copied</> : <><Copy className="w-4 h-4" />Copy</>}
+                            {copied === 'url' ? <><Check className="w-4 h-4 text-green-700" />Copied</> : <><Copy className="w-4 h-4" />Copy</>}
                         </button>
                     </div>
                 </FieldGroup>
@@ -980,7 +981,7 @@ function KioskCard() {
                         <input className="form-input flex-1 font-mono text-sm bg-surface cursor-default select-all tracking-widest"
                             value={token || 'Generating…'} readOnly />
                         <button type="button" className="btn-secondary shrink-0 gap-1.5 w-full sm:w-auto" onClick={copyToken} disabled={!token}>
-                            {copied === 'token' ? <><Check className="w-4 h-4 text-green-600" />Copied</> : <><Copy className="w-4 h-4" />Copy</>}
+                            {copied === 'token' ? <><Check className="w-4 h-4 text-green-700" />Copied</> : <><Copy className="w-4 h-4" />Copy</>}
                         </button>
                     </div>
                     <p className="text-xs text-text-secondary mt-1">
@@ -1276,7 +1277,7 @@ function BackupTab() {
                 <div className="card space-y-4">
                     <div className="flex items-start gap-4">
                         <div className="w-10 h-10 rounded-xl bg-red-100 flex items-center justify-center shrink-0 mt-0.5">
-                            <Upload className="w-5 h-5 text-red-600" />
+                            <Upload className="w-5 h-5 text-red-700" />
                         </div>
                         <div>
                             <p className="font-semibold text-text-primary">Restore Backup</p>

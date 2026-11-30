@@ -5,6 +5,7 @@ import {
     Upload, RefreshCw, X, KeyRound, Tablet, LogOut,
 } from 'lucide-react';
 import axios from 'axios';
+import DialogOverlay from '../components/DialogOverlay';
 
 const API_BASE = import.meta.env.VITE_API_URL || '/api';
 const api = axios.create({ baseURL: API_BASE });
@@ -44,7 +45,7 @@ const Section = ({ title, icon: Icon, children }) => (
 const Field = ({ label, required, error, children }) => (
     <div>
         <label className="form-label">
-            {label}{required && <span className="text-red-500 ml-0.5">*</span>}
+            {label}{required && <span className="text-red-700 ml-0.5">*</span>}
         </label>
         {children}
         {error && <p className="form-error">{error}</p>}
@@ -378,7 +379,7 @@ export default function Kiosk() {
                             className="card text-center py-14 px-6">
                             <div className={`w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-5
                                             ${wasUpdated ? 'bg-blue-100' : 'bg-green-100'}`}>
-                                <CheckCircle className={`w-10 h-10 ${wasUpdated ? 'text-blue-600' : 'text-green-600'}`} />
+                                <CheckCircle className={`w-10 h-10 ${wasUpdated ? 'text-blue-600' : 'text-green-700'}`} />
                             </div>
                             <h2 className="font-display text-2xl font-bold text-text-primary mb-2">
                                 {wasUpdated ? `Welcome back, ${patientName}!` : `Thank you, ${patientName}!`}
@@ -407,7 +408,7 @@ export default function Kiosk() {
                             <div className="card bg-primary/5 border border-primary/20">
                                 <p className="text-sm text-text-primary">
                                     Welcome! Please fill in your information below. Fields marked with
-                                    <span className="text-red-500 font-bold mx-1">*</span> are required.
+                                    <span className="text-red-700 font-bold mx-1">*</span> are required.
                                 </p>
                             </div>
 
@@ -595,19 +596,19 @@ export default function Kiosk() {
 
             {/* Camera modal */}
             {cameraOpen && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
+                <DialogOverlay label="Take your photo" onClose={() => { stopCamera(); setCameraOpen(false); setCameraError(''); }} className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
                     <div className="bg-white rounded-2xl w-full max-w-sm overflow-hidden shadow-2xl">
                         <div className="flex items-center justify-between px-5 py-4 border-b border-border">
                             <h3 className="font-semibold text-text-primary">Take Your Photo</h3>
-                            <button type="button" className="p-1 rounded-lg hover:bg-surface transition-colors"
+                            <button aria-label="Close" type="button" className="p-1 rounded-lg hover:bg-surface transition-colors"
                                 onClick={() => { stopCamera(); setCameraOpen(false); setCameraError(''); }}>
-                                <X className="w-5 h-5 text-text-secondary" />
+                                <X className="w-5 h-5 text-text-secondary" aria-hidden="true" />
                             </button>
                         </div>
                         <div className="p-5">
                             {cameraError ? (
                                 <div className="text-center py-6 space-y-4">
-                                    <p className="text-sm text-red-500">{cameraError}</p>
+                                    <p className="text-sm text-red-700">{cameraError}</p>
                                     <button type="button" className="btn-secondary"
                                         onClick={() => { setCameraOpen(false); setCameraError(''); fileInputRef.current?.click(); }}>
                                         <Upload className="w-4 h-4" /> Upload a Photo Instead
@@ -627,7 +628,7 @@ export default function Kiosk() {
                             )}
                         </div>
                     </div>
-                </div>
+                </DialogOverlay>
             )}
         </div>
     );

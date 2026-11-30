@@ -18,7 +18,7 @@ export function Field({ label, required = false, error, children }) {
         <div>
             <label className="form-label">
                 {label}
-                {required && <span className="text-red-500 ml-0.5">*</span>}
+                {required && <span className="text-red-700 ml-0.5">*</span>}
             </label>
             {children}
             {error && <p className="form-error">{error}</p>}

@@ -152,7 +152,7 @@ function PaymentModal({ patientId, orthoCase, onSave, onClose }) {
             <div className="bg-bg rounded-xl p-4 space-y-2 text-sm">
                 <div className="flex justify-between"><span className="text-text-secondary">Total Cost:</span><span className="font-semibold">{formatCurrency(orthoCase.total_cost)}</span></div>
                 <div className="flex justify-between"><span className="text-text-secondary">Downpayment:</span><span className="font-semibold text-primary">{formatCurrency(orthoCase.downpayment)}</span></div>
-                <div className="flex justify-between"><span className="text-text-secondary">Paid to Date:</span><span className="font-semibold text-green-600">{formatCurrency(totalPaid)}</span></div>
+                <div className="flex justify-between"><span className="text-text-secondary">Paid to Date:</span><span className="font-semibold text-green-700">{formatCurrency(totalPaid)}</span></div>
                 <div className="flex justify-between"><span className="text-text-secondary">Remaining Balance:</span><span className="font-semibold">{formatCurrency(remaining)}</span></div>
             </div>
             <div>
@@ -413,7 +413,7 @@ export default function OrthodonticsTab({ patient }) {
                             {orthoCase.actual_end_date && (
                                 <div>
                                     <p className="text-xs text-text-secondary uppercase tracking-wide">Actual End</p>
-                                    <p className="font-medium text-green-600">{formatDate(orthoCase.actual_end_date)}</p>
+                                    <p className="font-medium text-green-700">{formatDate(orthoCase.actual_end_date)}</p>
                                 </div>
                             )}
                         </div>
@@ -440,8 +440,8 @@ export default function OrthodonticsTab({ patient }) {
                     {[
                         { label: 'Total Cost', value: formatCurrency(totalCost), color: 'text-text-primary' },
                         { label: 'Downpayment', value: formatCurrency(orthoCase.downpayment), color: 'text-primary' },
-                        { label: 'Total Paid', value: formatCurrency(totalPaid), color: 'text-green-600' },
-                        { label: 'Remaining', value: formatCurrency(remaining), color: remaining > 0 ? 'text-red-500' : 'text-green-600' },
+                        { label: 'Total Paid', value: formatCurrency(totalPaid), color: 'text-green-700' },
+                        { label: 'Remaining', value: formatCurrency(remaining), color: remaining > 0 ? 'text-red-700' : 'text-green-700' },
                     ].map(item => (
                         <div key={item.label} className="bg-bg rounded-xl p-3 text-center">
                             <p className="text-xs text-text-secondary mb-1">{item.label}</p>
@@ -462,7 +462,7 @@ export default function OrthodonticsTab({ patient }) {
                         />
                     </div>
                     {remaining === 0 && totalCost > 0 && (
-                        <p className="text-xs text-green-600 font-medium mt-1">✓ Fully paid</p>
+                        <p className="text-xs text-green-700 font-medium mt-1">✓ Fully paid</p>
                     )}
                 </div>
             </motion.div>
@@ -497,7 +497,7 @@ export default function OrthodonticsTab({ patient }) {
                                             </span>
                                             <span className="ml-2 text-xs bg-primary/10 text-primary px-1.5 py-0.5 rounded font-medium">Downpayment</span>
                                         </td>
-                                        <td className="py-2 pr-4 text-right font-semibold text-green-600">
+                                        <td className="py-2 pr-4 text-right font-semibold text-green-700">
                                             {formatCurrency(orthoCase.downpayment)}
                                         </td>
                                         <td className="py-2 pr-4 text-right text-text-primary">
@@ -534,14 +534,14 @@ export default function OrthodonticsTab({ patient }) {
                                             </td>
                                             <td className="py-2 pr-4 text-right">
                                                 {paid > 0
-                                                    ? <span className="font-semibold text-green-600">{formatCurrency(paid)}</span>
+                                                    ? <span className="font-semibold text-green-700">{formatCurrency(paid)}</span>
                                                     : <span className="text-text-secondary">—</span>
                                                 }
                                             </td>
                                             <td className="py-2 pr-4 text-right font-medium text-text-primary">
                                                 {formatCurrency(acc.runningTotal + parseFloat(orthoCase.downpayment || 0))}
                                             </td>
-                                            <td className={`py-2 pr-4 text-right font-semibold ${balance === 0 ? 'text-green-600' : 'text-red-500'}`}>
+                                            <td className={`py-2 pr-4 text-right font-semibold ${balance === 0 ? 'text-green-700' : 'text-red-700'}`}>
                                                 {formatCurrency(balance)}
                                             </td>
                                             <td className="py-2 text-right">
@@ -559,9 +559,9 @@ export default function OrthodonticsTab({ patient }) {
                             <tfoot>
                                 <tr className="border-t-2 border-border">
                                     <td colSpan={2} className="pt-2 text-xs font-semibold text-text-secondary uppercase">Total</td>
-                                    <td className="pt-2 text-right font-bold text-green-600">{formatCurrency(totalPaid)}</td>
+                                    <td className="pt-2 text-right font-bold text-green-700">{formatCurrency(totalPaid)}</td>
                                     <td />
-                                    <td className={`pt-2 text-right font-bold ${remaining === 0 ? 'text-green-600' : 'text-red-500'}`}>
+                                    <td className={`pt-2 text-right font-bold ${remaining === 0 ? 'text-green-700' : 'text-red-700'}`}>
                                         {remaining === 0 ? '✓ Fully paid' : formatCurrency(remaining)}
                                     </td>
                                     <td />
@@ -580,8 +580,8 @@ export default function OrthodonticsTab({ patient }) {
                         <p className="text-xs text-text-secondary">{adjustments.length} adjustment{adjustments.length !== 1 ? 's' : ''} recorded</p>
                     </div>
                     <div className="flex gap-2 w-full sm:w-auto">
-                        <button className="btn-ghost text-xs" onClick={fetchData}>
-                            <RefreshCw className="w-4 h-4" />
+                        <button aria-label="Refresh" className="btn-ghost text-xs" onClick={fetchData}>
+                            <RefreshCw className="w-4 h-4" aria-hidden="true" />
                         </button>
                         {adjustments.length > 0 && (
                             <button className="btn-primary text-sm flex-1 sm:flex-none" onClick={() => setAdjModal('new')}>
@@ -647,11 +647,11 @@ export default function OrthodonticsTab({ patient }) {
                                             <Printer className="w-4 h-4" />
                                         </button>
                                     )}
-                                    <button className="btn-icon" onClick={() => setAdjModal(adj)}>
-                                        <Pencil className="w-4 h-4" />
+                                    <button aria-label="Edit adjustment" className="btn-icon" onClick={() => setAdjModal(adj)}>
+                                        <Pencil className="w-4 h-4" aria-hidden="true" />
                                     </button>
-                                    <button className="btn-icon text-red-500 hover:text-red-600" onClick={() => setDeleteAdj(adj)}>
-                                        <Trash2 className="w-4 h-4" />
+                                    <button aria-label="Delete adjustment" className="btn-icon text-red-700 hover:text-red-700" onClick={() => setDeleteAdj(adj)}>
+                                        <Trash2 className="w-4 h-4" aria-hidden="true" />
                                     </button>
                                 </div>
                             </motion.div>

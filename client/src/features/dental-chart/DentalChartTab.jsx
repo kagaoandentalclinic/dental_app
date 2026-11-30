@@ -8,6 +8,7 @@ import { useToast } from '../../components/Toast';
 import { TOOTH_STATUSES, TOOTH_STATUS_MAP } from '../../utils/constants';
 import ToothStatusModal from './ToothStatusModal';
 import ConfirmDialog from '../../components/ConfirmDialog';
+import DialogOverlay from '../../components/DialogOverlay';
 
 const STANDARD_TOOTH_NUMBERS = Array.from({ length: 32 }, (_, index) => index + 1);
 const NOTATION_OPTIONS = ['Universal', 'FDI', 'Palmer'];
@@ -206,6 +207,8 @@ export default function DentalChartTab({ patient }) {
     const healthy = allTeeth.filter(t => t.status === 'healthy').length;
     const issues = allTeeth.filter(t => ISSUE_STATUS_VALUES.has(t.status)).length;
     const hasChanges = Object.keys(changes).length > 0;
+    // Text list of every non-healthy tooth, so the chart never relies on colour alone.
+    const chartedTeeth = standardTeeth.filter(tooth => tooth.status && tooth.status !== 'healthy');
     const isMobile = viewportMode === 'mobile';
     const isTablet = viewportMode === 'tablet';
     const odontogramLayout = isMobile ? 'square' : 'circle';
@@ -254,7 +257,7 @@ export default function DentalChartTab({ patient }) {
                         {tooth.notes}
                     </p>
                 )}
-                <p className="text-[11px] mt-2 opacity-80">
+                <p className="text-xs mt-2 opacity-80">
                     FDI: {payload.notations.fdi} · Universal: {payload.notations.universal}
                 </p>
             </div>
@@ -288,8 +291,8 @@ export default function DentalChartTab({ patient }) {
                                 <option key={option} value={option}>{option} Notation</option>
                             ))}
                         </select>
-                        <button className="btn-ghost text-xs" onClick={fetchChart} disabled={loading}>
-                            <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
+                        <button aria-label="Refresh" className="btn-ghost text-xs" onClick={fetchChart} disabled={loading}>
+                            <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" />
                         </button>
                         <button
                             className={`btn-primary text-sm flex-1 sm:flex-none ${!hasChanges ? 'opacity-50 cursor-not-allowed' : ''}`}
@@ -338,6 +341,47 @@ export default function DentalChartTab({ patient }) {
                             <p className="text-xs text-text-secondary mt-3 text-center">
                                 Healthy teeth use the default odontogram outline. Colored teeth indicate saved or unsaved chart conditions.
                             </p>
+                            <ul className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-2" aria-label="Chart legend">
+                                {TOOTH_STATUSES.filter(s => s.value !== 'healthy').map(s => (
+                                    <li key={s.value} className="inline-flex items-center gap-1.5 text-xs text-text-secondary">
+                                        <span
+                                            className="w-3 h-3 rounded-sm border"
+                                            style={{ backgroundColor: s.bg, borderColor: s.color }}
+                                            aria-hidden="true"
+                                        />
+                                        {s.label}
+                                    </li>
+                                ))}
+                            </ul>
+                            <div className="mt-5 border-t border-border/60 pt-4">
+                                <h4 className="text-sm font-semibold text-text-primary mb-2">
+                                    Charted conditions{chartedTeeth.length > 0 ? ` (${chartedTeeth.length})` : ''}
+                                </h4>
+                                {chartedTeeth.length === 0 ? (
+                                    <p className="text-sm text-text-secondary">All teeth are marked healthy. Select a tooth to record a condition.</p>
+                                ) : (
+                                    <ul className="flex flex-wrap gap-2">
+                                        {chartedTeeth.map(tooth => {
+                                            const cfg = TOOTH_STATUS_MAP[tooth.status] || TOOTH_STATUS_MAP.healthy;
+                                            return (
+                                                <li key={tooth.tooth_number}>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => setSelectedTooth({ number: tooth.tooth_number, tooth, isExtra: false })}
+                                                        className="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium min-h-[32px] transition-transform active:scale-95"
+                                                        style={{ backgroundColor: cfg.bg, borderColor: cfg.color, color: cfg.text }}
+                                                    >
+                                                        <span className="font-bold tabular-nums">#{getNotationLabel(tooth.tooth_number, notation)}</span>
+                                                        {cfg.label}
+                                                        {tooth.surface ? ` · ${tooth.surface}` : ''}
+                                                        {changes[tooth.tooth_number] ? ' (unsaved)' : ''}
+                                                    </button>
+                                                </li>
+                                            );
+                                        })}
+                                    </ul>
+                                )}
+                            </div>
                         </div>
                     </div>
                 )}
@@ -399,11 +443,11 @@ export default function DentalChartTab({ patient }) {
                                     style={{ backgroundColor: currentCfg.bg }}
                                     onClick={() => setSelectedTooth({ number: et.tooth_number, tooth: current, isExtra: true })}
                                 >
-                                    <button
-                                        className="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-red-100 text-red-500 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-200 z-10"
+                                    <button aria-label="Remove extra tooth"
+                                        className="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-red-100 text-red-700 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-200 z-10"
                                         onClick={(e) => { e.stopPropagation(); setDeleteExtraTarget(et); }}
                                     >
-                                        <Trash2 className="w-3 h-3" />
+                                        <Trash2 className="w-3 h-3" aria-hidden="true" />
                                     </button>
                                     <p className="text-xs font-bold text-text-secondary mb-1">#{et.tooth_number}</p>
                                     <p className="text-sm font-semibold text-text-primary leading-tight pr-5">{et.extra_label}</p>
@@ -414,7 +458,7 @@ export default function DentalChartTab({ patient }) {
                                         {currentCfg.label}
                                     </span>
                                     {current.surface && (
-                                        <p className="text-[11px] text-text-secondary mt-1">{current.surface}</p>
+                                        <p className="text-xs text-text-secondary mt-1">{current.surface}</p>
                                     )}
                                     {changes[et.tooth_number] && (
                                         <span className="absolute top-1.5 left-1.5 w-2 h-2 rounded-full bg-amber-400" />
@@ -428,12 +472,12 @@ export default function DentalChartTab({ patient }) {
 
             {/* Add Extra Tooth modal */}
             {addExtraOpen && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+                <DialogOverlay label="Add extra tooth" onClose={() => setAddExtraOpen(false)} className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
                     <div className="bg-white rounded-2xl w-full max-w-sm shadow-2xl">
                         <div className="flex items-center justify-between px-5 py-4 border-b border-border">
                             <h3 className="font-semibold text-text-primary">Add Extra Tooth</h3>
-                            <button className="p-1 rounded-lg hover:bg-surface" onClick={() => setAddExtraOpen(false)}>
-                                <X className="w-5 h-5 text-text-secondary" />
+                            <button aria-label="Close" className="p-1 rounded-lg hover:bg-surface" onClick={() => setAddExtraOpen(false)}>
+                                <X className="w-5 h-5 text-text-secondary" aria-hidden="true" />
                             </button>
                         </div>
                         <div className="p-5 space-y-4">
@@ -441,7 +485,7 @@ export default function DentalChartTab({ patient }) {
                                 Give this supernumerary tooth a descriptive label, e.g. "Mesiodens", "Upper Right 4th Molar", "Lower Extra Premolar".
                             </p>
                             <div>
-                                <label className="form-label">Tooth Label <span className="text-red-500">*</span></label>
+                                <label className="form-label">Tooth Label <span className="text-red-700">*</span></label>
                                 <input
                                     className="form-input"
                                     placeholder="e.g. Mesiodens, 4th Molar..."
@@ -463,7 +507,7 @@ export default function DentalChartTab({ patient }) {
                             </div>
                         </div>
                     </div>
-                </div>
+                </DialogOverlay>
             )}
 
             {/* Tooth status modal */}

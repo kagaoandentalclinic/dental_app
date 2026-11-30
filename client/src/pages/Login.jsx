@@ -125,14 +125,14 @@ export default function Login() {
                         </div>
                         <div>
                             <p className="font-bold text-text-primary leading-tight">Dental Health Records</p>
-                            <p className="text-xs text-slate-400">Plaza Maestro Clinic</p>
+                            <p className="text-xs text-slate-500">Plaza Maestro Clinic</p>
                         </div>
                     </div>
 
                     {/* Heading */}
                     <div className="mb-8">
                         <h2 className="text-3xl font-bold text-text-primary">Welcome back</h2>
-                        <p className="text-slate-400 text-sm mt-1.5">Sign in to your clinic account to continue</p>
+                        <p className="text-slate-500 text-sm mt-1.5">Sign in to your clinic account to continue</p>
                     </div>
 
                     {/* Form */}
@@ -142,7 +142,7 @@ export default function Login() {
                         <div>
                             <label className="form-label" htmlFor="username">Username</label>
                             <div className="relative">
-                                <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                                <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
                                 <input
                                     id="username"
                                     type="text"
@@ -159,7 +159,7 @@ export default function Login() {
                         <div>
                             <label className="form-label" htmlFor="password">Password</label>
                             <div className="relative">
-                                <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                                <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
                                 <input
                                     id="password"
                                     type={showPass ? 'text' : 'password'}
@@ -171,7 +171,7 @@ export default function Login() {
                                 />
                                 <button
                                     type="button"
-                                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors"
+                                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-600 transition-colors"
                                     onClick={() => setShowPass(!showPass)}
                                 >
                                     {showPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -184,7 +184,7 @@ export default function Login() {
                             <motion.div
                                 initial={{ opacity: 0, y: -4 }}
                                 animate={{ opacity: 1, y: 0 }}
-                                className="flex items-center gap-2.5 text-sm text-red-600 bg-red-50 border border-red-200/60 rounded-xl px-3.5 py-2.5"
+                                className="flex items-center gap-2.5 text-sm text-red-700 bg-red-50 border border-red-200/60 rounded-xl px-3.5 py-2.5"
                             >
                                 <AlertCircle className="w-4 h-4 shrink-0" />
                                 <span>{error}</span>
@@ -204,7 +204,7 @@ export default function Login() {
                         </button>
                     </form>
 
-                    <p className="text-center text-xs text-slate-400 mt-10">
+                    <p className="text-center text-xs text-slate-500 mt-10">
                         © 2026 Plaza Maestro Dental Clinic · Vigan City, Ilocos Sur
                     </p>
                 </div>

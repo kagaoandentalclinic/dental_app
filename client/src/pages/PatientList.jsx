@@ -129,7 +129,7 @@ export default function PatientList() {
                     <h1 className="text-xl font-bold text-text-primary">
                         {outstandingOnly ? 'Outstanding Balances' : isRecentView ? 'Recent Patients' : 'Patients'}
                     </h1>
-                    <p className="text-sm text-slate-400 mt-0.5">
+                    <p className="text-sm text-slate-500 mt-0.5">
                         {outstandingOnly
                             ? `${data.total} patients with outstanding balances`
                             : hasVisitDateFilter
@@ -276,7 +276,7 @@ export default function PatientList() {
                                         className={`group cursor-pointer transition-colors ${openingId === p.id ? '!bg-primary/10' : ''}`}
                                         onClick={() => openPatient(p.id)}
                                     >
-                                        <td className="hidden md:table-cell text-slate-400 tabular-nums">{start + idx}</td>
+                                        <td className="hidden md:table-cell text-slate-500 tabular-nums">{start + idx}</td>
                                         <td>
                                             <div className="flex items-center gap-3">
                                                 {p.profile_photo ? (
@@ -297,7 +297,7 @@ export default function PatientList() {
                                         <td className="hidden md:table-cell text-slate-500 capitalize">{p.sex || '—'}</td>
                                         <td className="hidden sm:table-cell text-slate-500">{p.phone || '—'}</td>
                                         <td className="hidden lg:table-cell text-slate-500">{formatDate(p.created_at)}</td>
-                                        <td className="hidden sm:table-cell text-slate-500">{p.last_visit ? formatDate(p.last_visit) : <span className="text-slate-300 italic">No visits</span>}</td>
+                                        <td className="hidden sm:table-cell text-slate-500">{p.last_visit ? formatDate(p.last_visit) : <span className="text-slate-500 italic">No visits</span>}</td>
                                         <td>
                                             {parseInt(p.dental_issues) > 0
                                                 ? <span className="badge-red">{p.dental_issues} issue{p.dental_issues !== '1' ? 's' : ''}</span>
@@ -323,15 +323,15 @@ export default function PatientList() {
 
                 {/* Pagination */}
                 {data.total > 0 && (
-                    <div className="px-4 py-3.5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-sm text-slate-400">
+                    <div className="px-4 py-3.5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-sm text-slate-500">
                         <span>Showing {start}–{end} of {data.total} patients</span>
                         <div className="flex items-center gap-1">
-                            <button
+                            <button aria-label="Previous"
                                 className="btn-icon"
                                 disabled={page === 1}
                                 onClick={() => setPage(p => p - 1)}
                             >
-                                <ChevronLeft className="w-4 h-4" />
+                                <ChevronLeft className="w-4 h-4" aria-hidden="true" />
                             </button>
                             <span className="px-3 py-1 font-medium text-text-primary">
                                 {page} / {data.totalPages}

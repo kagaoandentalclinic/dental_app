@@ -44,7 +44,7 @@ export default function ToothButton({ number, status, isUpper, hasChange, style,
     const strokeStyle = isMissing ? '4,3' : undefined;
 
     const numClass = `text-[9px] font-bold leading-none select-none ${
-        hasChange ? 'text-amber-500' : 'text-text-secondary/60'
+        hasChange ? 'text-amber-700' : 'text-text-secondary/60'
     }`;
 
     return (
@@ -52,10 +52,11 @@ export default function ToothButton({ number, status, isUpper, hasChange, style,
             type="button"
             whileHover={{ scale: 1.14, y: isUpper ? -3 : 3 }}
             whileTap={{ scale: 0.93 }}
-            className="relative flex flex-col items-center gap-[3px] cursor-pointer focus:outline-none"
+            className="relative flex flex-col items-center gap-[3px] cursor-pointer rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             style={style}
             onClick={onClick}
             title={`Tooth #${number} — ${cfg.label}`}
+            aria-label={`Tooth ${number}: ${cfg.label}${hasChange ? ' (unsaved change)' : ''}`}
         >
             {/* Number above shape for lower teeth (closest to jaw line) */}
             {!isUpper && <span className={numClass}>{number}</span>}

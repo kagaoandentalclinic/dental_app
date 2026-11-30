@@ -481,12 +481,12 @@ export default function PatientIntake() {
                     <div className="bg-white rounded-2xl w-full max-w-sm overflow-hidden shadow-2xl">
                         <div className="flex items-center justify-between px-5 py-4 border-b border-border">
                             <h3 className="font-semibold text-text-primary">Take Your Photo</h3>
-                            <button
+                            <button aria-label="Close"
                                 type="button"
                                 className="p-1 rounded-lg hover:bg-surface transition-colors"
                                 onClick={() => { stopCamera(); setCameraOpen(false); setCameraError(''); }}
                             >
-                                <X className="w-5 h-5 text-text-secondary" />
+                                <X className="w-5 h-5 text-text-secondary" aria-hidden="true" />
                             </button>
                         </div>
                         <div className="p-5">

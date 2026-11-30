@@ -40,7 +40,7 @@ export function ToastProvider({ children }) {
     return (
         <ToastContext.Provider value={toast}>
             {children}
-            <div className="fixed top-3 left-3 right-3 sm:top-4 sm:left-auto sm:right-4 z-[9999] flex flex-col gap-2 sm:max-w-sm">
+            <div role="status" aria-live="polite" className="fixed top-3 left-3 right-3 sm:top-4 sm:left-auto sm:right-4 z-[9999] flex flex-col gap-2 sm:max-w-sm">
                 <AnimatePresence>
                     {toasts.map(t => (
                         <Toast key={t.id} {...t} onClose={() => removeToast(t.id)} />
@@ -71,8 +71,8 @@ function Toast({ message, type, onClose }) {
         >
             <Icon className={`w-5 h-5 mt-0.5 shrink-0 ${cfg.icon_cls}`} />
             <p className="text-sm text-text-primary font-medium flex-1">{message}</p>
-            <button onClick={onClose} className="text-text-secondary hover:text-text-primary shrink-0">
-                <X className="w-4 h-4" />
+            <button aria-label="Close" onClick={onClose} className="text-text-secondary hover:text-text-primary shrink-0">
+                <X className="w-4 h-4" aria-hidden="true" />
             </button>
         </motion.div>
     );

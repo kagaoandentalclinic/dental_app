@@ -245,11 +245,11 @@ export default function PhotosTab({ patient }) {
                                             <ZoomIn className="w-6 h-6 text-white opacity-0 group-hover:opacity-100 transition-opacity" />
                                         </div>
                                         {/* Delete button */}
-                                        <button
+                                        <button aria-label="Delete photo"
                                             className="absolute top-1.5 right-1.5 w-7 h-7 rounded-full bg-red-500 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-600 z-10"
                                             onClick={(e) => { e.stopPropagation(); setDeleteTarget(photo.id); }}
                                         >
-                                            <Trash2 className="w-3.5 h-3.5" />
+                                            <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                                         </button>
                                         {/* Caption */}
                                         <div className="p-2 bg-white border-t border-border">
@@ -279,8 +279,8 @@ export default function PhotosTab({ patient }) {
                     <div className="bg-white rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl">
                         <div className="flex items-center justify-between px-5 py-4 border-b border-border">
                             <h3 className="font-semibold text-text-primary">Take Photo</h3>
-                            <button className="btn-ghost p-1" onClick={closeCamera}>
-                                <X className="w-5 h-5" />
+                            <button aria-label="Close" className="btn-ghost p-1" onClick={closeCamera}>
+                                <X className="w-5 h-5" aria-hidden="true" />
                             </button>
                         </div>
                         <div className="p-5">
@@ -316,11 +316,11 @@ export default function PhotosTab({ patient }) {
                     <div className="bg-white rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl">
                         <div className="flex items-center justify-between px-5 py-4 border-b border-border">
                             <h3 className="font-semibold text-text-primary">Save Photo</h3>
-                            <button
+                            <button aria-label="Close"
                                 className="btn-ghost p-1"
                                 onClick={() => { setSaveFormOpen(false); setCapturedImage(null); }}
                             >
-                                <X className="w-5 h-5" />
+                                <X className="w-5 h-5" aria-hidden="true" />
                             </button>
                         </div>
                         <div className="p-5 space-y-4">
@@ -387,11 +387,11 @@ export default function PhotosTab({ patient }) {
                     className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
                     onClick={() => setLightboxPhoto(null)}
                 >
-                    <button
+                    <button aria-label="Close"
                         className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-white/20 transition-colors"
                         onClick={() => setLightboxPhoto(null)}
                     >
-                        <X className="w-5 h-5" />
+                        <X className="w-5 h-5" aria-hidden="true" />
                     </button>
                     <div className="max-w-3xl w-full" onClick={(e) => e.stopPropagation()}>
                         <img

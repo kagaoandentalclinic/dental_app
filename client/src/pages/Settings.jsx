@@ -473,8 +473,8 @@ function UserModal({ user, currentAdminId, onClose, onSaved }) {
                     <h2 className="font-semibold text-lg text-text-primary">
                         {isEdit ? 'Edit Staff Member' : 'Add Staff Member'}
                     </h2>
-                    <button onClick={onClose} className="btn-icon">
-                        <X className="w-4 h-4" />
+                    <button aria-label="Close" onClick={onClose} className="btn-icon">
+                        <X className="w-4 h-4" aria-hidden="true" />
                     </button>
                 </div>
                 <form onSubmit={handleSubmit} className="space-y-4">

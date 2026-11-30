@@ -580,8 +580,8 @@ export default function OrthodonticsTab({ patient }) {
                         <p className="text-xs text-text-secondary">{adjustments.length} adjustment{adjustments.length !== 1 ? 's' : ''} recorded</p>
                     </div>
                     <div className="flex gap-2 w-full sm:w-auto">
-                        <button className="btn-ghost text-xs" onClick={fetchData}>
-                            <RefreshCw className="w-4 h-4" />
+                        <button aria-label="Refresh" className="btn-ghost text-xs" onClick={fetchData}>
+                            <RefreshCw className="w-4 h-4" aria-hidden="true" />
                         </button>
                         {adjustments.length > 0 && (
                             <button className="btn-primary text-sm flex-1 sm:flex-none" onClick={() => setAdjModal('new')}>
@@ -647,11 +647,11 @@ export default function OrthodonticsTab({ patient }) {
                                             <Printer className="w-4 h-4" />
                                         </button>
                                     )}
-                                    <button className="btn-icon" onClick={() => setAdjModal(adj)}>
-                                        <Pencil className="w-4 h-4" />
+                                    <button aria-label="Edit adjustment" className="btn-icon" onClick={() => setAdjModal(adj)}>
+                                        <Pencil className="w-4 h-4" aria-hidden="true" />
                                     </button>
-                                    <button className="btn-icon text-red-700 hover:text-red-700" onClick={() => setDeleteAdj(adj)}>
-                                        <Trash2 className="w-4 h-4" />
+                                    <button aria-label="Delete adjustment" className="btn-icon text-red-700 hover:text-red-700" onClick={() => setDeleteAdj(adj)}>
+                                        <Trash2 className="w-4 h-4" aria-hidden="true" />
                                     </button>
                                 </div>
                             </motion.div>

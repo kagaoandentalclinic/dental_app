@@ -990,8 +990,8 @@ export default function VisitsTab({ patient }) {
                     <p className="text-xs text-text-secondary">{timeline.length} visit{timeline.length !== 1 ? 's' : ''} recorded</p>
                 </div>
                 <div className="flex gap-2 w-full sm:w-auto">
-                    <button className="btn-ghost text-xs" onClick={fetchVisits} disabled={loading}>
-                        <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
+                    <button aria-label="Refresh" className="btn-ghost text-xs" onClick={fetchVisits} disabled={loading}>
+                        <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" />
                     </button>
                     {hasLoaded && (visits.length > 0 || orthoCase) && (
                         <button className="btn-secondary text-sm" onClick={handlePrintStatement} title="Print statement of account">
@@ -1143,14 +1143,14 @@ export default function VisitsTab({ patient }) {
                                             )}
                                             </AnimatePresence>
                                         </div>
-                                        <button className="btn-icon" onClick={() => openEdit(v)}>
-                                            <Pencil className="w-4 h-4" />
+                                        <button aria-label="Edit visit" className="btn-icon" onClick={() => openEdit(v)}>
+                                            <Pencil className="w-4 h-4" aria-hidden="true" />
                                         </button>
-                                        <button
+                                        <button aria-label="Delete visit"
                                             className="btn-icon text-red-700 hover:text-red-700"
                                             onClick={() => setDeleteVisit(v)}
                                         >
-                                            <Trash2 className="w-4 h-4" />
+                                            <Trash2 className="w-4 h-4" aria-hidden="true" />
                                         </button>
                                     </div>
                                 </div>

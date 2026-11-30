@@ -625,18 +625,18 @@ export default function Appointments() {
                 <div className="flex items-center gap-2 flex-wrap">
                     {/* Week navigation */}
                     <div className="flex items-center gap-1 bg-surface border border-border rounded-xl p-1">
-                        <button className="p-1.5 rounded-lg hover:bg-bg transition-colors text-text-secondary"
+                        <button aria-label="Previous" className="p-1.5 rounded-lg hover:bg-bg transition-colors text-text-secondary"
                             onClick={() => setWeekStart(w => getMonday(subWeeks(w, 1)))}>
-                            <ChevronLeft className="w-4 h-4" />
+                            <ChevronLeft className="w-4 h-4" aria-hidden="true" />
                         </button>
                         <button
                             className="text-sm font-medium text-text-primary px-2 hover:text-primary transition-colors"
                             onClick={() => setWeekStart(getMonday(new Date()))}>
                             Today
                         </button>
-                        <button className="p-1.5 rounded-lg hover:bg-bg transition-colors text-text-secondary"
+                        <button aria-label="Next" className="p-1.5 rounded-lg hover:bg-bg transition-colors text-text-secondary"
                             onClick={() => setWeekStart(w => getMonday(addWeeks(w, 1)))}>
-                            <ChevronRight className="w-4 h-4" />
+                            <ChevronRight className="w-4 h-4" aria-hidden="true" />
                         </button>
                     </div>
                     <span className="text-sm font-medium text-text-secondary hidden sm:block">{weekLabel}</span>

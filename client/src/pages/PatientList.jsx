@@ -326,12 +326,12 @@ export default function PatientList() {
                     <div className="px-4 py-3.5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-sm text-slate-500">
                         <span>Showing {start}–{end} of {data.total} patients</span>
                         <div className="flex items-center gap-1">
-                            <button
+                            <button aria-label="Previous"
                                 className="btn-icon"
                                 disabled={page === 1}
                                 onClick={() => setPage(p => p - 1)}
                             >
-                                <ChevronLeft className="w-4 h-4" />
+                                <ChevronLeft className="w-4 h-4" aria-hidden="true" />
                             </button>
                             <span className="px-3 py-1 font-medium text-text-primary">
                                 {page} / {data.totalPages}

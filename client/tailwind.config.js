@@ -65,6 +65,10 @@ export default {
         'btn':        '0 2px 8px rgba(10,99,82,0.25)',
       },
       keyframes: {
+        pop: {
+          '0%':   { opacity: '0', transform: 'scale(0.85)' },
+          '100%': { opacity: '1', transform: 'scale(1)' },
+        },
         fadeUp: {
           '0%':   { opacity: '0', transform: 'translateY(16px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
@@ -87,6 +91,7 @@ export default {
         },
       },
       animation: {
+        'pop':           'pop 0.35s cubic-bezier(0.22, 1, 0.36, 1) both',
         'fade-up':       'fadeUp 0.4s ease-out',
         'fade-in':       'fadeIn 0.3s ease-out',
         'slide-in-left': 'slideInLeft 0.35s ease-out',

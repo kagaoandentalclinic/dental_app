@@ -3,6 +3,7 @@ const router = express.Router();
 const pool = require('../db/pool');
 const { verifyToken } = require('../middleware/auth');
 const { getDentalIssueSql } = require('../utils/dentalChart');
+const { lastVisitSql } = require('../utils/visitLedger');
 
 const visitCollectedAmountSql = (alias = 'v') => `
     CASE
@@ -23,6 +24,42 @@ const visitOutstandingAmountSql = (alias = 'v') => `
     END
 `;
 
+// Money collected for visits, one row per payment dated when it was received
+// (visit_payments). Insurance visits count their cost on the visit date, and
+// visits with no ledger rows (legacy data) fall back to the summary columns.
+const visitCollectionsSql = `
+    SELECT
+        vp.id AS entry_id,
+        v.id AS visit_id,
+        v.patient_id,
+        v.visit_type,
+        v.payment_status,
+        vp.amount,
+        vp.payment_date::timestamptz AS activity_at,
+        vp.created_at AS recorded_at
+    FROM visit_payments vp
+    JOIN visits v ON v.id = vp.visit_id
+    WHERE v.payment_status <> 'insurance'
+
+    UNION ALL
+
+    SELECT
+        v.id AS entry_id,
+        v.id AS visit_id,
+        v.patient_id,
+        v.visit_type,
+        v.payment_status,
+        ${visitCollectedAmountSql('v')} AS amount,
+        v.visit_date AS activity_at,
+        v.created_at AS recorded_at
+    FROM visits v
+    WHERE v.payment_status = 'insurance'
+       OR (
+           v.payment_status IN ('paid', 'partial')
+           AND NOT EXISTS (SELECT 1 FROM visit_payments vp_any WHERE vp_any.visit_id = v.id)
+       )
+`;
+
 const orthoOutstandingAmountSql = (alias = 'oc') => `
     GREATEST(COALESCE(${alias}.total_cost, 0) - COALESCE(${alias}.total_paid, 0), 0)
 `;
@@ -30,11 +67,13 @@ const orthoOutstandingAmountSql = (alias = 'oc') => `
 const revenueDateSql = {
     activity: {
         visit: (alias = 'v') => `${alias}.visit_date`,
+        collection: (alias = 'vc') => `${alias}.activity_at`,
         orthoCase: (alias = 'oc') => `${alias}.start_date::timestamptz`,
         orthoAdjustment: (alias = 'oa') => `${alias}.adjustment_date::timestamptz`,
     },
     recorded: {
         visit: (alias = 'v') => `${alias}.created_at`,
+        collection: (alias = 'vc') => `${alias}.recorded_at`,
         orthoCase: (alias = 'oc') => `${alias}.created_at`,
         orthoAdjustment: (alias = 'oa') => `${alias}.created_at`,
     },
@@ -137,12 +176,12 @@ router.get('/stats', verifyToken, async (req, res) => {
             END AS period_end
         ),
         visit_revenue AS (
-          SELECT COALESCE(SUM(${visitCollectedAmountSql('v')}), 0) AS total
-          FROM visits v
-          JOIN patients p ON p.id = v.patient_id AND p.is_active = true
+          SELECT COALESCE(SUM(vc.amount), 0) AS total
+          FROM (${visitCollectionsSql}) vc
+          JOIN patients p ON p.id = vc.patient_id AND p.is_active = true
           , bounds
-          WHERE v.visit_date >= bounds.period_start
-            AND v.visit_date < bounds.period_end
+          WHERE vc.activity_at >= bounds.period_start
+            AND vc.activity_at < bounds.period_end
         ),
         ortho_downpayments AS (
           SELECT COALESCE(SUM(oc.downpayment), 0) AS total
@@ -168,7 +207,7 @@ router.get('/stats', verifyToken, async (req, res) => {
       `, [revenuePeriod, customStart, customEnd]),
             pool.query(`
         SELECT p.id, p.last_name, p.first_name, p.date_of_birth, p.sex, p.profile_photo,
-          (SELECT MAX(v.visit_date) FROM visits v WHERE v.patient_id = p.id) AS last_visit,
+          ${lastVisitSql('p')} AS last_visit,
           (SELECT COUNT(*) FROM dental_chart dc WHERE dc.patient_id = p.id AND ${getDentalIssueSql('dc')}) AS dental_issues
         FROM patients p WHERE p.is_active = true
         ORDER BY p.created_at DESC LIMIT 5
@@ -260,6 +299,7 @@ router.get('/revenue', verifyToken, async (req, res) => {
         }
 
         const visitDateExpr = dateSql.visit('v');
+        const collectionDateExpr = dateSql.collection('vc');
         const orthoCaseDateExpr = dateSql.orthoCase('oc');
         const orthoAdjustmentDateExpr = dateSql.orthoAdjustment('oa');
 
@@ -284,20 +324,20 @@ router.get('/revenue', verifyToken, async (req, res) => {
             lifetimeOrthoFinancialsRes,
         ] = await Promise.all([
 
-            // ── This month collected (visits) ──────────────────────────
+            // ── This month collected (visit payments) ──────────────────
             pool.query(`
-                SELECT COALESCE(SUM(${visitCollectedAmountSql('v')}), 0) AS total
-                FROM visits v
-                JOIN patients p ON p.id = v.patient_id AND p.is_active = true
-                WHERE date_trunc('month', ${visitDateExpr}) = date_trunc('month', CURRENT_DATE)
+                SELECT COALESCE(SUM(vc.amount), 0) AS total
+                FROM (${visitCollectionsSql}) vc
+                JOIN patients p ON p.id = vc.patient_id AND p.is_active = true
+                WHERE date_trunc('month', ${collectionDateExpr}) = date_trunc('month', CURRENT_DATE)
             `),
 
-            // ── Last month collected (visits) ──────────────────────────
+            // ── Last month collected (visit payments) ──────────────────
             pool.query(`
-                SELECT COALESCE(SUM(${visitCollectedAmountSql('v')}), 0) AS total
-                FROM visits v
-                JOIN patients p ON p.id = v.patient_id AND p.is_active = true
-                WHERE date_trunc('month', ${visitDateExpr}) = date_trunc('month', CURRENT_DATE - INTERVAL '1 month')
+                SELECT COALESCE(SUM(vc.amount), 0) AS total
+                FROM (${visitCollectionsSql}) vc
+                JOIN patients p ON p.id = vc.patient_id AND p.is_active = true
+                WHERE date_trunc('month', ${collectionDateExpr}) = date_trunc('month', CURRENT_DATE - INTERVAL '1 month')
             `),
 
             // ── This month ortho (downpayments + adjustments) ──────────
@@ -381,15 +421,31 @@ router.get('/revenue', verifyToken, async (req, res) => {
                         ) AS day_start
                     ),
                     visit_data AS (
-                        SELECT
-                            date_trunc('day', ${visitDateExpr}) AS day_start,
-                            SUM(${visitCollectedAmountSql('v')}) AS collected,
-                            SUM(${visitOutstandingAmountSql('v')}) AS outstanding
-                        FROM visits v
-                        JOIN patients p ON p.id = v.patient_id AND p.is_active = true
-                        WHERE ${visitDateExpr} >= $1::timestamptz
-                          AND ${visitDateExpr} <  $2::timestamptz
-                        GROUP BY 1
+                        SELECT day_start, SUM(collected) AS collected, SUM(outstanding) AS outstanding
+                        FROM (
+                            SELECT
+                                date_trunc('day', ${collectionDateExpr}) AS day_start,
+                                SUM(vc.amount) AS collected,
+                                0 AS outstanding
+                            FROM (${visitCollectionsSql}) vc
+                            JOIN patients p ON p.id = vc.patient_id AND p.is_active = true
+                            WHERE ${collectionDateExpr} >= $1::timestamptz
+                              AND ${collectionDateExpr} <  $2::timestamptz
+                            GROUP BY 1
+
+                            UNION ALL
+
+                            SELECT
+                                date_trunc('day', ${visitDateExpr}) AS day_start,
+                                0 AS collected,
+                                SUM(${visitOutstandingAmountSql('v')}) AS outstanding
+                            FROM visits v
+                            JOIN patients p ON p.id = v.patient_id AND p.is_active = true
+                            WHERE ${visitDateExpr} >= $1::timestamptz
+                              AND ${visitDateExpr} <  $2::timestamptz
+                            GROUP BY 1
+                        ) visit_parts
+                        GROUP BY day_start
                     ),
                     ortho_data AS (
                         SELECT
@@ -441,14 +497,29 @@ router.get('/revenue', verifyToken, async (req, res) => {
                         ) AS month_start
                     ),
                     visit_data AS (
-                        SELECT
-                            date_trunc('month', ${visitDateExpr}) AS month_start,
-                            SUM(${visitCollectedAmountSql('v')}) AS collected,
-                            SUM(${visitOutstandingAmountSql('v')}) AS outstanding
-                        FROM visits v
-                        JOIN patients p ON p.id = v.patient_id AND p.is_active = true
-                        WHERE ${visitDateExpr} >= date_trunc('month', CURRENT_DATE - ($1 || ' months')::interval)
-                        GROUP BY 1
+                        SELECT month_start, SUM(collected) AS collected, SUM(outstanding) AS outstanding
+                        FROM (
+                            SELECT
+                                date_trunc('month', ${collectionDateExpr}) AS month_start,
+                                SUM(vc.amount) AS collected,
+                                0 AS outstanding
+                            FROM (${visitCollectionsSql}) vc
+                            JOIN patients p ON p.id = vc.patient_id AND p.is_active = true
+                            WHERE ${collectionDateExpr} >= date_trunc('month', CURRENT_DATE - ($1 || ' months')::interval)
+                            GROUP BY 1
+
+                            UNION ALL
+
+                            SELECT
+                                date_trunc('month', ${visitDateExpr}) AS month_start,
+                                0 AS collected,
+                                SUM(${visitOutstandingAmountSql('v')}) AS outstanding
+                            FROM visits v
+                            JOIN patients p ON p.id = v.patient_id AND p.is_active = true
+                            WHERE ${visitDateExpr} >= date_trunc('month', CURRENT_DATE - ($1 || ' months')::interval)
+                            GROUP BY 1
+                        ) visit_parts
+                        GROUP BY month_start
                     ),
                     ortho_data AS (
                         SELECT
@@ -493,12 +564,12 @@ router.get('/revenue', verifyToken, async (req, res) => {
             // ── Service breakdown (this month, grouped by visit_type) ──
             pool.query(`
                 SELECT
-                    LOWER(TRIM(v.visit_type)) AS visit_type,
-                    COALESCE(SUM(${visitCollectedAmountSql('v')}), 0) AS total
-                FROM visits v
-                JOIN patients p ON p.id = v.patient_id AND p.is_active = true
-                WHERE date_trunc('month', ${visitDateExpr}) = date_trunc('month', CURRENT_DATE)
-                GROUP BY LOWER(TRIM(v.visit_type))
+                    LOWER(TRIM(vc.visit_type)) AS visit_type,
+                    COALESCE(SUM(vc.amount), 0) AS total
+                FROM (${visitCollectionsSql}) vc
+                JOIN patients p ON p.id = vc.patient_id AND p.is_active = true
+                WHERE date_trunc('month', ${collectionDateExpr}) = date_trunc('month', CURRENT_DATE)
+                GROUP BY LOWER(TRIM(vc.visit_type))
                 ORDER BY total DESC
             `),
 
@@ -557,9 +628,9 @@ router.get('/revenue', verifyToken, async (req, res) => {
             `),
 
             pool.query(`
-                SELECT COALESCE(SUM(${visitCollectedAmountSql('v')}), 0) AS total
-                FROM visits v
-                JOIN patients p ON p.id = v.patient_id AND p.is_active = true
+                SELECT COALESCE(SUM(vc.amount), 0) AS total
+                FROM (${visitCollectionsSql}) vc
+                JOIN patients p ON p.id = vc.patient_id AND p.is_active = true
             `),
 
             pool.query(`
@@ -667,14 +738,10 @@ router.get('/revenue/drilldown', verifyToken, async (req, res) => {
         }
 
         const visitDateExpr = dateSql.visit('v');
+        const collectionDateExpr = dateSql.collection('vc');
         const orthoCaseDateExpr = dateSql.orthoCase('oc');
         const orthoAdjustmentDateExpr = dateSql.orthoAdjustment('oa');
-        const visitAmountExpr = metric === 'collected'
-            ? visitCollectedAmountSql('v')
-            : visitOutstandingAmountSql('v');
-        const visitAmountWhere = metric === 'collected'
-            ? `${visitAmountExpr} > 0`
-            : `v.payment_status IN ('pending', 'partial') AND ${visitAmountExpr} > 0`;
+        const visitAmountExpr = visitOutstandingAmountSql('v');
         const orthoBalanceExpr = orthoOutstandingAmountSql('oc');
         const orthoCreatedOutstandingExpr = `
             GREATEST(COALESCE(oc.total_cost, 0) - COALESCE(oc.downpayment, 0), 0)
@@ -682,7 +749,28 @@ router.get('/revenue/drilldown', verifyToken, async (req, res) => {
 
         const queries = [];
 
-        if (source === 'all' || source === 'visits') {
+        if ((source === 'all' || source === 'visits') && metric === 'collected') {
+            queries.push(pool.query(`
+                SELECT
+                    vc.entry_id,
+                    p.id AS patient_id,
+                    p.first_name,
+                    p.last_name,
+                    p.profile_photo,
+                    'visit' AS source_type,
+                    COALESCE(NULLIF(vc.visit_type, ''), 'Visit') AS label,
+                    vc.amount,
+                    vc.activity_at,
+                    vc.recorded_at,
+                    ${collectionDateExpr} AS reference_at,
+                    COALESCE(vc.payment_status, '') AS details
+                FROM (${visitCollectionsSql}) vc
+                JOIN patients p ON p.id = vc.patient_id AND p.is_active = true
+                WHERE ${collectionDateExpr} >= $1::timestamptz
+                  AND ${collectionDateExpr} < $2::timestamptz
+                  AND vc.amount > 0
+            `, [startDate, endDate]));
+        } else if (source === 'all' || source === 'visits') {
             queries.push(pool.query(`
                 SELECT
                     v.id AS entry_id,
@@ -701,7 +789,7 @@ router.get('/revenue/drilldown', verifyToken, async (req, res) => {
                 JOIN patients p ON p.id = v.patient_id AND p.is_active = true
                 WHERE ${visitDateExpr} >= $1::timestamptz
                   AND ${visitDateExpr} < $2::timestamptz
-                  AND ${visitAmountWhere}
+                  AND v.payment_status IN ('pending', 'partial') AND ${visitAmountExpr} > 0
             `, [startDate, endDate]));
         }
 

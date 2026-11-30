@@ -1,7 +1,9 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { Outlet, useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, Bell, Calendar, Clock } from 'lucide-react';
 import Sidebar from './Sidebar';
+import PageTransition from './PageTransition';
 import { useAuth } from '../context/AuthContext';
 import { format } from 'date-fns';
 import { getInitials, capitalize } from '../utils/helpers';
@@ -41,7 +43,12 @@ function NotificationDropdown({ onClose }) {
     const total = (data?.pending?.length || 0) + (data?.today?.length || 0);
 
     return (
-        <div ref={ref}
+        <motion.div ref={ref}
+            initial={{ opacity: 0, y: -6, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -6, scale: 0.97 }}
+            transition={{ duration: 0.16, ease: 'easeOut' }}
+            style={{ transformOrigin: 'top right' }}
             className="absolute right-0 top-full mt-2 w-[calc(100vw-2rem)] max-w-sm bg-white border border-slate-200 rounded-2xl shadow-modal z-50 overflow-hidden"
         >
             {/* Header */}
@@ -127,7 +134,7 @@ function NotificationDropdown({ onClose }) {
                     View all appointments →
                 </button>
             </div>
-        </div>
+        </motion.div>
     );
 }
 
@@ -234,7 +241,9 @@ export default function Layout() {
                                     </span>
                                 )}
                             </button>
-                            {bellOpen && <NotificationDropdown onClose={handleBellClose} />}
+                            <AnimatePresence>
+                                {bellOpen && <NotificationDropdown onClose={handleBellClose} />}
+                            </AnimatePresence>
                         </div>
 
                         {/* Admin profile chip */}
@@ -264,7 +273,7 @@ export default function Layout() {
 
                 {/* ── Page content ── */}
                 <main className="flex-1 overflow-y-auto overflow-x-hidden p-4 sm:p-5 lg:p-6">
-                    <Outlet />
+                    <PageTransition />
                 </main>
             </div>
         </div>

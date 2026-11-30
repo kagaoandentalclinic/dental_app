@@ -166,7 +166,7 @@
   ───────────────────────────────────────── */
   .nav-item {
     @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200
-           text-white hover:bg-white/10 cursor-pointer;
+           text-white hover:bg-white/10 cursor-pointer active:scale-[0.97];
   }
   .nav-item.active {
     @apply text-white bg-white/20 font-semibold;
@@ -307,6 +307,15 @@
 @keyframes fadeIn {
   from { opacity: 0; }
   to   { opacity: 1; }
+}
+
+/* Turn off CSS animations for people who ask the OS to reduce motion. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* Framer motion page transition helpers */

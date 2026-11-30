@@ -1,4 +1,5 @@
-import { NavLink, Outlet } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
+import PageTransition from '../components/PageTransition';
 import { Calendar, Clock3, Home, LogOut, UserCircle2 } from 'lucide-react';
 import { usePortalAuth } from '../context/PortalAuthContext';
 
@@ -52,7 +53,7 @@ export default function PortalLayout() {
                 </div>
             </header>
             <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
-                <Outlet />
+                <PageTransition />
             </main>
         </div>
     );

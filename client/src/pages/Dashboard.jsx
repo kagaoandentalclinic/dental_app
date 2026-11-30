@@ -5,6 +5,7 @@ import { Users, Calendar, Clock, Eye, AlertTriangle, Plus, ArrowRight } from 'lu
 import client from '../api/client';
 import { formatDate, formatName, calcAge, formatCurrency } from '../utils/helpers';
 import RevenueSection from './RevenueSection';
+import CountUp from '../components/CountUp';
 
 const fadeUp = (i) => ({
     initial: { opacity: 0, y: 18 },
@@ -55,15 +56,16 @@ function StatCard({ icon: Icon, label, value, color, to, hint, index, loading })
     return (
         <motion.div
             {...fadeUp(index)}
+            whileTap={{ scale: 0.98 }}
             className={`stat-box ${STAT_BOX_BG[color]} group`}
         >
-            <Icon className="stat-box-icon w-24 h-24" strokeWidth={1.5} />
+            <Icon className="stat-box-icon w-24 h-24 transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-rotate-6" strokeWidth={1.5} />
 
             <Link to={to} className="stat-box-body no-underline">
                 {loading ? (
                     <span className="inline-block w-16 h-8 rounded bg-white/25 animate-pulse" />
                 ) : (
-                    <p className="stat-box-value">{value ?? '0'}</p>
+                    <p className="stat-box-value"><CountUp value={value ?? 0} /></p>
                 )}
                 <p className="stat-box-label">{label}</p>
             </Link>
@@ -265,7 +267,7 @@ export default function Dashboard() {
                                             <td>
                                                 <Link
                                                     to={`/patients/${p.id}`}
-                                                    className="btn-ghost text-xs py-1.5 px-3 gap-1.5"
+                                                    className="btn-ghost text-xs py-1.5 px-3 gap-1.5 active:scale-95"
                                                 >
                                                     <Eye className="w-3.5 h-3.5" />
                                                     View
@@ -347,7 +349,7 @@ export default function Dashboard() {
                                             <td>
                                                 <Link
                                                     to={`/patients/${p.id}`}
-                                                    className="btn-ghost text-xs py-1.5 px-3 gap-1.5"
+                                                    className="btn-ghost text-xs py-1.5 px-3 gap-1.5 active:scale-95"
                                                 >
                                                     <Eye className="w-3.5 h-3.5" />
                                                     View

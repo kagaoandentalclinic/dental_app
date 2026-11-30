@@ -462,7 +462,7 @@ export default function PortalLogin() {
                         )}
 
                         {showAuthOptions && (
-                            <div className={`${isRegister ? 'mt-3 gap-2 text-[10px]' : 'mt-6 gap-3 text-xs'} flex items-center uppercase tracking-[0.18em] text-slate-400`}>
+                            <div className={`${isRegister ? 'mt-3 gap-2 text-xs' : 'mt-6 gap-3 text-xs'} flex items-center uppercase tracking-[0.18em] text-slate-500`}>
                                 <div className="h-px flex-1 bg-slate-200" />
                                 <span>{mode === 'login' ? 'Or sign in with email' : 'Or register with email'}</span>
                                 <div className="h-px flex-1 bg-slate-200" />
@@ -473,11 +473,11 @@ export default function PortalLogin() {
                             {mode === 'register' && (
                                 <div className="grid grid-cols-2 gap-2">
                                     <div>
-                                        <label className="form-label text-[11px] tracking-[0.12em]">First Name</label>
+                                        <label className="form-label text-xs tracking-[0.12em]">First Name</label>
                                         <input className="form-input h-10 text-sm" value={registerForm.first_name} onChange={(e) => setRegisterForm(f => ({ ...f, first_name: e.target.value }))} />
                                     </div>
                                     <div>
-                                        <label className="form-label text-[11px] tracking-[0.12em]">Last Name</label>
+                                        <label className="form-label text-xs tracking-[0.12em]">Last Name</label>
                                         <input className="form-input h-10 text-sm" value={registerForm.last_name} onChange={(e) => setRegisterForm(f => ({ ...f, last_name: e.target.value }))} />
                                     </div>
                                 </div>
@@ -485,9 +485,9 @@ export default function PortalLogin() {
 
                             {!isPasswordResetMode && (
                                 <div>
-                                    <label className={`form-label ${compactCard ? 'text-[11px] tracking-[0.12em]' : ''}`}>Email</label>
+                                    <label className={`form-label ${compactCard ? 'text-xs tracking-[0.12em]' : ''}`}>Email</label>
                                     <div className="relative">
-                                        <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                                        <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
                                         <input
                                             type="email"
                                             className={`form-input pl-10 ${compactCard ? 'h-10 text-sm' : ''}`}
@@ -510,9 +510,9 @@ export default function PortalLogin() {
 
                             {mode === 'register' && (
                                 <div>
-                                    <label className="form-label text-[11px] tracking-[0.12em]">Phone</label>
+                                    <label className="form-label text-xs tracking-[0.12em]">Phone</label>
                                     <div className="relative">
-                                        <Phone className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                                        <Phone className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
                                         <input className="form-input pl-10 h-10 text-sm" value={registerForm.phone} onChange={(e) => setRegisterForm(f => ({ ...f, phone: e.target.value }))} />
                                     </div>
                                 </div>
@@ -520,9 +520,9 @@ export default function PortalLogin() {
 
                             {(mode === 'login' || mode === 'register' || isPasswordResetMode) && (
                                 <div>
-                                    <label className={`form-label ${compactCard ? 'text-[11px] tracking-[0.12em]' : ''}`}>Password</label>
+                                    <label className={`form-label ${compactCard ? 'text-xs tracking-[0.12em]' : ''}`}>Password</label>
                                     <div className="relative">
-                                        <UserRound className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                                        <UserRound className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
                                         <input
                                             type={showPass ? 'text' : 'password'}
                                             className={`form-input pl-10 pr-12 ${compactCard ? 'h-10 text-sm' : ''}`}
@@ -539,7 +539,7 @@ export default function PortalLogin() {
                                                 setRegisterForm(f => ({ ...f, password: e.target.value }));
                                             }}
                                         />
-                                        <button type="button" aria-label="Toggle password visibility" className="absolute right-0 top-0 flex h-full min-w-[44px] items-center justify-center text-slate-400 transition-colors hover:text-slate-600" onClick={() => setShowPass(v => !v)}>
+                                        <button type="button" aria-label="Toggle password visibility" className="absolute right-0 top-0 flex h-full min-w-[44px] items-center justify-center text-slate-500 transition-colors hover:text-slate-600" onClick={() => setShowPass(v => !v)}>
                                             {showPass ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                                         </button>
                                     </div>
@@ -559,9 +559,9 @@ export default function PortalLogin() {
 
                             {(mode === 'register' || isPasswordResetMode) && (
                                 <div>
-                                    <label className="form-label text-[11px] tracking-[0.12em]">Confirm Password</label>
+                                    <label className="form-label text-xs tracking-[0.12em]">Confirm Password</label>
                                     <div className="relative">
-                                        <UserRound className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                                        <UserRound className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
                                         <input
                                             type={showConfirm ? 'text' : 'password'}
                                             className="form-input pl-10 pr-12 h-10 text-sm"
@@ -574,7 +574,7 @@ export default function PortalLogin() {
                                                 setRegisterForm(f => ({ ...f, confirm_password: e.target.value }));
                                             }}
                                         />
-                                        <button type="button" aria-label="Toggle confirm password visibility" className="absolute right-0 top-0 flex h-full min-w-[44px] items-center justify-center text-slate-400 transition-colors hover:text-slate-600" onClick={() => setShowConfirm(v => !v)}>
+                                        <button type="button" aria-label="Toggle confirm password visibility" className="absolute right-0 top-0 flex h-full min-w-[44px] items-center justify-center text-slate-500 transition-colors hover:text-slate-600" onClick={() => setShowConfirm(v => !v)}>
                                             {showConfirm ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                                         </button>
                                     </div>
@@ -620,7 +620,7 @@ export default function PortalLogin() {
                             )}
 
                             {mode === 'register' && (
-                                <p className="text-center text-[11px] leading-4 text-slate-400">
+                                <p className="text-center text-xs leading-4 text-slate-500">
                                     A confirmation email will be sent to activate your account.
                                 </p>
                             )}

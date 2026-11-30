@@ -39,10 +39,11 @@ export default {
           secondary: '#64748b', // mid slate for labels/muted
         },
         // Status / accent colors
-        success: { DEFAULT: '#10b981', light: '#d1fae5', dark: '#065f46' },
-        warning: { DEFAULT: '#f59e0b', light: '#fef3c7', dark: '#92400e' },
-        danger:  { DEFAULT: '#ef4444', light: '#fee2e2', dark: '#991b1b' },
-        info:    { DEFAULT: '#3b82f6', light: '#dbeafe', dark: '#1e40af' },
+        // DEFAULT shades meet WCAG AA (4.5:1+) as text on white and behind white text.
+        success: { DEFAULT: '#047857', light: '#d1fae5', dark: '#065f46' },
+        warning: { DEFAULT: '#b45309', light: '#fef3c7', dark: '#92400e' },
+        danger:  { DEFAULT: '#b91c1c', light: '#fee2e2', dark: '#991b1b' },
+        info:    { DEFAULT: '#1d4ed8', light: '#dbeafe', dark: '#1e40af' },
       },
       fontFamily: {
         sans:    ['"Inter"', '"DM Sans"', 'system-ui', 'sans-serif'],

@@ -44,7 +44,7 @@ export default function ToothButton({ number, status, isUpper, hasChange, style,
     const strokeStyle = isMissing ? '4,3' : undefined;
 
     const numClass = `text-[9px] font-bold leading-none select-none ${
-        hasChange ? 'text-amber-500' : 'text-text-secondary/60'
+        hasChange ? 'text-amber-700' : 'text-text-secondary/60'
     }`;
 
     return (

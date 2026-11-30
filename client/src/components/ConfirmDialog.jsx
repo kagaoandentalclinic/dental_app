@@ -19,7 +19,7 @@ export default function ConfirmDialog({ isOpen, onConfirm, onCancel, title, mess
                     >
                         <div className="flex items-center gap-4 mb-4">
                             <div className="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center shrink-0">
-                                <AlertTriangle className="w-6 h-6 text-red-600" />
+                                <AlertTriangle className="w-6 h-6 text-red-700" />
                             </div>
                             <div>
                                 <h3 className="text-base font-semibold text-text-primary">{title || 'Are you sure?'}</h3>

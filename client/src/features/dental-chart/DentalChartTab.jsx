@@ -254,7 +254,7 @@ export default function DentalChartTab({ patient }) {
                         {tooth.notes}
                     </p>
                 )}
-                <p className="text-[11px] mt-2 opacity-80">
+                <p className="text-xs mt-2 opacity-80">
                     FDI: {payload.notations.fdi} · Universal: {payload.notations.universal}
                 </p>
             </div>
@@ -400,7 +400,7 @@ export default function DentalChartTab({ patient }) {
                                     onClick={() => setSelectedTooth({ number: et.tooth_number, tooth: current, isExtra: true })}
                                 >
                                     <button
-                                        className="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-red-100 text-red-500 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-200 z-10"
+                                        className="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-red-100 text-red-700 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-200 z-10"
                                         onClick={(e) => { e.stopPropagation(); setDeleteExtraTarget(et); }}
                                     >
                                         <Trash2 className="w-3 h-3" />
@@ -414,7 +414,7 @@ export default function DentalChartTab({ patient }) {
                                         {currentCfg.label}
                                     </span>
                                     {current.surface && (
-                                        <p className="text-[11px] text-text-secondary mt-1">{current.surface}</p>
+                                        <p className="text-xs text-text-secondary mt-1">{current.surface}</p>
                                     )}
                                     {changes[et.tooth_number] && (
                                         <span className="absolute top-1.5 left-1.5 w-2 h-2 rounded-full bg-amber-400" />
@@ -441,7 +441,7 @@ export default function DentalChartTab({ patient }) {
                                 Give this supernumerary tooth a descriptive label, e.g. "Mesiodens", "Upper Right 4th Molar", "Lower Extra Premolar".
                             </p>
                             <div>
-                                <label className="form-label">Tooth Label <span className="text-red-500">*</span></label>
+                                <label className="form-label">Tooth Label <span className="text-red-700">*</span></label>
                                 <input
                                     className="form-input"
                                     placeholder="e.g. Mesiodens, 4th Molar..."

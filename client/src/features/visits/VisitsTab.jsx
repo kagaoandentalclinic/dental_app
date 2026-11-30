@@ -186,7 +186,7 @@ function TreatmentMultiPicker({ selected, onChange }) {
         <div className="space-y-3">
             {TREATMENT_OPTION_GROUPS.map((group) => (
                 <div key={group.label}>
-                    <p className="text-[11px] font-semibold uppercase tracking-wide text-text-secondary mb-2">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-text-secondary mb-2">
                         {group.label}
                     </p>
                     <div className="flex flex-wrap gap-2">
@@ -211,7 +211,7 @@ function TreatmentMultiPicker({ selected, onChange }) {
                 </div>
             ))}
             <div>
-                <p className="text-[11px] font-semibold uppercase tracking-wide text-text-secondary mb-2">
+                <p className="text-xs font-semibold uppercase tracking-wide text-text-secondary mb-2">
                     Custom
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -408,7 +408,7 @@ function VisitForm({ patientId, visit, orthoCase, onSave, onClose }) {
                 </label>
                 <VisitTypeMultiPicker selected={form.visit_types} onChange={setVisitTypes} />
                 {form.visit_types.length === 0 && (
-                    <p className="text-xs text-amber-500 mt-1.5 flex items-center gap-1">
+                    <p className="text-xs text-amber-700 mt-1.5 flex items-center gap-1">
                         <span>⚠</span> Select at least one visit type
                     </p>
                 )}
@@ -431,7 +431,7 @@ function VisitForm({ patientId, visit, orthoCase, onSave, onClose }) {
                         </span>
                     </label>
                     {orthoMode && otherVisitTypes.length > 0 && (
-                        <p className="text-xs text-amber-600">
+                        <p className="text-xs text-amber-700">
                             ⚠ Other visit types are selected. Remove them and add them as a separate visit.
                         </p>
                     )}
@@ -494,7 +494,7 @@ function VisitForm({ patientId, visit, orthoCase, onSave, onClose }) {
                 </label>
                 <TreatmentMultiPicker selected={form.treatment_performed} onChange={setTreatments} />
                 {form.treatment_performed.length === 0 && (
-                    <p className="text-xs text-amber-500 mt-1.5 flex items-center gap-1">
+                    <p className="text-xs text-amber-700 mt-1.5 flex items-center gap-1">
                         <span>⚠</span> Select at least one treatment
                     </p>
                 )}
@@ -583,15 +583,15 @@ function VisitForm({ patientId, visit, orthoCase, onSave, onClose }) {
                     </p>
                     <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2">
-                            <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Total</p>
+                            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Total</p>
                             <p className="text-sm font-bold text-slate-800">{formatMoneyPreview(form.cost)}</p>
                         </div>
                         <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2">
-                            <p className="text-[11px] font-semibold uppercase tracking-wide text-emerald-500">Paid</p>
+                            <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700">Paid</p>
                             <p className="text-sm font-bold text-emerald-700">{formatMoneyPreview(form.partial_amount_paid)}</p>
                         </div>
                         <div className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2">
-                            <p className="text-[11px] font-semibold uppercase tracking-wide text-amber-500">Balance</p>
+                            <p className="text-xs font-semibold uppercase tracking-wide text-amber-700">Balance</p>
                             <p className="text-sm font-bold text-amber-700">{formatCurrency(remainingPreview)}</p>
                         </div>
                     </div>
@@ -668,7 +668,7 @@ function PaymentForm({ patientId, visit, payment, onSave, onClose }) {
             <div className="bg-bg rounded-xl p-4 space-y-2 text-sm">
                 <div className="flex justify-between"><span className="text-text-secondary">Visit:</span><span className="font-semibold">{formatDate(visit.visit_date)}</span></div>
                 <div className="flex justify-between"><span className="text-text-secondary">Total Cost:</span><span className="font-semibold">{formatCurrency(totalCost)}</span></div>
-                <div className="flex justify-between"><span className="text-text-secondary">Paid (other payments):</span><span className="font-semibold text-green-600">{formatCurrency(paidByOthers)}</span></div>
+                <div className="flex justify-between"><span className="text-text-secondary">Paid (other payments):</span><span className="font-semibold text-green-700">{formatCurrency(paidByOthers)}</span></div>
                 <div className="flex justify-between"><span className="text-text-secondary">Balance before this payment:</span><span className="font-semibold">{formatCurrency(balanceBefore)}</span></div>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -732,7 +732,7 @@ function FinancialSummary({ visits, orthoCase }) {
                 </div>
                 <div className={`card p-3 sm:p-4 text-center border-t-[3px] ${outstanding > 0 ? 'border-t-red-500' : 'border-t-gray-300'}`}>
                     <p className="text-xs text-text-secondary uppercase tracking-wide font-medium">Outstanding</p>
-                    <p className={`text-lg font-bold mt-0.5 ${outstanding > 0 ? 'text-red-600' : 'text-text-secondary'}`}>
+                    <p className={`text-lg font-bold mt-0.5 ${outstanding > 0 ? 'text-red-700' : 'text-text-secondary'}`}>
                         {formatCurrency(Math.max(0, outstanding))}
                     </p>
                 </div>
@@ -787,7 +787,7 @@ function PaymentLedger({ visit, onPrint, onEdit, onDelete }) {
                                 <button className="btn-icon" title="Edit payment" onClick={() => onEdit(payment)}>
                                     <Pencil className="w-3.5 h-3.5" />
                                 </button>
-                                <button className="btn-icon text-red-500 hover:text-red-600" title="Delete payment" onClick={() => onDelete(payment)}>
+                                <button className="btn-icon text-red-700 hover:text-red-700" title="Delete payment" onClick={() => onDelete(payment)}>
                                     <Trash2 className="w-3.5 h-3.5" />
                                 </button>
                             </div>
@@ -817,7 +817,7 @@ function OrthoVisitCard({ entry, index, onPrintReceipt }) {
                     <div className="flex flex-wrap items-center gap-2 mb-2">
                         <span className="badge text-xs badge-purple">Ortho Adjustment</span>
                         {paid > 0 && (
-                            <span className="text-xs font-medium text-orange-600">
+                            <span className="text-xs font-medium text-orange-700">
                                 Paid {formatCurrency(paid)} | Balance {formatCurrency(balance)}
                             </span>
                         )}
@@ -1061,7 +1061,7 @@ export default function VisitsTab({ patient }) {
                                             {payment && <span className={`badge text-xs ${payment.class}`}>{payment.label}</span>}
                                             {v.cost && <span className="text-xs font-medium text-text-secondary">{formatCurrency(v.cost)}</span>}
                                             {v.payment_status !== 'insurance' && visitPaid > 0 && visitBalance > 0 && (
-                                                <span className="text-xs font-medium text-orange-600">
+                                                <span className="text-xs font-medium text-orange-700">
                                                     Paid {formatCurrency(visitPaid)} | Balance {formatCurrency(visitBalance)}
                                                 </span>
                                             )}
@@ -1098,7 +1098,7 @@ export default function VisitsTab({ patient }) {
                                         {/* Quick mark as paid */}
                                         {(v.payment_status === 'pending' || v.payment_status === 'partial') && (
                                             <button
-                                                className="btn-icon text-green-600 hover:bg-green-50"
+                                                className="btn-icon text-green-700 hover:bg-green-50"
                                                 title="Mark as Paid (records the remaining balance)"
                                                 disabled={markingPaid === v.id}
                                                 onClick={() => handleMarkPaid(v)}
@@ -1147,7 +1147,7 @@ export default function VisitsTab({ patient }) {
                                             <Pencil className="w-4 h-4" />
                                         </button>
                                         <button
-                                            className="btn-icon text-red-500 hover:text-red-600"
+                                            className="btn-icon text-red-700 hover:text-red-700"
                                             onClick={() => setDeleteVisit(v)}
                                         >
                                             <Trash2 className="w-4 h-4" />

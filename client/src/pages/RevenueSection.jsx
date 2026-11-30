@@ -83,7 +83,7 @@ function MetricCard({ icon: Icon, iconBg, iconColor, label, value, sublabel, sub
                 {loading ? (
                     <Skeleton className="h-3.5 w-24 mt-1" />
                 ) : (
-                    <p className={`text-[11px] mt-1 font-medium ${sublabelColor || 'text-slate-400'}`}>{sublabel}</p>
+                    <p className={`text-xs mt-1 font-medium ${sublabelColor || 'text-slate-500'}`}>{sublabel}</p>
                 )}
             </div>
         </motion.div>
@@ -193,7 +193,7 @@ function RevenueTrendChart({
             <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <div>
                     <h3 className="font-semibold text-slate-800">Revenue Trend</h3>
-                    <p className="text-xs text-slate-400 mt-0.5">
+                    <p className="text-xs text-slate-500 mt-0.5">
                         {isCustom ? 'Daily collected revenue and new balances' : 'Monthly collected revenue and new balances'}
                         {' • '}
                         {dateBasis === 'recorded' ? 'using record entry date' : 'using activity date'}
@@ -233,7 +233,7 @@ function RevenueTrendChart({
                     transition={{ duration: 0.2 }}
                     className="mb-4 rounded-xl border border-slate-200 bg-slate-50 p-3"
                 >
-                    <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Date basis</p>
+                    <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Date basis</p>
                     <div className="mt-2 flex flex-wrap items-center gap-2">
                         {DATE_BASES.map((option) => (
                             <button
@@ -261,7 +261,7 @@ function RevenueTrendChart({
                     className="flex flex-wrap items-end gap-3 mb-4 p-3 bg-slate-50 rounded-xl border border-slate-200"
                 >
                     <div className="flex-1 min-w-[130px]">
-                        <label className="block text-[10px] font-semibold text-slate-400 uppercase tracking-wide mb-1">From</label>
+                        <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">From</label>
                         <input
                             type="date"
                             max={customTo || today}
@@ -271,7 +271,7 @@ function RevenueTrendChart({
                         />
                     </div>
                     <div className="flex-1 min-w-[130px]">
-                        <label className="block text-[10px] font-semibold text-slate-400 uppercase tracking-wide mb-1">To</label>
+                        <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">To</label>
                         <input
                             type="date"
                             min={customFrom || undefined}
@@ -282,10 +282,10 @@ function RevenueTrendChart({
                         />
                     </div>
                     {(!customFrom || !customTo) && (
-                        <p className="w-full text-[11px] text-amber-500">Select both dates to load data.</p>
+                        <p className="w-full text-xs text-amber-700">Select both dates to load data.</p>
                     )}
                     {customFrom && customTo && (
-                        <p className="w-full text-[11px] text-emerald-600 font-medium">Showing: {customFrom} → {customTo}</p>
+                        <p className="w-full text-xs text-emerald-700 font-medium">Showing: {customFrom} → {customTo}</p>
                     )}
                 </motion.div>
             )}
@@ -306,11 +306,11 @@ function RevenueTrendChart({
                         })}
                     </div>
                 ) : isCustom && (!customFrom || !customTo) ? (
-                    <div className="absolute inset-0 flex flex-col items-center justify-center text-slate-300 gap-2">
+                    <div className="absolute inset-0 flex flex-col items-center justify-center text-slate-500 gap-2">
                         <svg className="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                         </svg>
-                        <p className="text-sm font-medium text-slate-400">Pick a date range above</p>
+                        <p className="text-sm font-medium text-slate-500">Pick a date range above</p>
                     </div>
                 ) : (
                     <Bar
@@ -331,10 +331,10 @@ function RevenueTrendChart({
             </div>
 
             {!loading && trend?.length && drilldownEnabled ? (
-                <p className="mt-3 text-[11px] text-slate-400">Click a bar to open the exact records behind that day.</p>
+                <p className="mt-3 text-xs text-slate-500">Click a bar to open the exact records behind that day.</p>
             ) : null}
             {!loading && trend?.length && !drilldownEnabled ? (
-                <p className="mt-3 text-[11px] text-slate-400">Drilldown is available in Custom range so each click opens a single-day record view.</p>
+                <p className="mt-3 text-xs text-slate-500">Drilldown is available in Custom range so each click opens a single-day record view.</p>
             ) : null}
         </motion.div>
     );
@@ -368,7 +368,7 @@ function ServiceBreakdown({ services, loading }) {
             <div className="mb-4 flex items-start justify-between gap-3">
                 <div>
                     <h3 className="font-semibold text-slate-800">Revenue by Service</h3>
-                    <p className="text-xs text-slate-400 mt-0.5">Top contributors this month</p>
+                    <p className="text-xs text-slate-500 mt-0.5">Top contributors this month</p>
                 </div>
                 {!loading ? (
                     <span className="badge-gray">
@@ -378,7 +378,7 @@ function ServiceBreakdown({ services, loading }) {
             </div>
 
             {!loading && monthlyTotal <= 0 ? (
-                <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 px-4 py-8 text-center text-sm text-slate-400">
+                <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 px-4 py-8 text-center text-sm text-slate-500">
                     No service revenue recorded for this month yet.
                 </div>
             ) : (
@@ -398,7 +398,7 @@ function ServiceBreakdown({ services, loading }) {
                                     ) : (
                                         <div className="text-right">
                                             <span className="text-xs font-semibold text-slate-700 tabular-nums">{peso(amount)}</span>
-                                            <p className="text-[10px] text-slate-400">{pct.toFixed(0)}%</p>
+                                            <p className="text-xs text-slate-500">{pct.toFixed(0)}%</p>
                                         </div>
                                     )}
                                 </div>
@@ -481,7 +481,7 @@ function RevenueDrilldownPanel({
             <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                     <h3 className="font-semibold text-slate-800">Revenue Drilldown</h3>
-                    <p className="text-xs text-slate-400 mt-0.5">{summary}</p>
+                    <p className="text-xs text-slate-500 mt-0.5">{summary}</p>
                 </div>
                 <div className="flex flex-wrap items-center justify-end gap-2">
                     <div className="flex items-center gap-1 bg-slate-100 rounded-xl p-1">
@@ -518,11 +518,11 @@ function RevenueDrilldownPanel({
             </div>
 
             {!hasRange ? (
-                <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 px-4 py-8 text-center text-sm text-slate-400">
+                <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 px-4 py-8 text-center text-sm text-slate-500">
                     Select both custom dates above to load daily revenue and patient records.
                 </div>
             ) : !bucket ? (
-                <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 px-4 py-8 text-center text-sm text-slate-400">
+                <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 px-4 py-8 text-center text-sm text-slate-500">
                     Click a daily bar from the chart above to see the exact patients behind that revenue total.
                 </div>
             ) : loading ? (
@@ -543,15 +543,15 @@ function RevenueDrilldownPanel({
                 <>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div className="card-sm">
-                            <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400 mb-1">Selected Period</p>
+                            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">Selected Period</p>
                             <p className="text-sm font-semibold text-slate-700">{bucket.label}</p>
                         </div>
                         <div className="card-sm">
-                            <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400 mb-1">Total</p>
+                            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">Total</p>
                             <p className="text-lg font-bold text-slate-800">{peso(data?.total)}</p>
                         </div>
                         <div className="card-sm">
-                            <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400 mb-1">Records</p>
+                            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">Records</p>
                             <p className="text-lg font-bold text-slate-800">{data?.count ?? 0}</p>
                         </div>
                     </div>
@@ -571,11 +571,11 @@ function RevenueDrilldownPanel({
                             <table className="min-w-full divide-y divide-slate-200 text-sm">
                                 <thead className="bg-slate-50">
                                     <tr>
-                                        <th className="px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-wide text-slate-400">Patient</th>
-                                        <th className="px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-wide text-slate-400">Type</th>
-                                        <th className="px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-wide text-slate-400">Activity Date</th>
-                                        <th className="px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-wide text-slate-400">Recorded Date</th>
-                                        <th className="px-4 py-3 text-right text-[11px] font-semibold uppercase tracking-wide text-slate-400">Amount</th>
+                                        <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Patient</th>
+                                        <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Type</th>
+                                        <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Activity Date</th>
+                                        <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Recorded Date</th>
+                                        <th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wide text-slate-500">Amount</th>
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-slate-100 bg-white">
@@ -585,7 +585,7 @@ function RevenueDrilldownPanel({
                                                 <Link to={`/patients/${row.patientId}`} className="font-medium text-slate-700 hover:text-primary">
                                                     {row.patientName}
                                                 </Link>
-                                                {row.details ? <p className="text-[11px] text-slate-400 mt-0.5">{row.details}</p> : null}
+                                                {row.details ? <p className="text-xs text-slate-500 mt-0.5">{row.details}</p> : null}
                                             </td>
                                             <td className="px-4 py-3">
                                                 <div className="flex flex-col items-start gap-1">
@@ -602,7 +602,7 @@ function RevenueDrilldownPanel({
                             </table>
                         </div>
                     ) : (
-                        <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 px-4 py-8 text-center text-sm text-slate-400">
+                        <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 px-4 py-8 text-center text-sm text-slate-500">
                             No {metric === 'collected' ? 'collected' : 'outstanding'} records matched this period for the selected source.
                         </div>
                     )}
@@ -629,11 +629,11 @@ function OutstandingMiniList({ patients, loading }) {
             <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100">
                 <div className="flex items-center gap-2">
                     <div className="w-7 h-7 rounded-lg bg-red-50 flex items-center justify-center">
-                        <AlertCircle className="w-3.5 h-3.5 text-red-500" />
+                        <AlertCircle className="w-3.5 h-3.5 text-red-700" />
                     </div>
                     <div>
                         <h3 className="font-semibold text-slate-800 text-sm">Outstanding Balances</h3>
-                        <p className="text-[11px] text-slate-400">Top 5 patients by amount owed</p>
+                        <p className="text-xs text-slate-500">Top 5 patients by amount owed</p>
                     </div>
                 </div>
                 <Link to="/patients?outstanding=1" className="flex items-center gap-1 text-xs font-semibold text-primary hover:text-primary-light transition-colors">
@@ -659,15 +659,15 @@ function OutstandingMiniList({ patients, loading }) {
                             <PatientAvatar patient={patient} />
                             <div className="flex-1 min-w-0">
                                 <p className="text-sm font-medium text-slate-800 truncate">{formatName(patient, 'last-first')}</p>
-                                <p className="text-[11px] text-slate-400">Last visit: {patient.last_visit ? formatDate(patient.last_visit) : '—'}</p>
+                                <p className="text-xs text-slate-500">Last visit: {patient.last_visit ? formatDate(patient.last_visit) : '—'}</p>
                             </div>
                             <AmountBadge amount={patient.outstanding_amount} />
                         </Link>
                     ))
                 ) : (
-                    <div className="flex flex-col items-center justify-center py-10 text-slate-400">
+                    <div className="flex flex-col items-center justify-center py-10 text-slate-500">
                         <div className="w-10 h-10 rounded-full bg-emerald-50 flex items-center justify-center mb-2">
-                            <span className="text-emerald-500 text-xl">✓</span>
+                            <span className="text-emerald-700 text-xl">✓</span>
                         </div>
                         <p className="text-sm font-medium">No outstanding balances</p>
                     </div>
@@ -796,8 +796,8 @@ export default function RevenueSection() {
             : data.thisMonth > 0 ? 100 : 0
         : null;
 
-    const deltaColor = moDelta === null ? 'text-slate-400' : moDelta > 0 ? 'text-emerald-600' : moDelta < 0 ? 'text-red-500' : 'text-slate-400';
-    const collectionFlagColor = data?.collectionRate < 80 ? 'text-red-600' : 'text-slate-800';
+    const deltaColor = moDelta === null ? 'text-slate-500' : moDelta > 0 ? 'text-emerald-700' : moDelta < 0 ? 'text-red-700' : 'text-slate-500';
+    const collectionFlagColor = data?.collectionRate < 80 ? 'text-red-700' : 'text-slate-800';
     const revenueComparisonLabel = moDelta === null
         ? `vs ${data?.lastMonthName || 'last month'}`
         : `${moDelta >= 0 ? '+' : ''}${moDelta}% vs ${data?.lastMonthName || 'last month'}`;
@@ -818,7 +818,7 @@ export default function RevenueSection() {
                 <BarChart2 className="w-4 h-4 text-primary" />
                 <div>
                     <h2 className="text-sm font-bold text-slate-700 uppercase tracking-wider">Revenue Overview</h2>
-                    <p className="text-xs text-slate-400">A simpler snapshot of collections, balances, and service mix.</p>
+                    <p className="text-xs text-slate-500">A simpler snapshot of collections, balances, and service mix.</p>
                 </div>
             </div>
 
@@ -827,7 +827,7 @@ export default function RevenueSection() {
                     index={0}
                     icon={Banknote}
                     iconBg="bg-emerald-50"
-                    iconColor="text-emerald-600"
+                    iconColor="text-emerald-700"
                     label="Monthly Revenue"
                     value={data ? peso(data.thisMonth) : null}
                     sublabel={revenueComparisonLabel}
@@ -839,7 +839,7 @@ export default function RevenueSection() {
                     index={1}
                     icon={Banknote}
                     iconBg="bg-slate-100"
-                    iconColor="text-slate-400"
+                    iconColor="text-slate-500"
                     label="Last Month"
                     value={data ? peso(data.lastMonth) : null}
                     sublabel={data?.lastMonthName ?? '—'}
@@ -850,22 +850,22 @@ export default function RevenueSection() {
                     index={showComparisonCard ? 2 : 1}
                     icon={AlertCircle}
                     iconBg="bg-red-50"
-                    iconColor="text-red-500"
+                    iconColor="text-red-700"
                     label="Total Outstanding"
                     value={data ? peso(data.outstanding) : null}
                     sublabel={data ? `${data.outstandingPatientCount} patient${data.outstandingPatientCount !== 1 ? 's' : ''} with balance` : '—'}
-                    sublabelColor="text-red-400"
+                    sublabelColor="text-red-700"
                     loading={loading}
                 />
                 <MetricCard
                     index={showComparisonCard ? 3 : 2}
                     icon={Percent}
                     iconBg={data?.collectionRate < 80 ? 'bg-red-50' : 'bg-teal-50'}
-                    iconColor={data?.collectionRate < 80 ? 'text-red-500' : 'text-teal-600'}
+                    iconColor={data?.collectionRate < 80 ? 'text-red-700' : 'text-teal-700'}
                     label="Overall Collection Rate"
                     value={data ? `${data.collectionRate}%` : null}
                     sublabel={data?.collectionRate < 80 ? 'Overall paid vs billed is below target' : 'Overall paid vs billed is on track'}
-                    sublabelColor={data?.collectionRate < 80 ? 'text-red-400' : 'text-emerald-500'}
+                    sublabelColor={data?.collectionRate < 80 ? 'text-red-700' : 'text-emerald-700'}
                     flag={collectionFlagColor}
                     loading={loading}
                 />

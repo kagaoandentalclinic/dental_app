@@ -24,7 +24,7 @@ function getDeviceId() {
 const Field = ({ label, required, error, children }) => (
     <div>
         <label className="form-label">
-            {label}{required && <span className="text-red-500 ml-0.5">*</span>}
+            {label}{required && <span className="text-red-700 ml-0.5">*</span>}
         </label>
         {children}
         {error && <p className="form-error">{error}</p>}
@@ -173,7 +173,7 @@ export default function AppointmentForm() {
                     {pageState === 'not_found' && (
                         <motion.div key="not_found" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}>
                             <StatusScreen
-                                icon={AlertCircle} iconBg="bg-gray-100" iconColor="text-gray-400"
+                                icon={AlertCircle} iconBg="bg-gray-100" iconColor="text-gray-500"
                                 title="Form Not Found"
                                 subtitle="This appointment form link is invalid or no longer available."
                                 note="Please contact clinic staff for a valid link."
@@ -184,7 +184,7 @@ export default function AppointmentForm() {
                     {pageState === 'disabled' && (
                         <motion.div key="disabled" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}>
                             <StatusScreen
-                                icon={Ban} iconBg="bg-amber-50" iconColor="text-amber-500"
+                                icon={Ban} iconBg="bg-amber-50" iconColor="text-amber-700"
                                 title="Form Unavailable"
                                 subtitle="Online appointment requests are currently closed."
                                 note="Please call the clinic or visit in person to book."
@@ -196,7 +196,7 @@ export default function AppointmentForm() {
                         <motion.div key="success" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}
                             className="card text-center py-14 px-6">
                             <div className="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-5">
-                                <CheckCircle className="w-10 h-10 text-green-600" />
+                                <CheckCircle className="w-10 h-10 text-green-700" />
                             </div>
                             <h2 className="font-display text-2xl font-bold text-text-primary mb-2">
                                 Request Received{patientName ? `, ${patientName}` : ''}!
@@ -231,7 +231,7 @@ export default function AppointmentForm() {
                             <div className="card bg-primary/5 border border-primary/20">
                                 <p className="text-sm text-text-primary">
                                     Already a patient? Fill in your details below to request an appointment.
-                                    Fields marked with <span className="text-red-500 font-bold mx-1">*</span> are required.
+                                    Fields marked with <span className="text-red-700 font-bold mx-1">*</span> are required.
                                 </p>
                             </div>
 

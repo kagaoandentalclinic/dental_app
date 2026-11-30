@@ -283,7 +283,7 @@ export default function PatientIntake() {
                             <StatusScreen
                                 icon={AlertCircle}
                                 iconBg="bg-gray-100"
-                                iconColor="text-gray-400"
+                                iconColor="text-gray-500"
                                 title="Form Not Found"
                                 subtitle="This registration form link is invalid or no longer available."
                                 note="Please contact clinic staff for a valid link."
@@ -296,7 +296,7 @@ export default function PatientIntake() {
                             <StatusScreen
                                 icon={Ban}
                                 iconBg="bg-amber-50"
-                                iconColor="text-amber-500"
+                                iconColor="text-amber-700"
                                 title="Registration Unavailable"
                                 subtitle="The new patient registration form is currently closed."
                                 note="Please check back later or contact staff directly."
@@ -307,7 +307,7 @@ export default function PatientIntake() {
                     {pageState === 'success' && (
                         <motion.div key="success" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="card text-center py-14 px-6">
                             <div className={`w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-5 ${wasUpdated ? 'bg-blue-100' : 'bg-green-100'}`}>
-                                <CheckCircle className={`w-10 h-10 ${wasUpdated ? 'text-blue-600' : 'text-green-600'}`} />
+                                <CheckCircle className={`w-10 h-10 ${wasUpdated ? 'text-blue-600' : 'text-green-700'}`} />
                             </div>
                             <h2 className="font-display text-2xl font-bold text-text-primary mb-2">
                                 {wasUpdated ? `Welcome back, ${patientName}!` : `Thank you, ${patientName}!`}
@@ -335,7 +335,7 @@ export default function PatientIntake() {
                             <div className="card bg-primary/5 border border-primary/20">
                                 <p className="text-sm text-text-primary">
                                     Welcome! Please fill in your information below. Fields marked with
-                                    <span className="text-red-500 font-bold mx-1">*</span> are required.
+                                    <span className="text-red-700 font-bold mx-1">*</span> are required.
                                 </p>
                             </div>
 
@@ -491,7 +491,7 @@ export default function PatientIntake() {
                         <div className="p-5">
                             {cameraError ? (
                                 <div className="text-center py-6 space-y-4">
-                                    <p className="text-sm text-red-500">{cameraError}</p>
+                                    <p className="text-sm text-red-700">{cameraError}</p>
                                     <button
                                         type="button"
                                         className="btn-secondary"

@@ -53,10 +53,10 @@ export function ToastProvider({ children }) {
 
 function Toast({ message, type, onClose }) {
     const configs = {
-        success: { icon: CheckCircle, bg: 'bg-green-50 border-green-200', icon_cls: 'text-green-600', title: 'Success' },
-        error: { icon: XCircle, bg: 'bg-red-50 border-red-200', icon_cls: 'text-red-600', title: 'Error' },
+        success: { icon: CheckCircle, bg: 'bg-green-50 border-green-200', icon_cls: 'text-green-700', title: 'Success' },
+        error: { icon: XCircle, bg: 'bg-red-50 border-red-200', icon_cls: 'text-red-700', title: 'Error' },
         info: { icon: Info, bg: 'bg-blue-50 border-blue-200', icon_cls: 'text-blue-600', title: 'Info' },
-        warning: { icon: AlertTriangle, bg: 'bg-amber-50 border-amber-200', icon_cls: 'text-amber-600', title: 'Warning' },
+        warning: { icon: AlertTriangle, bg: 'bg-amber-50 border-amber-200', icon_cls: 'text-amber-700', title: 'Warning' },
     };
     const cfg = configs[type] || configs.info;
     const Icon = cfg.icon;

@@ -285,7 +285,7 @@ export default function PhotosTab({ patient }) {
                         <div className="p-5">
                             {cameraError ? (
                                 <div className="text-center py-8">
-                                    <p className="text-sm text-red-500 mb-4">{cameraError}</p>
+                                    <p className="text-sm text-red-700 mb-4">{cameraError}</p>
                                     <button className="btn-secondary" onClick={closeCamera}>Close</button>
                                 </div>
                             ) : (

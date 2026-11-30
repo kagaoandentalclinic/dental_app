@@ -101,7 +101,7 @@ function MobileAgendaView({ weekDays, appointments, onApptClick, onSlotClick, lo
                         </div>
 
                         {dayAppts.length === 0 ? (
-                            <p className="px-4 py-3 text-sm text-slate-400 italic">No appointments</p>
+                            <p className="px-4 py-3 text-sm text-slate-500 italic">No appointments</p>
                         ) : (
                             <div className="divide-y divide-slate-100">
                                 {dayAppts.map(appt => {
@@ -117,7 +117,7 @@ function MobileAgendaView({ weekDays, appointments, onApptClick, onSlotClick, lo
                                                 <p className="font-medium text-text-primary text-sm truncate">
                                                     {appt.last_name}, {appt.first_name}
                                                 </p>
-                                                <p className="text-xs text-slate-400 mt-0.5">
+                                                <p className="text-xs text-slate-500 mt-0.5">
                                                     {format(new Date(appt.appointment_date), 'h:mm a')} · {capitalize(appt.appointment_type)} · {appt.duration_minutes} min
                                                 </p>
                                             </div>
@@ -152,9 +152,9 @@ function ApptCard({ appt, onClick }) {
             style={{ top, height }}
             title={`${name} — ${time}`}
         >
-            <p className="text-[11px] font-bold leading-tight truncate">{name}</p>
+            <p className="text-xs font-bold leading-tight truncate">{name}</p>
             {height >= 38 && (
-                <p className="text-[10px] opacity-80 truncate">{time} · {capitalize(appt.appointment_type)}</p>
+                <p className="text-xs opacity-80 truncate">{time} · {capitalize(appt.appointment_type)}</p>
             )}
         </button>
     );
@@ -334,20 +334,20 @@ function AppointmentForm({ initial, staff, onSave, onClose }) {
         <form onSubmit={handleSubmit} className="space-y-4">
             {/* Patient */}
             <div>
-                <label className="form-label">Patient <span className="text-red-500">*</span></label>
+                <label className="form-label">Patient <span className="text-red-700">*</span></label>
                 <PatientSearch value={patient} onChange={setPatient} error={errors.patient} />
             </div>
 
             {/* Date + Time */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                    <label className="form-label">Date <span className="text-red-500">*</span></label>
+                    <label className="form-label">Date <span className="text-red-700">*</span></label>
                     <input type="date" className={`form-input ${errors.date ? 'border-red-400' : ''}`}
                         value={form.date} onChange={set('date')} />
                     {errors.date && <p className="form-error">{errors.date}</p>}
                 </div>
                 <div>
-                    <label className="form-label">Time <span className="text-red-500">*</span></label>
+                    <label className="form-label">Time <span className="text-red-700">*</span></label>
                     <select
                         className={`form-select ${errors.time ? 'border-red-400' : ''}`}
                         value={form.time}
@@ -496,7 +496,7 @@ function ApptDetail({ appt, onEdit, onDelete, onClose }) {
             )}
 
             <div className="flex flex-col-reverse sm:flex-row sm:justify-between gap-3 pt-1">
-                <button className="btn-ghost text-red-500 hover:bg-red-50 hover:text-red-600 text-sm w-full sm:w-auto"
+                <button className="btn-ghost text-red-700 hover:bg-red-50 hover:text-red-700 text-sm w-full sm:w-auto"
                     onClick={onDelete}>
                     <Trash2 className="w-4 h-4" /> Delete
                 </button>
@@ -696,7 +696,7 @@ export default function Appointments() {
                                         {HOURS.map(h => (
                                             <div key={h} className="absolute w-full flex items-start justify-end pr-1.5"
                                                 style={{ top: Math.max(0, (h - START_HOUR) * HOUR_HEIGHT - 8), height: HOUR_HEIGHT }}>
-                                                <span className="text-[10px] text-text-secondary font-medium">
+                                                <span className="text-xs text-text-secondary font-medium">
                                                     {h === 12 ? '12pm' : h > 12 ? `${h - 12}pm` : `${h}am`}
                                                 </span>
                                             </div>

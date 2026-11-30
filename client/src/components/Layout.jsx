@@ -67,14 +67,14 @@ function NotificationDropdown({ onClose }) {
                 ) : total === 0 ? (
                     <div className="py-10 text-center">
                         <Bell className="w-8 h-8 text-slate-200 mx-auto mb-2" />
-                        <p className="text-sm text-slate-400">You're all caught up!</p>
+                        <p className="text-sm text-slate-500">You're all caught up!</p>
                     </div>
                 ) : (
                     <>
                         {/* Pending requests */}
                         {data.pending.length > 0 && (
                             <div>
-                                <p className="px-4 pt-3 pb-1 text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                                <p className="px-4 pt-3 pb-1 text-xs font-bold uppercase tracking-widest text-slate-500">
                                     Pending Requests
                                 </p>
                                 {data.pending.map(appt => (
@@ -82,13 +82,13 @@ function NotificationDropdown({ onClose }) {
                                         className="w-full text-left px-4 py-3 hover:bg-slate-50 transition-colors flex items-start gap-3 border-b border-slate-100 last:border-0"
                                     >
                                         <div className="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center shrink-0 mt-0.5">
-                                            <Clock className="w-4 h-4 text-amber-600" />
+                                            <Clock className="w-4 h-4 text-amber-700" />
                                         </div>
                                         <div className="min-w-0">
                                             <p className="text-sm font-medium text-text-primary truncate">
                                                 {appt.last_name}, {appt.first_name}
                                             </p>
-                                            <p className="text-xs text-slate-400 mt-0.5">
+                                            <p className="text-xs text-slate-500 mt-0.5">
                                                 Requested {capitalize(appt.appointment_type)} · {format(new Date(appt.appointment_date), 'MMM d, h:mm a')}
                                             </p>
                                         </div>
@@ -100,7 +100,7 @@ function NotificationDropdown({ onClose }) {
                         {/* Today's schedule */}
                         {data.today.length > 0 && (
                             <div>
-                                <p className="px-4 pt-3 pb-1 text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                                <p className="px-4 pt-3 pb-1 text-xs font-bold uppercase tracking-widest text-slate-500">
                                     Today's Schedule
                                 </p>
                                 {data.today.map(appt => (
@@ -114,7 +114,7 @@ function NotificationDropdown({ onClose }) {
                                             <p className="text-sm font-medium text-text-primary truncate">
                                                 {appt.last_name}, {appt.first_name}
                                             </p>
-                                            <p className="text-xs text-slate-400 mt-0.5">
+                                            <p className="text-xs text-slate-500 mt-0.5">
                                                 {capitalize(appt.appointment_type)} · {format(new Date(appt.appointment_date), 'h:mm a')}
                                             </p>
                                         </div>
@@ -208,7 +208,7 @@ export default function Layout() {
                                 {pageInfo.title}
                             </h1>
                             {pageInfo.subtitle && (
-                                <p className="hidden sm:block text-xs text-slate-400 leading-tight">
+                                <p className="hidden sm:block text-xs text-slate-500 leading-tight">
                                     {pageInfo.subtitle}
                                 </p>
                             )}
@@ -220,7 +220,7 @@ export default function Layout() {
 
                         {/* Date chip — desktop only */}
                         <div className="hidden md:flex items-center gap-1.5 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl">
-                            <Calendar className="w-3.5 h-3.5 text-slate-400" />
+                            <Calendar className="w-3.5 h-3.5 text-slate-500" />
                             <span className="text-xs font-medium text-slate-500">
                                 {format(new Date(), 'EEE, MMM d')}
                             </span>
@@ -252,7 +252,7 @@ export default function Layout() {
                                 <p className="text-xs font-semibold text-text-primary leading-tight">
                                     {admin?.full_name || 'Admin'}
                                 </p>
-                                <p className="text-[10px] text-slate-400 leading-tight">
+                                <p className="text-xs text-slate-500 leading-tight">
                                     {capitalize(admin?.role || 'admin')}
                                 </p>
                             </div>

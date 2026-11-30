@@ -41,6 +41,12 @@ function SkeletonRow() {
 export default function PatientList() {
     const [searchParams, setSearchParams] = useSearchParams();
     const [data, setData] = useState({ patients: [], total: 0, totalPages: 1 });
+    const [openingId, setOpeningId] = useState(null);
+    const openPatient = (id) => {
+        // Highlight the chosen row; it stays visible while the page transition plays.
+        setOpeningId(id);
+        navigate(`/patients/${id}`);
+    };
     const [search, setSearch] = useState(() => searchParams.get('search') || '');
     const [page, setPage] = useState(() => getInitialPage(searchParams));
     const [sortCol, setSortCol] = useState(() => getInitialSort(searchParams));
@@ -244,8 +250,9 @@ export default function PatientList() {
                                         initial={{ opacity: 0 }}
                                         animate={{ opacity: 1 }}
                                         transition={{ delay: idx * 0.03 }}
-                                        className="cursor-pointer"
-                                        onClick={() => navigate(`/patients/${p.id}`)}
+                                        whileTap={{ scale: 0.99 }}
+                                        className={`group cursor-pointer transition-colors ${openingId === p.id ? '!bg-primary/10' : ''}`}
+                                        onClick={() => openPatient(p.id)}
                                     >
                                         <td className="hidden md:table-cell text-slate-400 tabular-nums">{start + idx}</td>
                                         <td>
@@ -254,14 +261,14 @@ export default function PatientList() {
                                                     <img
                                                         src={p.profile_photo}
                                                         alt={formatName(p, 'last-first')}
-                                                        className="w-8 h-8 rounded-full object-cover shrink-0 border-2 border-white shadow-sm"
+                                                        className="w-8 h-8 rounded-full object-cover shrink-0 border-2 border-white shadow-sm transition-transform duration-200 group-hover:scale-110"
                                                     />
                                                 ) : (
-                                                    <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-xs shrink-0">
+                                                    <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-xs shrink-0 transition-all duration-200 group-hover:scale-110 group-hover:bg-primary group-hover:text-white">
                                                         {p.first_name?.[0]}{p.last_name?.[0]}
                                                     </div>
                                                 )}
-                                                <span className="font-medium text-text-primary">{formatName(p, 'last-first')}</span>
+                                                <span className="font-medium text-text-primary transition-colors group-hover:text-primary">{formatName(p, 'last-first')}</span>
                                             </div>
                                         </td>
                                         <td className="hidden sm:table-cell text-slate-500">{calcAge(p.date_of_birth)} yrs</td>

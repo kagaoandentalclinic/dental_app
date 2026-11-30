@@ -79,7 +79,13 @@ export default function Sidebar({ open, onClose }) {
                                         transition={{ type: 'spring', stiffness: 500, damping: 38 }}
                                     />
                                 )}
-                                <item.icon className="relative w-5 h-5 shrink-0" />
+                                <motion.span
+                                    className="relative flex shrink-0"
+                                    animate={isActive ? { scale: [1, 1.25, 1], rotate: [0, -10, 0] } : { scale: 1, rotate: 0 }}
+                                    transition={{ duration: 0.4, ease: 'easeOut' }}
+                                >
+                                    <item.icon className="w-5 h-5" />
+                                </motion.span>
                                 <span className="relative">{item.label}</span>
                             </NavLink>
                         );

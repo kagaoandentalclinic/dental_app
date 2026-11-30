@@ -56,6 +56,7 @@ function StatCard({ icon: Icon, label, value, color, to, hint, index, loading })
     return (
         <motion.div
             {...fadeUp(index)}
+            whileTap={{ scale: 0.98 }}
             className={`stat-box ${STAT_BOX_BG[color]} group`}
         >
             <Icon className="stat-box-icon w-24 h-24 transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-rotate-6" strokeWidth={1.5} />
@@ -266,7 +267,7 @@ export default function Dashboard() {
                                             <td>
                                                 <Link
                                                     to={`/patients/${p.id}`}
-                                                    className="btn-ghost text-xs py-1.5 px-3 gap-1.5"
+                                                    className="btn-ghost text-xs py-1.5 px-3 gap-1.5 active:scale-95"
                                                 >
                                                     <Eye className="w-3.5 h-3.5" />
                                                     View
@@ -348,7 +349,7 @@ export default function Dashboard() {
                                             <td>
                                                 <Link
                                                     to={`/patients/${p.id}`}
-                                                    className="btn-ghost text-xs py-1.5 px-3 gap-1.5"
+                                                    className="btn-ghost text-xs py-1.5 px-3 gap-1.5 active:scale-95"
                                                 >
                                                     <Eye className="w-3.5 h-3.5" />
                                                     View

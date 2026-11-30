@@ -94,7 +94,7 @@ export default function PatientDetail() {
                             <img
                                 src={patient.profile_photo}
                                 alt={formatName(patient)}
-                                className="w-16 h-16 rounded-2xl object-cover shadow-md border-2 border-border group-hover:border-primary transition-colors"
+                                className="w-16 h-16 rounded-2xl object-cover shadow-md border-2 border-border group-hover:border-primary transition-colors animate-pop"
                             />
                             <span className="absolute inset-0 rounded-2xl bg-black/0 group-hover:bg-black/25 transition-colors flex items-center justify-center">
                                 <ZoomIn className="w-5 h-5 text-white opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -103,7 +103,7 @@ export default function PatientDetail() {
                     ) : null}
 
                     {/* Info */}
-                    <div className="flex-1 min-w-0">
+                    <div className="flex-1 min-w-0 animate-fade-up [animation-delay:80ms] [animation-fill-mode:both]">
                         <h1 className="font-display text-2xl font-bold text-text-primary break-words">{formatName(patient)}</h1>
                         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1 text-sm text-text-secondary">
                             <span>{calcAge(patient.date_of_birth)} years old</span>

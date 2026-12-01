@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 import { useEffect, useMemo, useState } from 'react';
 import portalClient from '../api/portalClient';
+import DateTimePicker from '../components/DateTimePicker';
+import { formatLongDate, formatSlotLabel } from '../utils/bookingTime';
 
 const SERVICES = ['Checkup', 'Cleaning', 'Extraction', 'Braces Consultation', 'Tooth Filling', 'Root Canal', 'Whitening', 'Other'];
 const START_HOUR = 8;
@@ -11,17 +13,6 @@ const DEFAULT_DURATION_MINUTES = 60;
 function isSundayDate(dateText) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(String(dateText || ''))) return false;
     return new Date(`${dateText}T12:00:00`).getDay() === 0;
-}
-
-function formatTimeOptionLabel(slot) {
-    const [hourText, minuteText] = String(slot || '').split(':');
-    const hour = Number(hourText);
-    const minute = Number(minuteText || 0);
-    if (!Number.isFinite(hour) || !Number.isFinite(minute)) return slot;
-
-    const suffix = hour >= 12 ? 'PM' : 'AM';
-    const normalizedHour = hour % 12 || 12;
-    return `${normalizedHour}:${String(minute).padStart(2, '0')} ${suffix}`;
 }
 
 export default function PortalBook() {
@@ -145,59 +136,90 @@ export default function PortalBook() {
         setForm((f) => ({ ...f, preferred_date: value, preferred_time: DEFAULT_TIME }));
     };
 
+    const slotOptions = timeSlots.map((value) => ({ value, taken: isSlotTaken(value) }));
+    const selectedSlotOpen = Boolean(form.preferred_date)
+        && slotOptions.some(slot => slot.value === form.preferred_time && !slot.taken);
+    const summary = form.preferred_date
+        ? `${formatLongDate(form.preferred_date)}${selectedSlotOpen ? ` · ${formatSlotLabel(form.preferred_time)}` : ''} · ${form.service}`
+        : 'Choose a day and a time';
+
     return (
-        <div className="card max-w-3xl">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="max-w-5xl space-y-6">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                    <h2 className="text-2xl font-bold text-text-primary">Book Appointment</h2>
-                    <p className="mt-2 text-sm text-text-secondary">Choose your preferred date, time, and service.</p>
+                    <h2 className="text-3xl font-semibold text-text-primary">Book a visit</h2>
+                    <p className="mt-1 text-lg text-text-secondary">Choose a service, a day and a time. The clinic confirms every request by text.</p>
                 </div>
-                <Link to="/portal/dashboard" className="btn-secondary w-full justify-center sm:w-auto">Back to Dashboard</Link>
+                <Link to="/portal/dashboard" className="btn-secondary w-full sm:w-auto">Back to home</Link>
             </div>
 
-            <form onSubmit={handleSubmit} className="mt-8 grid gap-4 sm:grid-cols-2">
-                <div>
-                    <label className="form-label">Preferred Date</label>
-                    <input type="date" min={new Date().toISOString().slice(0, 10)} className="form-input" value={form.preferred_date} onChange={(e) => handleDateChange(e.target.value)} />
-                    <p className="mt-1 text-xs text-slate-500">Bookings are available Monday to Saturday only.</p>
-                </div>
-                <div>
-                    <label className="form-label">Preferred Time</label>
-                    <select
-                        className="form-select"
-                        value={form.preferred_time}
-                        onChange={(e) => setForm(f => ({ ...f, preferred_time: e.target.value }))}
-                        disabled={loadingSlots || !form.preferred_date || isSundayDate(form.preferred_date)}
-                    >
-                        {!form.preferred_date && <option value={form.preferred_time}>Select a date first</option>}
-                        {form.preferred_date && loadingSlots && <option value={form.preferred_time}>Loading available times...</option>}
-                        {form.preferred_date && !loadingSlots && (timeSlots.includes(form.preferred_time)
-                            ? timeSlots
-                            : [...timeSlots, form.preferred_time].sort()
-                        ).map((slot) => {
-                            const taken = isSlotTaken(slot);
+            <form onSubmit={handleSubmit} className="space-y-6">
+                <fieldset className="card">
+                    <legend className="text-lg font-semibold mb-3">What do you need?</legend>
+                    <div className="flex flex-wrap gap-2">
+                        {SERVICES.map(service => {
+                            const active = form.service === service;
                             return (
-                                <option key={slot} value={slot} disabled={taken}>
-                                    {formatTimeOptionLabel(slot)}{taken ? ' - Taken' : ''}
-                                </option>
+                                <button
+                                    key={service}
+                                    type="button"
+                                    aria-pressed={active}
+                                    onClick={() => setForm(f => ({ ...f, service }))}
+                                    className={`min-h-[44px] px-4 rounded-md text-base transition-colors duration-150 ${
+                                        active
+                                            ? 'border-2 border-primary bg-primary-50 text-primary font-semibold'
+                                            : 'border border-slate-200 bg-white text-text-primary font-medium hover:border-primary-200'
+                                    }`}
+                                >
+                                    {service}
+                                </button>
                             );
                         })}
-                    </select>
+                    </div>
+                </fieldset>
+
+                <div className="space-y-2">
+                    <DateTimePicker
+                        date={form.preferred_date}
+                        onDateChange={handleDateChange}
+                        time={form.preferred_time}
+                        onTimeChange={(value) => setForm(f => ({ ...f, preferred_time: value }))}
+                        slots={slotOptions}
+                        loadingSlots={loadingSlots}
+                        isDayClosed={isSundayDate}
+                        closedLabel="clinic closed"
+                    />
+                    <p className="text-sm text-slate-500">The clinic is open Monday to Saturday.</p>
                 </div>
-                <div className="sm:col-span-2">
-                    <label className="form-label">Service / Concern</label>
-                    <select className="form-select" value={form.service} onChange={(e) => setForm(f => ({ ...f, service: e.target.value }))}>
-                        {SERVICES.map(service => <option key={service} value={service}>{service}</option>)}
-                    </select>
+
+                <div className="card">
+                    <label htmlFor="booking-notes" className="form-label">
+                        Notes for the dentist <span className="font-normal text-slate-500">(optional)</span>
+                    </label>
+                    <textarea
+                        id="booking-notes"
+                        rows="3"
+                        maxLength={500}
+                        placeholder="e.g. Tooth hurts when drinking cold water"
+                        className="form-textarea"
+                        value={form.notes}
+                        onChange={(e) => setForm(f => ({ ...f, notes: e.target.value }))}
+                    />
+                    <p className="form-help text-right">{form.notes.length} / 500</p>
                 </div>
-                <div className="sm:col-span-2">
-                    <label className="form-label">Additional Notes</label>
-                    <textarea rows="4" className="form-input" value={form.notes} onChange={(e) => setForm(f => ({ ...f, notes: e.target.value }))} />
-                </div>
-                {error && <div className="sm:col-span-2 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{error}</div>}
-                {message && <div className="sm:col-span-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-700">{message}</div>}
-                <div className="sm:col-span-2">
-                    <button type="submit" disabled={loading} className="btn-primary w-full justify-center sm:w-auto">{loading ? 'Sending...' : 'Send Appointment Request'}</button>
+
+                {error && <div role="alert" className="alert-danger">{error}</div>}
+                {message && <div role="status" className="alert-success">{message}</div>}
+
+                <div className="card flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <p className="text-base font-semibold text-text-primary">{summary}</p>
+                    <button
+                        type="submit"
+                        disabled={loading || !selectedSlotOpen}
+                        className="btn-primary w-full sm:w-auto min-h-[52px] px-6 text-lg"
+                    >
+                        {loading ? 'Sending…' : 'Send request'}
+                    </button>
                 </div>
             </form>
         </div>

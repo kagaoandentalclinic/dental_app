@@ -15,7 +15,7 @@ export default function ConfirmDialog({ isOpen, onConfirm, onCancel, title, mess
             {isOpen && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
                     <motion.div
-                        className="absolute inset-0 bg-black/40 backdrop-blur-sm"
+                        className="absolute inset-0 bg-black/40 "
                         initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
                         onClick={onCancel}
                         aria-hidden="true"
@@ -28,8 +28,8 @@ export default function ConfirmDialog({ isOpen, onConfirm, onCancel, title, mess
                         aria-describedby={messageId}
                         tabIndex={-1}
                         className="relative bg-white rounded-2xl shadow-modal w-full max-w-md z-10 p-6"
-                        initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }}
-                        transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+                        initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+                        transition={{ duration: 0.15, ease: 'easeOut' }}
                     >
                         <div className="flex items-center gap-4 mb-4">
                             <div className="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center shrink-0">

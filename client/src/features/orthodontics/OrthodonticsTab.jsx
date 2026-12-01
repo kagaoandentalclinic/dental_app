@@ -254,7 +254,7 @@ function AdjustmentModal({ patientId, caseId, adjustment, orthoCase, onSave, onC
 
             {/* Payment section */}
             <div className="border-t border-border pt-4 space-y-3">
-                <p className="text-xs font-semibold text-text-secondary uppercase tracking-wide flex items-center gap-1.5">
+                <p className="text-xs font-semibold text-text-secondary flex items-center gap-1.5">
                     <DollarSign className="w-3.5 h-3.5" /> Payment for this visit
                 </p>
                 {orthoCase && remaining > 0 && (
@@ -393,7 +393,7 @@ export default function OrthodonticsTab({ patient }) {
     return (
         <div className="space-y-5">
             {/* ── Case Overview ── */}
-            <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="card">
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="card">
                 <div className="flex items-start justify-between gap-4 flex-wrap">
                     <div>
                         <div className="flex flex-wrap items-center gap-2 mb-3">
@@ -403,16 +403,16 @@ export default function OrthodonticsTab({ patient }) {
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-8 gap-y-2 text-sm">
                             <div>
-                                <p className="text-xs text-text-secondary uppercase tracking-wide">Start Date</p>
+                                <p className="text-xs text-text-secondary  ">Start Date</p>
                                 <p className="font-medium text-text-primary">{orthoCase.start_date ? formatDate(orthoCase.start_date) : '—'}</p>
                             </div>
                             <div>
-                                <p className="text-xs text-text-secondary uppercase tracking-wide">Est. End Date</p>
+                                <p className="text-xs text-text-secondary  ">Est. End Date</p>
                                 <p className="font-medium text-text-primary">{orthoCase.estimated_end_date ? formatDate(orthoCase.estimated_end_date) : '—'}</p>
                             </div>
                             {orthoCase.actual_end_date && (
                                 <div>
-                                    <p className="text-xs text-text-secondary uppercase tracking-wide">Actual End</p>
+                                    <p className="text-xs text-text-secondary  ">Actual End</p>
                                     <p className="font-medium text-green-700">{formatDate(orthoCase.actual_end_date)}</p>
                                 </div>
                             )}
@@ -426,7 +426,7 @@ export default function OrthodonticsTab({ patient }) {
             </motion.div>
 
             {/* ── Payment Summary ── */}
-            <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }} className="card">
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.15, ease: 'easeOut' }} className="card">
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
                     <h3 className="font-semibold text-text-primary flex items-center gap-2">
                         <DollarSign className="w-4 h-4 text-primary" /> Payment Summary
@@ -469,7 +469,7 @@ export default function OrthodonticsTab({ patient }) {
 
             {/* ── Payment History ── */}
             {(parseFloat(orthoCase.downpayment) > 0 || adjustments.length > 0) && (
-                <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="card">
+                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.15, ease: 'easeOut' }} className="card">
                     <h3 className="font-semibold text-text-primary flex items-center gap-2 mb-4">
                         <Receipt className="w-4 h-4 text-primary" /> Payment History
                     </h3>
@@ -558,7 +558,7 @@ export default function OrthodonticsTab({ patient }) {
                             </tbody>
                             <tfoot>
                                 <tr className="border-t-2 border-border">
-                                    <td colSpan={2} className="pt-2 text-xs font-semibold text-text-secondary uppercase">Total</td>
+                                    <td colSpan={2} className="pt-2 text-xs font-semibold text-text-secondary ">Total</td>
                                     <td className="pt-2 text-right font-bold text-green-700">{formatCurrency(totalPaid)}</td>
                                     <td />
                                     <td className={`pt-2 text-right font-bold ${remaining === 0 ? 'text-green-700' : 'text-red-700'}`}>
@@ -573,7 +573,7 @@ export default function OrthodonticsTab({ patient }) {
             )}
 
             {/* ── Adjustments ── */}
-            <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}>
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.15, ease: 'easeOut' }}>
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3">
                     <div>
                         <h3 className="font-semibold text-text-primary">Adjustment Records</h3>
@@ -604,12 +604,12 @@ export default function OrthodonticsTab({ patient }) {
                     />
                 ) : (
                     <div className="space-y-2">
-                        {adjustments.map((adj, i) => (
+                        {adjustments.map((adj) => (
                             <motion.div
                                 key={adj.id}
-                                initial={{ opacity: 0, y: 6 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ delay: i * 0.04 }}
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                transition={{ duration: 0.15, ease: 'easeOut' }}
                                 className="card flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3"
                             >
                                 <div className="flex-1 min-w-0">

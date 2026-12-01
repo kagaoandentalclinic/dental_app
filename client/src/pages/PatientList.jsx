@@ -177,10 +177,10 @@ export default function PatientList() {
                     {hasVisitDateFilter && (
                         <motion.div
                             key="visit-date-chip"
-                            initial={{ opacity: 0, y: -4 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -4 }}
-                            transition={{ duration: 0.16 }}
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            transition={{ duration: 0.15, ease: 'easeOut' }}
                             className="flex items-center gap-2 text-sm"
                         >
                             <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 font-medium text-primary">
@@ -271,8 +271,7 @@ export default function PatientList() {
                                         key={p.id}
                                         initial={{ opacity: 0 }}
                                         animate={{ opacity: 1 }}
-                                        transition={{ delay: idx * 0.03 }}
-                                        whileTap={{ scale: 0.99 }}
+                                        transition={{ duration: 0.15, ease: 'easeOut' }}
                                         className={`group cursor-pointer transition-colors ${openingId === p.id ? '!bg-primary/10' : ''}`}
                                         onClick={() => openPatient(p.id)}
                                     >
@@ -283,10 +282,10 @@ export default function PatientList() {
                                                     <img
                                                         src={p.profile_photo}
                                                         alt={formatName(p, 'last-first')}
-                                                        className="w-8 h-8 rounded-full object-cover shrink-0 border-2 border-white shadow-sm transition-transform duration-200 group-hover:scale-110"
+                                                        className="w-8 h-8 rounded-full object-cover shrink-0 border-2 border-white shadow-sm transition-transform duration-200 "
                                                     />
                                                 ) : (
-                                                    <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-xs shrink-0 transition-all duration-200 group-hover:scale-110 group-hover:bg-primary group-hover:text-white">
+                                                    <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-xs shrink-0 transition-all duration-200 group-hover:bg-primary group-hover:text-white">
                                                         {p.first_name?.[0]}{p.last_name?.[0]}
                                                     </div>
                                                 )}

@@ -78,14 +78,13 @@ export default function AppointmentRequests() {
             ) : (
                 <div className="space-y-3">
                     <AnimatePresence initial={false}>
-                        {requests.map((request, i) => (
+                        {requests.map((request) => (
                             <motion.div
                                 key={request.id}
-                                layout
-                                initial={{ opacity: 0, y: 8 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                exit={{ opacity: 0, x: -16, transition: { duration: 0.18 } }}
-                                transition={{ delay: i * 0.04, layout: { duration: 0.25 } }}
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                exit={{ opacity: 0 }}
+                                transition={{ duration: 0.15, ease: 'easeOut' }}
                                 className="card"
                             >
                                 <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">

@@ -6,6 +6,7 @@ import client from '../api/client';
 import { formatName, calcAge, formatDate } from '../utils/helpers';
 import BackButton from '../components/BackButton';
 import { useFeatureFlags } from '../context/FeatureFlagsContext';
+import MedicalAlertBanner from '../features/medical/MedicalAlertBanner';
 import { useToast } from '../components/Toast';
 import ConfirmDialog from '../components/ConfirmDialog';
 import LoadingSpinner from '../components/LoadingSpinner';
@@ -96,7 +97,7 @@ export default function PatientDetail() {
                             <img
                                 src={patient.profile_photo}
                                 alt={formatName(patient)}
-                                className="w-16 h-16 rounded-2xl object-cover shadow-md border-2 border-border group-hover:border-primary transition-colors animate-pop"
+                                className="w-16 h-16 rounded-2xl object-cover shadow-md border-2 border-border group-hover:border-primary transition-colors "
                             />
                             <span className="absolute inset-0 rounded-2xl bg-black/0 group-hover:bg-black/25 transition-colors flex items-center justify-center">
                                 <ZoomIn className="w-5 h-5 text-white opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -122,12 +123,13 @@ export default function PatientDetail() {
                             )}
                         </div>
                         <div className="flex flex-wrap gap-2 mt-2">
+                            {/* Findings show as "N to treat" in warning; danger is kept for alerts. */}
                             {parseInt(patient.dental_issues) > 0
-                                ? <span className="badge-red">{patient.dental_issues} dental issue{patient.dental_issues !== '1' ? 's' : ''}</span>
-                                : <span className="badge-green">Healthy teeth</span>
+                                ? <span className="badge-amber">{patient.dental_issues} to treat</span>
+                                : <span className="badge-green">No findings</span>
                             }
-                            <span className="badge-gray">{patient.total_visits} visit{patient.total_visits !== '1' ? 's' : ''}</span>
-                            {patient.last_visit && <span className="badge-blue">Last visit: {formatDate(patient.last_visit)}</span>}
+                            <span className="badge-gray">{patient.total_visits} visit{Number(patient.total_visits) !== 1 ? 's' : ''}</span>
+                            {patient.last_visit && <span className="badge-gray">Last visit {formatDate(patient.last_visit)}</span>}
                         </div>
                     </div>
 
@@ -136,26 +138,29 @@ export default function PatientDetail() {
                         {flags.appointments && (
                             <Link
                                 to={`/appointments?patientId=${patient.id}`}
-                                className="btn-primary w-full sm:w-auto"
+                                className="btn-secondary w-full sm:w-auto"
                             >
-                                <Calendar className="w-4 h-4" /> Book Appointment
+                                <Calendar className="w-4 h-4" aria-hidden="true" /> Book appointment
                             </Link>
                         )}
                         <button
                             className="btn-secondary w-full sm:w-auto"
                             onClick={() => setTab('info')}
                         >
-                            <Pencil className="w-4 h-4" /> Edit
+                            <Pencil className="w-4 h-4" aria-hidden="true" /> Edit patient
                         </button>
+                        {/* Destructive actions only turn red inside the confirm dialog. */}
                         <button
-                            className="btn-danger w-full sm:w-auto"
+                            className="btn-secondary w-full sm:w-auto text-danger"
                             onClick={() => setDeleteOpen(true)}
                         >
-                            <Trash2 className="w-4 h-4" /> Delete
+                            <Trash2 className="w-4 h-4" aria-hidden="true" /> Delete record
                         </button>
                     </div>
                 </div>
             </div>
+
+            <MedicalAlertBanner patientId={patient.id} refreshKey={activeTab} />
 
             {/* Tabs — dropdown on mobile, horizontal tab bar from sm up */}
             <div className="sm:hidden">
@@ -170,22 +175,17 @@ export default function PatientDetail() {
                 </select>
             </div>
             <div className="hidden border-b border-border sm:block">
-                <div className="flex overflow-x-auto pb-1">
+                <div role="tablist" aria-label="Record sections" className="flex overflow-x-auto">
                     {TABS.map(t => (
                         <button
                             key={t.id}
-                            className={`tab relative flex items-center gap-2 whitespace-nowrap ${activeTab === t.id ? 'text-primary' : ''}`}
+                            role="tab"
+                            aria-selected={activeTab === t.id}
+                            className={`tab flex items-center gap-2 whitespace-nowrap ${activeTab === t.id ? 'active' : ''}`}
                             onClick={() => setTab(t.id)}
                         >
-                            <t.icon className="w-4 h-4" />
+                            <t.icon className="w-4 h-4" aria-hidden="true" />
                             {t.label}
-                            {activeTab === t.id && (
-                                <motion.span
-                                    layoutId="patient-tab-underline"
-                                    className="absolute left-0 right-0 -bottom-0.5 h-0.5 rounded-full bg-primary"
-                                    transition={{ type: 'spring', stiffness: 500, damping: 38 }}
-                                />
-                            )}
                         </button>
                     ))}
                 </div>
@@ -195,10 +195,10 @@ export default function PatientDetail() {
             <AnimatePresence mode="wait">
                 <motion.div
                     key={activeTab}
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.2 }}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.15, ease: 'easeOut' }}
                 >
                     {activeTab === 'info' && <PatientInfoTab detail={detail} patient={patient} onSave={fetchPatient} />}
                     {activeTab === 'dental' && <DentalChartTab patient={patient} />}
@@ -234,7 +234,7 @@ export default function PatientDetail() {
 
                     {/* Zoom controls */}
                     <div
-                        className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-black/50 backdrop-blur-sm rounded-full px-4 py-2 z-10"
+                        className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-black/50 rounded-full px-4 py-2 z-10"
                         onClick={e => e.stopPropagation()}
                     >
                         <button aria-label="Zoom out"
@@ -268,8 +268,8 @@ export default function PatientDetail() {
                         <motion.img
                             src={patient.profile_photo}
                             alt={formatName(patient)}
-                            animate={{ scale: zoomScale }}
-                            transition={{ type: 'spring', stiffness: 260, damping: 24 }}
+                            animate={{}}
+                            transition={{ duration: 0.15, ease: 'easeOut' }}
                             className="max-w-sm w-full rounded-2xl shadow-2xl object-contain select-none"
                             draggable={false}
                         />

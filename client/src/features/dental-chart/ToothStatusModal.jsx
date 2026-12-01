@@ -56,9 +56,14 @@ export default function ToothStatusModal({ tooth, notation = 'Universal', displa
                                 style={status === s.value ? { backgroundColor: s.bg, color: s.text } : {}}
                             >
                                 <span
-                                    className="w-3 h-3 rounded-full shrink-0"
-                                    style={{ backgroundColor: s.color }}
-                                />
+                                    className="tooth-code shrink-0 border"
+                                    style={s.code
+                                        ? { backgroundColor: s.color, borderColor: s.color, color: '#FFFFFF' }
+                                        : { backgroundColor: '#FFFFFF', borderColor: s.color, color: s.text }}
+                                    aria-hidden="true"
+                                >
+                                    {s.code || '–'}
+                                </span>
                                 {s.label}
                             </button>
                         ))}

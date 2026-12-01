@@ -1,16 +1,24 @@
-// Tooth statuses
+// Tooth statuses — four colour groups (design system v1); every state also carries a short code
+// so the chart never relies on colour alone.
+const TOOTH_GROUPS = {
+    healthy:  { color: '#868FA0', bg: '#FFFFFF', text: '#344054' },
+    treat:    { color: '#C0362C', bg: '#FDEEED', text: '#912018' },  // needs treatment
+    restored: { color: '#1F5FAD', bg: '#E8F0FA', text: '#1A4F8F' },
+    absent:   { color: '#667085', bg: '#F5F7F9', text: '#344054' },
+};
+
 export const TOOTH_STATUSES = [
-    { value: 'healthy', label: 'Healthy', color: '#28A745', bg: '#d4edda', text: '#155724' },
-    { value: 'cavity', label: 'Caries', color: '#DC3545', bg: '#f8d7da', text: '#721c24' },
-    { value: 'root_fragment', label: 'Root Fragment', color: '#B45309', bg: '#fef3c7', text: '#78350f' },
-    { value: 'filled', label: 'Filled', color: '#17A2B8', bg: '#d1ecf1', text: '#0c5460' },
-    { value: 'crown', label: 'Crown', color: '#F0AD4E', bg: '#fff3cd', text: '#856404' },
-    { value: 'missing', label: 'Missing', color: '#6C757D', bg: '#e2e3e5', text: '#383d41' },
-    { value: 'root_canal', label: 'Root Canal', color: '#6F42C1', bg: '#e2d9f3', text: '#432874' },
-    { value: 'extracted', label: 'Extracted', color: '#343A40', bg: '#d6d8db', text: '#1b1e21' },
-    { value: 'implant', label: 'Implant', color: '#20C997', bg: '#d2f4ea', text: '#0a5c44' },
-    { value: 'bridge', label: 'Bridge', color: '#FD7E14', bg: '#ffe5d0', text: '#7a3a00' },
-    { value: 'veneer', label: 'Veneer', color: '#E83E8C', bg: '#fce4ef', text: '#7c1339' },
+    { value: 'healthy',       label: 'Healthy',       code: '',   group: 'healthy',  ...TOOTH_GROUPS.healthy },
+    { value: 'cavity',        label: 'Caries',        code: 'C',  group: 'treat',    ...TOOTH_GROUPS.treat },
+    { value: 'root_fragment', label: 'Root Fragment', code: 'RF', group: 'treat',    ...TOOTH_GROUPS.treat },
+    { value: 'filled',        label: 'Filled',        code: 'F',  group: 'restored', ...TOOTH_GROUPS.restored },
+    { value: 'crown',         label: 'Crown',         code: 'Cr', group: 'restored', ...TOOTH_GROUPS.restored },
+    { value: 'root_canal',    label: 'Root Canal',    code: 'RC', group: 'restored', ...TOOTH_GROUPS.restored },
+    { value: 'implant',       label: 'Implant',       code: 'Im', group: 'restored', ...TOOTH_GROUPS.restored },
+    { value: 'bridge',        label: 'Bridge',        code: 'Br', group: 'restored', ...TOOTH_GROUPS.restored },
+    { value: 'veneer',        label: 'Veneer',        code: 'V',  group: 'restored', ...TOOTH_GROUPS.restored },
+    { value: 'missing',       label: 'Missing',       code: 'M',  group: 'absent',   ...TOOTH_GROUPS.absent },
+    { value: 'extracted',     label: 'Extracted',     code: 'X',  group: 'absent',   ...TOOTH_GROUPS.absent },
 ];
 
 export const TOOTH_STATUS_MAP = Object.fromEntries(TOOTH_STATUSES.map(s => [s.value, s]));
@@ -95,16 +103,17 @@ export const APPOINTMENT_STATUSES = [
 ];
 
 export const APPOINTMENT_STATUS_STYLES = {
-    pending:   { bg: 'bg-amber-100',  border: 'border-amber-400',  text: 'text-amber-800',  dot: 'bg-amber-500'  },
-    scheduled: { bg: 'bg-blue-100',   border: 'border-blue-400',   text: 'text-blue-800',   dot: 'bg-blue-500'   },
-    completed: { bg: 'bg-green-100',  border: 'border-green-400',  text: 'text-green-800',  dot: 'bg-green-500'  },
-    cancelled: { bg: 'bg-gray-100',   border: 'border-gray-300',   text: 'text-gray-500',   dot: 'bg-gray-400'   },
-    no_show:   { bg: 'bg-red-100',    border: 'border-red-400',    text: 'text-red-700',    dot: 'bg-red-500'    },
+    // Requested is warning, upcoming is neutral (not amber), done is success.
+    pending:   { bg: 'bg-warning-light', border: 'border-warning-line', text: 'text-warning',      dot: 'bg-warning'   },
+    scheduled: { bg: 'bg-slate-50',      border: 'border-slate-400',    text: 'text-slate-700',    dot: 'bg-slate-500' },
+    completed: { bg: 'bg-success-light', border: 'border-success-line', text: 'text-success',      dot: 'bg-success'   },
+    cancelled: { bg: 'bg-slate-50',      border: 'border-slate-200',    text: 'text-slate-500',    dot: 'bg-slate-400' },
+    no_show:   { bg: 'bg-danger-light',  border: 'border-danger-line',  text: 'text-danger',       dot: 'bg-danger'    },
 };
 
 export const VISIT_TYPE_COLORS = {
-    checkup: 'badge-blue', cleaning: 'badge-teal', filling: 'badge-purple',
-    extraction: 'badge-red', root_canal: 'badge-orange', crown: 'badge-amber',
-    emergency: 'badge-red', consultation: 'badge-blue', whitening: 'badge-pink',
-    braces: 'badge-purple', dentures: 'badge-gray', implant: 'badge-teal', other: 'badge-gray',
+    checkup: 'badge-gray', cleaning: 'badge-gray', filling: 'badge-gray',
+    extraction: 'badge-gray', root_canal: 'badge-gray', crown: 'badge-gray',
+    emergency: 'badge-gray', consultation: 'badge-gray', whitening: 'badge-gray',
+    braces: 'badge-gray', dentures: 'badge-gray', implant: 'badge-gray', other: 'badge-gray',
 };

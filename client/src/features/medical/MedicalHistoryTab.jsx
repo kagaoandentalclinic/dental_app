@@ -8,7 +8,7 @@ const Section = ({ title, icon: Icon, children }) => (
     <div className="card space-y-4">
         <div className="flex items-center gap-2 pb-2 border-b border-border">
             <Icon className="w-4 h-4 text-primary" />
-            <h3 className="text-sm font-semibold text-primary uppercase tracking-wide">{title}</h3>
+            <h3 className="text-sm font-semibold text-primary  ">{title}</h3>
         </div>
         {children}
     </div>

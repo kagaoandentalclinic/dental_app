@@ -29,7 +29,7 @@ export default function PortalHistory() {
                     <div className="space-y-3 md:hidden">
                         {rows.map((row, index) => (
                             <div key={`${row.appointment_date}-${index}`} className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-                                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Appointment</p>
+                                <p className="text-xs font-semibold text-primary">Appointment</p>
                                 <p className="mt-2 text-sm font-semibold text-text-primary">{formatDateTime(row.appointment_date)}</p>
                                 <p className="mt-2 text-sm text-text-secondary">{row.appointment_type}</p>
                                 <p className="mt-2 text-sm text-text-primary">{capitalize(row.status)}</p>

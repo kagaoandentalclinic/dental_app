@@ -225,7 +225,7 @@ export default function PhotosTab({ patient }) {
                 <div className="space-y-6">
                     {Object.entries(grouped).map(([type, list]) => (
                         <div key={type}>
-                            <h3 className="text-sm font-semibold text-text-secondary uppercase tracking-wider mb-3">
+                            <h3 className="text-sm font-semibold text-text-secondary mb-3">
                                 {TYPE_LABELS[type]} ({list.length})
                             </h3>
                             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">

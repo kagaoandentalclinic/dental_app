@@ -310,11 +310,11 @@ export default function DentalChartTab({ patient }) {
                         <div className="text-text-secondary text-sm">Loading dental chart...</div>
                     </div>
                 ) : (
-                    <div className="rounded-3xl border border-border/50 bg-gradient-to-b from-pink-50/60 via-white to-white p-3 sm:p-5 lg:p-6 overflow-x-auto">
+                    <div className="rounded-xl border border-slate-200 bg-white p-3 sm:p-5 lg:p-6 overflow-x-auto">
                         <div className="min-w-0 mx-auto w-full">
                             <div className={`flex justify-between ${isMobile ? 'px-2 pb-3' : 'px-6 pb-2'}`}>
-                                <span className="text-xs font-semibold text-text-secondary uppercase tracking-wider">Patient's Right</span>
-                                <span className="text-xs font-semibold text-text-secondary uppercase tracking-wider">Patient's Left</span>
+                                <span className="text-xs font-semibold text-text-secondary  ">Patient's Right</span>
+                                <span className="text-xs font-semibold text-text-secondary  ">Patient's Left</span>
                             </div>
                             <Odontogram
                                 key={`${notation}-${odontogramResetKey}`}
@@ -332,9 +332,9 @@ export default function DentalChartTab({ patient }) {
                                 tooltip={{ placement: odontogramTooltipPlacement, content: renderTooltip }}
                                 className="w-full"
                                 colors={{
-                                    darkBlue: '#0a6352',
-                                    baseBlue: '#96b7af',
-                                    lightBlue: '#d9eee8',
+                                    darkBlue: '#0A6352',
+                                    baseBlue: '#AEDFD2',
+                                    lightBlue: '#EEF7F4',
                                 }}
                                 styles={{ maxWidth: odontogramMaxWidth }}
                             />
@@ -345,10 +345,12 @@ export default function DentalChartTab({ patient }) {
                                 {TOOTH_STATUSES.filter(s => s.value !== 'healthy').map(s => (
                                     <li key={s.value} className="inline-flex items-center gap-1.5 text-xs text-text-secondary">
                                         <span
-                                            className="w-3 h-3 rounded-sm border"
-                                            style={{ backgroundColor: s.bg, borderColor: s.color }}
+                                            className="tooth-code border"
+                                            style={{ backgroundColor: s.color, borderColor: s.color, color: '#FFFFFF' }}
                                             aria-hidden="true"
-                                        />
+                                        >
+                                            {s.code}
+                                        </span>
                                         {s.label}
                                     </li>
                                 ))}
@@ -368,10 +370,11 @@ export default function DentalChartTab({ patient }) {
                                                     <button
                                                         type="button"
                                                         onClick={() => setSelectedTooth({ number: tooth.tooth_number, tooth, isExtra: false })}
-                                                        className="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium min-h-[32px] transition-transform active:scale-95"
+                                                        className="inline-flex items-center gap-2 rounded-md border pl-1 pr-2.5 py-1 text-sm font-medium min-h-[40px] transition-colors"
                                                         style={{ backgroundColor: cfg.bg, borderColor: cfg.color, color: cfg.text }}
                                                     >
-                                                        <span className="font-bold tabular-nums">#{getNotationLabel(tooth.tooth_number, notation)}</span>
+                                                        <span className="tooth-code" style={{ backgroundColor: cfg.color, color: '#FFFFFF' }} aria-hidden="true">{cfg.code}</span>
+                                                        <span className="font-mono font-medium tabular-nums">#{getNotationLabel(tooth.tooth_number, notation)}</span>
                                                         {cfg.label}
                                                         {tooth.surface ? ` · ${tooth.surface}` : ''}
                                                         {changes[tooth.tooth_number] ? ' (unsaved)' : ''}
@@ -394,12 +397,12 @@ export default function DentalChartTab({ patient }) {
                     { label: 'Healthy', value: healthy, color: 'bg-green-50 text-green-700' },
                     { label: 'Issues', value: issues, color: 'bg-red-50 text-red-700' },
                     { label: 'Total Visits', value: patient.total_visits || 0, color: 'bg-blue-50 text-blue-700' },
-                ].map((s, i) => (
+                ].map((s) => (
                     <motion.div
                         key={s.label}
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: i * 0.05 }}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ duration: 0.15, ease: 'easeOut' }}
                         className={`card-sm text-center ${s.color}`}
                     >
                         <p className="text-2xl font-bold">{s.value}</p>
@@ -428,7 +431,7 @@ export default function DentalChartTab({ patient }) {
                     </p>
                 ) : (
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                        {extraTeeth.map((et, i) => {
+                        {extraTeeth.map((et) => {
                             const cfg = TOOTH_STATUS_MAP[et.status] || TOOTH_STATUS_MAP.healthy;
                             const change = changes[et.tooth_number];
                             const current = change ? { ...et, ...change } : et;
@@ -436,9 +439,9 @@ export default function DentalChartTab({ patient }) {
                             return (
                                 <motion.div
                                     key={et.tooth_number}
-                                    initial={{ opacity: 0, scale: 0.95 }}
-                                    animate={{ opacity: 1, scale: 1 }}
-                                    transition={{ delay: i * 0.05 }}
+                                    initial={{ opacity: 0 }}
+                                    animate={{ opacity: 1 }}
+                                    transition={{ duration: 0.15, ease: 'easeOut' }}
                                     className="relative border border-border rounded-xl p-3 cursor-pointer hover:border-primary/40 hover:shadow-sm transition-all group"
                                     style={{ backgroundColor: currentCfg.bg }}
                                     onClick={() => setSelectedTooth({ number: et.tooth_number, tooth: current, isExtra: true })}

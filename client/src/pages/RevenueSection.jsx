@@ -16,6 +16,7 @@ import {
 import { Bar } from 'react-chartjs-2';
 import client from '../api/client';
 import { formatDate, formatDateTime, formatName, toLocalDateInput } from '../utils/helpers';
+import { THEME, SERIES_COLORS } from '../utils/theme';
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Tooltip, Legend);
 
@@ -35,10 +36,9 @@ function pesoK(amount) {
     return `₱${n.toFixed(0)}`;
 }
 
-const fadeUp = (i = 0) => ({
-    initial: { opacity: 0, y: 18 },
-    animate: { opacity: 1, y: 0 },
-    transition: { delay: i * 0.07, duration: 0.38, ease: [0.22, 1, 0.36, 1] },
+const fadeUp = () => ({
+    initial: { opacity: 0 },
+    animate: { opacity: 1 },
 });
 
 function Skeleton({ className = '', style }) {
@@ -124,14 +124,14 @@ function RevenueTrendChart({
             {
                 label: 'Collected',
                 data: trend?.map((item) => item.collected) ?? [],
-                backgroundColor: '#0a6352',
+                backgroundColor: THEME.primary,
                 borderRadius: 6,
                 borderSkipped: false,
             },
             {
                 label: 'Balance Created',
                 data: trend?.map((item) => item.outstanding) ?? [],
-                backgroundColor: 'rgba(239,68,68,0.55)',
+                backgroundColor: THEME.danger,
                 borderRadius: 6,
                 borderSkipped: false,
             },
@@ -146,8 +146,8 @@ function RevenueTrendChart({
                 position: 'top',
                 align: 'end',
                 labels: {
-                    font: { size: 11, family: 'Inter, sans-serif', weight: '600' },
-                    color: '#64748b',
+                    font: { size: 14, family: 'IBM Plex Sans, sans-serif', weight: '600' },
+                    color: THEME.textMuted,
                     boxWidth: 10,
                     boxHeight: 10,
                     borderRadius: 3,
@@ -156,9 +156,9 @@ function RevenueTrendChart({
                 },
             },
             tooltip: {
-                backgroundColor: '#1e293b',
-                titleFont: { size: 12, family: 'Inter, sans-serif', weight: '600' },
-                bodyFont: { size: 12, family: 'Inter, sans-serif' },
+                backgroundColor: THEME.ink,
+                titleFont: { size: 12, family: 'IBM Plex Sans, sans-serif', weight: '600' },
+                bodyFont: { size: 12, family: 'IBM Plex Sans, sans-serif' },
                 padding: 12,
                 cornerRadius: 10,
                 callbacks: {
@@ -170,16 +170,16 @@ function RevenueTrendChart({
             x: {
                 grid: { display: false },
                 ticks: {
-                    font: { size: 11, family: 'Inter, sans-serif', weight: '500' },
-                    color: '#94a3b8',
+                    font: { size: 14, family: 'IBM Plex Sans, sans-serif', weight: '500' },
+                    color: THEME.textMuted,
                 },
                 border: { display: false },
             },
             y: {
-                grid: { color: '#f1f5f9', drawBorder: false },
+                grid: { color: THEME.divider, drawBorder: false },
                 ticks: {
-                    font: { size: 11, family: 'Inter, sans-serif' },
-                    color: '#94a3b8',
+                    font: { size: 14, family: 'IBM Plex Sans, sans-serif' },
+                    color: THEME.textMuted,
                     callback: (val) => pesoK(val),
                     maxTicksLimit: 5,
                 },
@@ -228,12 +228,12 @@ function RevenueTrendChart({
 
             {showDateBasis && (
                 <motion.div
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: 'auto' }}
-                    transition={{ duration: 0.2 }}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 0.15, ease: 'easeOut' }}
                     className="mb-4 rounded-xl border border-slate-200 bg-slate-50 p-3"
                 >
-                    <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Date basis</p>
+                    <p className="text-xs font-semibold text-slate-500">Date basis</p>
                     <div className="mt-2 flex flex-wrap items-center gap-2">
                         {DATE_BASES.map((option) => (
                             <button
@@ -255,13 +255,13 @@ function RevenueTrendChart({
 
             {isCustom && (
                 <motion.div
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: 'auto' }}
-                    transition={{ duration: 0.2 }}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 0.15, ease: 'easeOut' }}
                     className="flex flex-wrap items-end gap-3 mb-4 p-3 bg-slate-50 rounded-xl border border-slate-200"
                 >
                     <div className="flex-1 min-w-[130px]">
-                        <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">From</label>
+                        <label className="block text-xs font-semibold text-slate-500 mb-1">From</label>
                         <input
                             type="date"
                             max={customTo || today}
@@ -271,7 +271,7 @@ function RevenueTrendChart({
                         />
                     </div>
                     <div className="flex-1 min-w-[130px]">
-                        <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">To</label>
+                        <label className="block text-xs font-semibold text-slate-500 mb-1">To</label>
                         <input
                             type="date"
                             min={customFrom || undefined}
@@ -341,12 +341,12 @@ function RevenueTrendChart({
 }
 
 const SERVICE_CONFIG = [
-    { key: 'orthodontics', label: 'Orthodontics', color: '#0a6352' },
-    { key: 'restorations', label: 'Restorations', color: '#3B82F6' },
-    { key: 'extractions', label: 'Extractions', color: '#F59E0B' },
-    { key: 'cleaning', label: 'Cleaning', color: '#8B5CF6' },
-    { key: 'consultations', label: 'Consultations', color: '#06B6D4' },
-    { key: 'others', label: 'Others', color: '#94A3B8' },
+    { key: 'orthodontics', label: 'Orthodontics', color: SERIES_COLORS.orthodontics },
+    { key: 'restorations', label: 'Restorations', color: SERIES_COLORS.restorations },
+    { key: 'extractions', label: 'Extractions', color: SERIES_COLORS.extractions },
+    { key: 'cleaning', label: 'Cleaning', color: SERIES_COLORS.cleaning },
+    { key: 'consultations', label: 'Consultations', color: SERIES_COLORS.consultations },
+    { key: 'others', label: 'Others', color: SERIES_COLORS.others },
 ];
 
 function ServiceBreakdown({ services, loading }) {
@@ -360,7 +360,7 @@ function ServiceBreakdown({ services, loading }) {
     const featuredServices = rankedServices.slice(0, 4);
     const remainingTotal = rankedServices.slice(4).reduce((sum, service) => sum + service.amount, 0);
     const displayServices = remainingTotal > 0
-        ? [...featuredServices, { key: 'remainder', label: 'Other services', color: '#94A3B8', amount: remainingTotal }]
+        ? [...featuredServices, { key: 'remainder', label: 'Other services', color: SERIES_COLORS.others, amount: remainingTotal }]
         : featuredServices;
 
     return (
@@ -409,7 +409,7 @@ function ServiceBreakdown({ services, loading }) {
                                         <motion.div
                                             initial={{ width: 0 }}
                                             animate={{ width: `${pct}%` }}
-                                            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                                            transition={{ duration: 0.15, ease: 'easeOut' }}
                                             className="h-full rounded-full"
                                             style={{ backgroundColor: color }}
                                         />
@@ -543,15 +543,15 @@ function RevenueDrilldownPanel({
                 <>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div className="card-sm">
-                            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">Selected Period</p>
+                            <p className="text-xs font-semibold text-slate-500 mb-1">Selected Period</p>
                             <p className="text-sm font-semibold text-slate-700">{bucket.label}</p>
                         </div>
                         <div className="card-sm">
-                            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">Total</p>
+                            <p className="text-xs font-semibold text-slate-500 mb-1">Total</p>
                             <p className="text-lg font-bold text-slate-800">{peso(data?.total)}</p>
                         </div>
                         <div className="card-sm">
-                            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">Records</p>
+                            <p className="text-xs font-semibold text-slate-500 mb-1">Records</p>
                             <p className="text-lg font-bold text-slate-800">{data?.count ?? 0}</p>
                         </div>
                     </div>
@@ -571,11 +571,11 @@ function RevenueDrilldownPanel({
                             <table className="min-w-full divide-y divide-slate-200 text-sm">
                                 <thead className="bg-slate-50">
                                     <tr>
-                                        <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Patient</th>
-                                        <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Type</th>
-                                        <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Activity Date</th>
-                                        <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Recorded Date</th>
-                                        <th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wide text-slate-500">Amount</th>
+                                        <th className="px-4 py-3 text-left text-xs font-semibold text-slate-500">Patient</th>
+                                        <th className="px-4 py-3 text-left text-xs font-semibold text-slate-500">Type</th>
+                                        <th className="px-4 py-3 text-left text-xs font-semibold text-slate-500">Activity Date</th>
+                                        <th className="px-4 py-3 text-left text-xs font-semibold text-slate-500">Recorded Date</th>
+                                        <th className="px-4 py-3 text-right text-xs font-semibold text-slate-500">Amount</th>
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-slate-100 bg-white">
@@ -817,7 +817,7 @@ export default function RevenueSection() {
             <div className="flex items-center gap-2">
                 <BarChart2 className="w-4 h-4 text-primary" />
                 <div>
-                    <h2 className="text-sm font-bold text-slate-700 uppercase tracking-wider">Revenue Overview</h2>
+                    <h2 className="text-sm font-bold text-slate-700  ">Revenue Overview</h2>
                     <p className="text-xs text-slate-500">A simpler snapshot of collections, balances, and service mix.</p>
                 </div>
             </div>

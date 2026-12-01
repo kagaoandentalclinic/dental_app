@@ -394,8 +394,8 @@ export default function PortalLogin() {
     };
 
     return (
-        <div className="relative flex min-h-screen items-center justify-center bg-[linear-gradient(180deg,#0f3328_0%,#1B4332_32%,#f8fafb_32%,#f8fafb_100%)] px-4 pt-16 pb-6 sm:py-16 sm:px-6">
-            <Link to="/" className="absolute left-4 top-4 inline-flex items-center rounded-full bg-white/10 px-4 py-2 text-sm font-semibold text-white backdrop-blur hover:bg-white/15 sm:left-6 sm:top-6">
+        <div className="relative flex min-h-screen items-center justify-center bg-slate-50 px-4 pt-16 pb-6 sm:py-16 sm:px-6">
+            <Link to="/" className="back-button absolute left-4 top-4 sm:left-6 sm:top-6">
                 Back to Home
             </Link>
 
@@ -403,7 +403,7 @@ export default function PortalLogin() {
                 <div>
                     <div className={`card mx-auto w-full max-w-xl rounded-[2rem] ${compactCard ? 'p-4 sm:p-6' : ''}`}>
                         <div className={`text-center ${compactCard ? 'mb-3' : 'mb-6'}`}>
-                            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-primary/80">Patient Portal</p>
+                            <p className="text-xs font-semibold text-primary/80">Patient Portal</p>
                             <h1 className={`font-bold text-text-primary ${compactCard ? 'mt-1 text-xl' : 'mt-2 text-3xl'}`}>
                                 {isPasswordResetMode ? 'Reset password' : isForgotPassword ? 'Forgot password' : 'Welcome'}
                             </h1>
@@ -475,7 +475,7 @@ export default function PortalLogin() {
                         )}
 
                         {showAuthOptions && (
-                            <div className={`${isRegister ? 'mt-3 gap-2 text-xs' : 'mt-6 gap-3 text-xs'} flex items-center uppercase tracking-[0.18em] text-slate-500`}>
+                            <div className={`${isRegister ? 'mt-3 gap-2 text-xs' : 'mt-6 gap-3 text-xs'} flex items-center text-slate-500`}>
                                 <div className="h-px flex-1 bg-slate-200" />
                                 <span>{mode === 'login' ? 'Or sign in with email' : 'Or register with email'}</span>
                                 <div className="h-px flex-1 bg-slate-200" />
@@ -486,11 +486,11 @@ export default function PortalLogin() {
                             {mode === 'register' && (
                                 <div className="grid grid-cols-2 gap-2">
                                     <div>
-                                        <label className="form-label text-xs tracking-[0.12em]">First Name</label>
+                                        <label className="form-label text-xs ">First Name</label>
                                         <input className="form-input h-10 text-sm" value={registerForm.first_name} onChange={(e) => setRegisterForm(f => ({ ...f, first_name: e.target.value }))} />
                                     </div>
                                     <div>
-                                        <label className="form-label text-xs tracking-[0.12em]">Last Name</label>
+                                        <label className="form-label text-xs ">Last Name</label>
                                         <input className="form-input h-10 text-sm" value={registerForm.last_name} onChange={(e) => setRegisterForm(f => ({ ...f, last_name: e.target.value }))} />
                                     </div>
                                 </div>
@@ -498,7 +498,7 @@ export default function PortalLogin() {
 
                             {!isPasswordResetMode && (
                                 <div>
-                                    <label className={`form-label ${compactCard ? 'text-xs tracking-[0.12em]' : ''}`}>Email</label>
+                                    <label className={`form-label ${compactCard ? 'text-xs ' : ''}`}>Email</label>
                                     <div className="relative">
                                         <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
                                         <input
@@ -523,7 +523,7 @@ export default function PortalLogin() {
 
                             {mode === 'register' && (
                                 <div>
-                                    <label className="form-label text-xs tracking-[0.12em]">Phone</label>
+                                    <label className="form-label text-xs ">Phone</label>
                                     <div className="relative">
                                         <Phone className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
                                         <input className="form-input pl-10 h-10 text-sm" value={registerForm.phone} onChange={(e) => setRegisterForm(f => ({ ...f, phone: e.target.value }))} />
@@ -533,7 +533,7 @@ export default function PortalLogin() {
 
                             {(mode === 'login' || mode === 'register' || isPasswordResetMode) && (
                                 <div>
-                                    <label className={`form-label ${compactCard ? 'text-xs tracking-[0.12em]' : ''}`}>Password</label>
+                                    <label className={`form-label ${compactCard ? 'text-xs ' : ''}`}>Password</label>
                                     <div className="relative">
                                         <UserRound className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
                                         <input
@@ -572,7 +572,7 @@ export default function PortalLogin() {
 
                             {(mode === 'register' || isPasswordResetMode) && (
                                 <div>
-                                    <label className="form-label text-xs tracking-[0.12em]">Confirm Password</label>
+                                    <label className="form-label text-xs ">Confirm Password</label>
                                     <div className="relative">
                                         <UserRound className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
                                         <input

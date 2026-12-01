@@ -6,12 +6,12 @@ import client from '../api/client';
 import { formatDate, formatName, calcAge, formatCurrency } from '../utils/helpers';
 import RevenueSection from './RevenueSection';
 import { useFeatureFlags } from '../context/FeatureFlagsContext';
-import CountUp from '../components/CountUp';
 
-const fadeUp = (i) => ({
-    initial: { opacity: 0, y: 18 },
-    animate: { opacity: 1, y: 0 },
-    transition: { delay: i * 0.07, duration: 0.38, ease: [0.22, 1, 0.36, 1] },
+// Opacity only: content fades in once, without movement.
+const fadeUp = () => ({
+    initial: { opacity: 0 },
+    animate: { opacity: 1 },
+    transition: { duration: 0.15, ease: 'easeOut' },
 });
 
 
@@ -46,34 +46,34 @@ const STAT_CARDS = [
 
 // Literal class names so Tailwind's content scanner can see them (dynamic template
 // strings like `bg-${color}` aren't detected by the JIT scanner).
+// Tile colours keep white text at 5:1 or better (teal, blue, amber, red).
 const STAT_BOX_BG = {
     primary: 'bg-primary',
-    info: 'bg-info',
-    warning: 'bg-warning',
-    danger: 'bg-danger',
+    info: 'bg-[#1D4ED8]',
+    warning: 'bg-[#B45309]',
+    danger: 'bg-[#B91C1C]',
 };
 
 function StatCard({ icon: Icon, label, value, color, to, hint, index, loading }) {
     return (
         <motion.div
             {...fadeUp(index)}
-            whileTap={{ scale: 0.98 }}
-            className={`stat-box ${STAT_BOX_BG[color]} group`}
+            className={`stat-box ${STAT_BOX_BG[color]}`}
         >
-            <Icon className="stat-box-icon w-24 h-24 transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-rotate-6" strokeWidth={1.5} />
+            <Icon className="stat-box-icon w-24 h-24" strokeWidth={1.5} aria-hidden="true" />
 
             <Link to={to} className="stat-box-body no-underline">
                 {loading ? (
-                    <span className="inline-block w-16 h-8 rounded bg-white/25 animate-pulse" />
+                    <span className="inline-block w-16 h-8 rounded bg-white/25 animate-pulse" aria-label="Loading" />
                 ) : (
-                    <p className="stat-box-value"><CountUp value={value ?? 0} /></p>
+                    <p className="stat-box-value">{value ?? '0'}</p>
                 )}
                 <p className="stat-box-label">{label}</p>
             </Link>
 
             <Link to={to} className="stat-box-footer text-white no-underline">
                 {hint}
-                <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </Link>
         </motion.div>
     );
@@ -275,7 +275,7 @@ export default function Dashboard() {
                                             <td>
                                                 <Link
                                                     to={`/patients/${p.id}`}
-                                                    className="btn-ghost text-xs py-1.5 px-3 gap-1.5 active:scale-95"
+                                                    className="btn-ghost text-xs py-1.5 px-3 gap-1.5 "
                                                 >
                                                     <Eye className="w-3.5 h-3.5" />
                                                     View
@@ -357,7 +357,7 @@ export default function Dashboard() {
                                             <td>
                                                 <Link
                                                     to={`/patients/${p.id}`}
-                                                    className="btn-ghost text-xs py-1.5 px-3 gap-1.5 active:scale-95"
+                                                    className="btn-ghost text-xs py-1.5 px-3 gap-1.5 "
                                                 >
                                                     <Eye className="w-3.5 h-3.5" />
                                                     View

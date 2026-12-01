@@ -27,17 +27,17 @@ export default function PortalDashboard() {
             <div className={`grid gap-4 ${appointmentsOn ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
                 {appointmentsOn && (
                     <div className="card">
-                        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Upcoming Appointment</p>
+                        <p className="text-xs font-semibold text-primary">Upcoming Appointment</p>
                         <p className="mt-4 text-lg font-semibold text-text-primary">{data?.upcoming_appointment ? formatDateTime(data.upcoming_appointment.appointment_date) : 'None scheduled'}</p>
                         {data?.upcoming_appointment && <p className="mt-1 text-sm text-text-secondary">{data.upcoming_appointment.appointment_type}</p>}
                     </div>
                 )}
                 <div className="card">
-                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Last Visit</p>
+                    <p className="text-xs font-semibold text-primary">Last Visit</p>
                     <p className="mt-4 text-lg font-semibold text-text-primary">{data?.last_visit ? formatDate(data.last_visit) : 'No visits yet'}</p>
                 </div>
                 <div className="card">
-                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Outstanding Balance</p>
+                    <p className="text-xs font-semibold text-primary">Outstanding Balance</p>
                     <p className="mt-4 text-lg font-semibold text-text-primary">{data && Number(data.outstanding_balance) > 0 ? formatCurrency(data.outstanding_balance) : 'No balance'}</p>
                 </div>
             </div>

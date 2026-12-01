@@ -1,8 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Kagaoan Dental design system v1 — "Clean and clinical" (2b).
+   Calm, not cold · fast for staff · readable for everyone · never colour alone.
+   Tokens live in tailwind.config.js; this file holds the shared component classes. */
 
 @layer base {
   *, *::before, *::after { box-sizing: border-box; }
@@ -13,12 +15,10 @@
   }
 
   body {
-    @apply font-sans bg-bg text-text-primary antialiased;
+    @apply font-sans bg-bg text-text-primary antialiased text-base;
     min-height: 100vh;
     min-width: 320px;
     overflow-x: hidden;
-    font-feature-settings: "cv11", "ss01";
-    -webkit-font-smoothing: antialiased;
   }
 
   img, video, canvas, svg {
@@ -33,53 +33,56 @@
     @apply font-display font-semibold;
   }
 
-  /* Visible keyboard focus for links and controls without their own focus style. */
+  /* Focus ring: 2px white + 2px clinic teal, visible on any surface. */
   :focus-visible {
-    outline: 2px solid #0a6352;
+    outline: 2px solid #0A6352;
     outline-offset: 2px;
   }
 
-  /* Custom scrollbar */
-  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
   ::-webkit-scrollbar-track { background: transparent; }
   ::-webkit-scrollbar-thumb { @apply bg-slate-200 rounded-full; }
-  ::-webkit-scrollbar-thumb:hover { @apply bg-slate-300; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-slate-400; }
 }
 
 @layer components {
 
   /* ─────────────────────────────────────────
-     BUTTONS
+     BUTTONS — verb + noun labels, one primary per view.
+     44px default, 40px compact for dense staff screens.
   ───────────────────────────────────────── */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md font-semibold text-sm
+           max-w-full min-h-[44px] transition-colors duration-150 ease-out
+           focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2
+           disabled:cursor-not-allowed;
+  }
   .btn-primary {
-    @apply inline-flex items-center gap-2 px-4 py-2.5 bg-primary text-white rounded-xl font-semibold text-sm
-           transition-all duration-200 hover:bg-primary-light hover:shadow-btn active:scale-[0.97]
-           disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none
-           focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 shadow-sm max-w-full justify-center min-h-[44px];
+    @apply btn bg-primary text-white hover:bg-primary-hover active:bg-primary-dark
+           disabled:bg-slate-200 disabled:text-slate-500;
   }
   .btn-secondary {
-    @apply inline-flex items-center gap-2 px-4 py-2.5 bg-white text-slate-700 border border-slate-200 rounded-xl
-           font-semibold text-sm transition-all duration-200 hover:bg-slate-50 hover:border-slate-300
-           active:scale-[0.97] disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2
-           max-w-full justify-center shadow-sm min-h-[44px];
+    @apply btn bg-white text-text-primary border border-slate-200
+           hover:bg-slate-50 hover:border-slate-400 active:bg-slate-100
+           disabled:text-slate-500 disabled:bg-slate-50;
   }
   .btn-danger {
-    @apply inline-flex items-center gap-2 px-4 py-2.5 bg-red-600 text-white rounded-xl font-semibold text-sm
-           transition-all duration-200 hover:bg-red-700 active:scale-[0.97] disabled:opacity-50
-           focus:outline-none focus-visible:ring-2 focus-visible:ring-red-700 focus-visible:ring-offset-2 max-w-full justify-center shadow-sm min-h-[44px];
+    @apply btn bg-danger text-white hover:bg-danger-dark
+           focus-visible:ring-danger disabled:bg-slate-200 disabled:text-slate-500;
   }
   .btn-ghost {
-    @apply inline-flex items-center gap-2 px-3 py-2 text-slate-500 rounded-lg text-sm
-           transition-all duration-200 hover:bg-slate-100 hover:text-slate-700
-           disabled:opacity-50 max-w-full justify-center;
+    @apply inline-flex items-center justify-center gap-2 px-3 py-2 rounded-md text-sm font-semibold text-primary
+           min-h-[40px] transition-colors duration-150 hover:bg-primary-50
+           disabled:text-slate-500 disabled:cursor-not-allowed max-w-full;
   }
   .btn-icon {
-    @apply inline-flex items-center justify-center p-2 rounded-lg text-slate-500 transition-all duration-200
-           hover:bg-slate-100 hover:text-slate-700;
+    @apply inline-flex items-center justify-center min-w-[40px] min-h-[40px] p-2 rounded-md text-slate-700
+           transition-colors duration-150 hover:bg-slate-100 hover:text-text-primary
+           disabled:text-slate-400 disabled:cursor-not-allowed;
   }
 
   /* ─────────────────────────────────────────
-     CARDS
+     CARDS — original style: soft shadow, 16px radius, deeper shadow on hover.
   ───────────────────────────────────────── */
   .card {
     @apply bg-white rounded-2xl border border-slate-200 shadow-card p-5 sm:p-6
@@ -91,16 +94,19 @@
   .card-sm {
     @apply bg-white rounded-xl border border-slate-200 shadow-card p-3 sm:p-4;
   }
-
-  /* Stat card — icon circle + number style */
-  .stat-label {
-    @apply text-xs font-medium text-slate-500 uppercase tracking-wide;
+  /* A clickable card: hover border, one clear target. */
+  .card-interactive {
+    @apply transition-colors duration-150 hover:border-primary-200;
   }
 
-  /* Solid KPI box — big icon watermark, bold number, footer link (AdminLTE-style) */
+  .stat-label {
+    @apply text-sm font-medium text-slate-500;
+  }
+
+  /* Dashboard KPI tile (original style): solid colour, large faded icon, footer link. */
   .stat-box {
     @apply relative flex flex-col overflow-hidden rounded-2xl text-white shadow-card
-           transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card-hover;
+           transition-shadow duration-200 hover:shadow-card-hover;
   }
   .stat-box-icon {
     @apply absolute -right-3 -bottom-3 opacity-20 pointer-events-none;
@@ -120,129 +126,149 @@
   }
 
   /* ─────────────────────────────────────────
-     FORMS
+     FORMS — labels above, sentence case, always visible.
   ───────────────────────────────────────── */
   .form-label {
-    @apply block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-1.5;
+    @apply block text-sm font-semibold text-text-primary mb-1.5;
   }
   .form-input {
-    @apply w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm text-text-primary
-           placeholder-slate-500 transition-all duration-200
-           focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/40
-           hover:border-slate-300 min-h-[44px];
+    @apply w-full px-3 py-2 bg-white border border-slate-400 rounded-md text-base text-text-primary
+           placeholder-slate-500 transition-colors duration-150 min-h-[44px]
+           hover:border-slate-700
+           focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary-100
+           disabled:bg-slate-50 disabled:border-slate-200 disabled:text-slate-500 disabled:cursor-not-allowed;
   }
   .form-select {
-    @apply form-input appearance-none cursor-pointer;
+    @apply form-input cursor-pointer;
   }
   .form-textarea {
     @apply form-input resize-none;
   }
+  .form-help {
+    @apply text-xs text-slate-500 mt-1;
+  }
   .form-error {
-    @apply text-xs text-red-700 mt-1 flex items-center gap-1;
+    @apply text-xs text-danger mt-1 flex items-center gap-1;
   }
 
   /* ─────────────────────────────────────────
-     BADGES
+     BADGES — 14px semibold, 6px radius, not clickable.
+     Status badges carry a dot so they read in grayscale; neutral ones do not.
   ───────────────────────────────────────── */
   .badge {
-    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold;
+    @apply inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm border text-xs font-semibold whitespace-nowrap;
   }
-  .badge-green  { @apply badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/60; }
-  .badge-red    { @apply badge bg-red-50 text-red-700 ring-1 ring-red-200/60; }
-  .badge-blue   { @apply badge bg-blue-50 text-blue-700 ring-1 ring-blue-200/60; }
-  .badge-amber  { @apply badge bg-amber-50 text-amber-700 ring-1 ring-amber-200/60; }
-  .badge-gray   { @apply badge bg-slate-100 text-slate-600; }
-  .badge-purple { @apply badge bg-purple-50 text-purple-700 ring-1 ring-purple-200/60; }
-  .badge-teal   { @apply badge bg-teal-50 text-teal-700 ring-1 ring-teal-200/60; }
-  .badge-pink   { @apply badge bg-pink-50 text-pink-700 ring-1 ring-pink-200/60; }
-  .badge-orange { @apply badge bg-orange-50 text-orange-700 ring-1 ring-orange-200/60; }
+  .badge-dot::before {
+    content: '';
+    @apply inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-current;
+  }
+  .badge-green  { @apply badge badge-dot bg-success-light text-success border-success-line; }
+  .badge-red    { @apply badge badge-dot bg-danger-light text-danger border-danger-line; }
+  .badge-amber  { @apply badge badge-dot bg-warning-light text-warning border-warning-line; }
+  .badge-orange { @apply badge badge-dot bg-warning-light text-warning border-warning-line; }
+  .badge-blue   { @apply badge badge-dot bg-info-light text-info border-info-line; }
+  .badge-gray   { @apply badge bg-slate-50 text-slate-700 border-slate-200; }
+  /* Visit types and other labels are always neutral. */
+  .badge-purple { @apply badge bg-slate-50 text-slate-700 border-slate-200; }
+  .badge-teal   { @apply badge bg-slate-50 text-slate-700 border-slate-200; }
+  .badge-pink   { @apply badge bg-slate-50 text-slate-700 border-slate-200; }
+
+  /* Inline alerts: icon, title, at most one action. */
+  .alert         { @apply flex gap-2.5 rounded-md border px-3 py-2.5 text-sm; }
+  .alert-success { @apply alert bg-success-light border-success-line text-success; }
+  .alert-warning { @apply alert bg-warning-light border-warning-line text-warning; }
+  .alert-danger  { @apply alert bg-danger-light border-danger-line text-danger; }
+  .alert-info    { @apply alert bg-info-light border-info-line text-info-dark; }
 
   /* ─────────────────────────────────────────
-     SKELETON LOADER
+     SKELETON — gentle pulse, static when reduced motion is on.
   ───────────────────────────────────────── */
   .skeleton {
-    @apply rounded-lg;
-    background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
-    background-size: 200% 100%;
-    animation: shimmer 1.5s infinite;
+    @apply rounded-md bg-slate-100 animate-shimmer;
   }
 
   /* ─────────────────────────────────────────
-     SIDEBAR NAV — Original dark gradient style
+     STAFF SIDEBAR — white, current page shown by tint, weight and a bar.
   ───────────────────────────────────────── */
   .nav-item {
-    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200
-           text-white hover:bg-white/10 cursor-pointer active:scale-[0.97];
+    @apply flex items-center gap-2.5 px-3 rounded-md text-base font-medium min-h-[44px]
+           text-slate-700 transition-colors duration-150 hover:bg-slate-50 hover:text-text-primary cursor-pointer;
   }
   .nav-item.active {
-    @apply text-white bg-white/20 font-semibold;
-    box-shadow: inset 3px 0 0 rgba(255,255,255,0.85);
+    @apply bg-primary-50 text-primary font-semibold;
+    box-shadow: inset 3px 0 0 #0A6352;
   }
 
   /* ─────────────────────────────────────────
-     TABS
+     TABS — record sections; scroll sideways on phones.
   ───────────────────────────────────────── */
   .tab {
-    @apply px-4 sm:px-5 py-3 text-sm font-semibold border-b-2 border-transparent
-           text-slate-500 transition-all duration-200 hover:text-primary hover:border-primary/30 cursor-pointer;
+    @apply px-3.5 py-2.5 text-base font-medium border-b-2 border-transparent min-h-[44px]
+           text-slate-500 transition-colors duration-150 hover:text-text-primary hover:border-slate-200 cursor-pointer;
   }
   .tab.active {
-    @apply text-primary border-primary;
+    @apply text-primary font-semibold border-primary;
   }
 
   /* ─────────────────────────────────────────
-     TOGGLE SWITCH
+     SWITCH
   ───────────────────────────────────────── */
   .toggle-switch {
-    @apply relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full
-           border-2 border-transparent bg-slate-200 transition-colors duration-200
+    @apply relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full
+           border-2 border-transparent bg-slate-400 transition-colors duration-150
            focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2;
   }
   .toggle-switch.on { @apply bg-primary; }
   .toggle-thumb {
-    @apply pointer-events-none inline-block h-4 w-4 rounded-full bg-white shadow
-           ring-0 transition duration-200 translate-x-0;
+    @apply pointer-events-none inline-block h-5 w-5 rounded-full bg-white shadow-sm
+           ring-0 translate-x-0;
   }
-  .toggle-switch.on .toggle-thumb { @apply translate-x-4; }
+  .toggle-switch.on .toggle-thumb { @apply translate-x-5; }
 
   /* ─────────────────────────────────────────
-     TOOTH BUTTON (Kiosk/Dental Chart)
+     TOOTH — the whole tooth is a 44px button; hover changes only the background.
   ───────────────────────────────────────── */
   .tooth-btn {
-    @apply relative flex flex-col items-center justify-center w-11 h-11 rounded-xl text-white text-xs font-bold
-           cursor-pointer transition-all duration-150 hover:scale-110 hover:shadow-lg select-none;
+    @apply relative flex flex-col items-center justify-center w-11 h-11 rounded-md text-white text-xs font-semibold
+           cursor-pointer transition-colors duration-150 select-none;
+  }
+  .tooth-code {
+    @apply inline-flex min-w-[28px] h-7 items-center justify-center rounded-sm px-1 text-xs font-semibold;
   }
 
   /* ─────────────────────────────────────────
-     TABLE
+     TABLE — 48px rows, sentence-case headers.
   ───────────────────────────────────────── */
   .data-table {
     @apply w-full text-sm;
   }
   .data-table thead tr {
-    @apply border-b border-slate-200;
+    @apply bg-slate-50 border-b border-slate-200;
   }
   .data-table thead th {
-    @apply px-4 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider;
+    @apply px-4 py-2.5 text-left text-sm font-semibold text-slate-500;
   }
   .data-table tbody tr {
-    @apply border-b border-slate-100 transition-colors duration-150 hover:bg-slate-50/80;
+    @apply border-b border-divider transition-colors duration-150 hover:bg-slate-50;
   }
   .data-table tbody tr:last-child {
     @apply border-b-0;
   }
   .data-table tbody td {
-    @apply px-4 py-3.5 text-text-primary;
+    @apply px-4 py-3 h-12 text-text-primary;
+  }
+  .data-table .num {
+    @apply text-right font-mono tabular-nums;
   }
 
   /* ─────────────────────────────────────────
      AVATAR
   ───────────────────────────────────────── */
   .avatar {
-    @apply rounded-full object-cover shrink-0 border-2 border-white shadow-sm;
+    @apply rounded-full object-cover shrink-0 border border-slate-200;
   }
   .avatar-placeholder {
-    @apply rounded-full flex items-center justify-center font-bold shrink-0;
+    @apply rounded-full flex items-center justify-center font-semibold shrink-0 bg-primary-50 text-primary;
   }
 
   /* ─────────────────────────────────────────
@@ -252,10 +278,10 @@
     @apply flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6;
   }
   .page-title {
-    @apply text-2xl font-bold text-text-primary;
+    @apply text-2xl font-semibold text-text-primary;
   }
   .page-subtitle {
-    @apply text-sm text-slate-500 mt-0.5;
+    @apply text-base text-slate-500 mt-0.5;
   }
 
   /* ─────────────────────────────────────────
@@ -265,54 +291,29 @@
     .no-print { display: none !important; }
     .print-full { width: 100% !important; }
     body { background: white !important; }
-    .card { border: 1px solid #e2e8f0; box-shadow: none; }
+    .card { border: 1px solid #D9DEE3; box-shadow: none; }
   }
 }
 
-/* ─────────────────────────────────────────
-   KEYFRAME ANIMATIONS
-───────────────────────────────────────── */
-@keyframes shimmer {
-  0%   { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
-}
-
 .back-button {
-  @apply inline-flex w-fit items-center rounded-xl border border-slate-200 bg-white/90 px-4 py-2.5 text-sm font-semibold text-slate-600 no-underline transition-all duration-200 shadow-sm backdrop-blur-sm;
+  @apply inline-flex w-fit items-center rounded-md border border-slate-200 bg-white px-3 py-2 min-h-[40px]
+         text-sm font-semibold text-primary no-underline transition-colors duration-150;
 }
 
 .back-button:hover {
-  @apply border-slate-300 bg-slate-50 text-slate-800 shadow-md;
-}
-
-.back-button:active {
-  @apply scale-[0.97];
+  @apply border-slate-400 bg-slate-50;
 }
 
 .back-button:focus-visible {
-  @apply outline-none ring-2 ring-primary/20 ring-offset-2 ring-offset-white;
+  @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-white;
 }
 
 .back-button__content {
-  @apply flex items-center gap-2.5;
+  @apply flex items-center gap-2;
 }
 
 .back-button__icon {
-  @apply h-4 w-4 shrink-0 text-primary transition-transform duration-200;
-}
-
-.back-button:hover .back-button__icon {
-  transform: translateX(-2px);
-}
-
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(12px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
+  @apply h-4 w-4 shrink-0 text-primary;
 }
 
 /* Turn off CSS animations for people who ask the OS to reduce motion. */
@@ -323,7 +324,3 @@
     transition-duration: 0.01ms !important;
   }
 }
-
-/* Framer motion page transition helpers */
-.page-enter        { opacity: 0; transform: translateY(8px); }
-.page-enter-active { opacity: 1; transform: translateY(0); transition: all 0.3s ease; }

@@ -13,7 +13,7 @@ const STEPS = ['Basic Info', 'Contact', 'Insurance & Preferences', 'Review'];
 function ReviewItem({ label, value }) {
     return (
         <div>
-            <p className="text-xs uppercase tracking-wide text-text-secondary">{label}</p>
+            <p className="text-xs text-text-secondary">{label}</p>
             <p className="text-sm text-text-primary">{value || 'Not provided'}</p>
         </div>
     );

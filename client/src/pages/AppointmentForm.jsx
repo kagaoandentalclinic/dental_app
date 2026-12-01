@@ -34,8 +34,8 @@ const Field = ({ label, required, error, children }) => (
 function StatusScreen({ icon: Icon, iconBg, iconColor, title, subtitle, note }) {
     return (
         <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
             className="card text-center py-14 px-6"
         >
             <div className={`w-20 h-20 rounded-full ${iconBg} flex items-center justify-center mx-auto mb-5`}>
@@ -151,8 +151,7 @@ export default function AppointmentForm() {
         <div className="min-h-screen bg-bg">
             {/* Header */}
             <div
-                style={{ background: 'linear-gradient(135deg, #051f19 0%, #0a6352 60%, #0d8a6e 100%)' }}
-                className="px-4 py-5 text-white shadow-lg sticky top-0 z-10"
+                className="px-4 py-5 bg-primary text-white sticky top-0 z-10"
             >
                 <div className="max-w-2xl mx-auto flex items-center gap-3 sm:gap-4 min-w-0">
                     <img src="/logo.png" alt="Clinic Logo" className="h-10 w-auto object-contain shrink-0" />
@@ -171,7 +170,7 @@ export default function AppointmentForm() {
                     )}
 
                     {pageState === 'not_found' && (
-                        <motion.div key="not_found" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}>
+                        <motion.div key="not_found" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
                             <StatusScreen
                                 icon={AlertCircle} iconBg="bg-gray-100" iconColor="text-gray-500"
                                 title="Form Not Found"
@@ -182,7 +181,7 @@ export default function AppointmentForm() {
                     )}
 
                     {pageState === 'disabled' && (
-                        <motion.div key="disabled" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}>
+                        <motion.div key="disabled" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
                             <StatusScreen
                                 icon={Ban} iconBg="bg-amber-50" iconColor="text-amber-700"
                                 title="Form Unavailable"
@@ -193,7 +192,7 @@ export default function AppointmentForm() {
                     )}
 
                     {pageState === 'success' && (
-                        <motion.div key="success" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}
+                        <motion.div key="success" initial={{ opacity: 0 }} animate={{ opacity: 1 }}
                             className="card text-center py-14 px-6">
                             <div className="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-5">
                                 <CheckCircle className="w-10 h-10 text-green-700" />
@@ -218,7 +217,7 @@ export default function AppointmentForm() {
                     )}
 
                     {pageState === 'form' && (
-                        <motion.form key="form" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
+                        <motion.form key="form" initial={{ opacity: 0 }} animate={{ opacity: 1 }}
                             onSubmit={handleSubmit} className="space-y-5">
 
                             {/* Anti-spam honeypot — invisible to humans, filled only by bots */}
@@ -246,7 +245,7 @@ export default function AppointmentForm() {
                             <div className="card space-y-4">
                                 <div className="flex items-center gap-2 pb-2 border-b border-border">
                                     <User className="w-4 h-4 text-primary" />
-                                    <h3 className="text-sm font-semibold text-primary uppercase tracking-wide">Patient Verification</h3>
+                                    <h3 className="text-sm font-semibold text-primary  ">Patient Verification</h3>
                                 </div>
                                 <p className="text-xs text-text-secondary -mt-2">
                                     Enter your name and birthdate exactly as they appear on your patient record.
@@ -268,7 +267,7 @@ export default function AppointmentForm() {
                             <div className="card space-y-4">
                                 <div className="flex items-center gap-2 pb-2 border-b border-border">
                                     <Calendar className="w-4 h-4 text-primary" />
-                                    <h3 className="text-sm font-semibold text-primary uppercase tracking-wide">Appointment Details</h3>
+                                    <h3 className="text-sm font-semibold text-primary  ">Appointment Details</h3>
                                 </div>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <Field label="Preferred Date" required error={errors.preferred_date}>
@@ -296,7 +295,7 @@ export default function AppointmentForm() {
                             <div className="card space-y-4">
                                 <div className="flex items-center gap-2 pb-2 border-b border-border">
                                     <MessageSquare className="w-4 h-4 text-primary" />
-                                    <h3 className="text-sm font-semibold text-primary uppercase tracking-wide">Additional Notes</h3>
+                                    <h3 className="text-sm font-semibold text-primary  ">Additional Notes</h3>
                                 </div>
                                 <Field label="Reason for visit or concerns (optional)">
                                     <textarea className="form-textarea" rows={3} value={form.notes} onChange={set('notes')}

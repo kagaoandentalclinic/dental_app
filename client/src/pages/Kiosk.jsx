@@ -36,7 +36,7 @@ const Section = ({ title, icon: Icon, children }) => (
     <div className="space-y-4">
         <div className="flex items-center gap-2 pb-2 border-b border-border">
             <Icon className="w-4 h-4 text-primary" />
-            <h3 className="text-sm font-semibold text-primary uppercase tracking-wide">{title}</h3>
+            <h3 className="text-sm font-semibold text-primary  ">{title}</h3>
         </div>
         {children}
     </div>
@@ -260,8 +260,7 @@ export default function Kiosk() {
 
     const Header = () => (
         <div
-            style={{ background: 'linear-gradient(135deg, #051f19 0%, #0a6352 60%, #0d8a6e 100%)' }}
-            className="px-4 py-5 text-white shadow-lg sticky top-0 z-10"
+            className="px-4 py-5 bg-primary text-white sticky top-0 z-10"
         >
             <div className="max-w-3xl mx-auto flex items-center gap-3 sm:gap-4 min-w-0">
                 <img src="/logo.png" alt="Clinic Logo" className="h-10 w-auto object-contain shrink-0" onError={e => { e.target.style.display = 'none'; }} />
@@ -302,7 +301,7 @@ export default function Kiosk() {
                 <Header />
                 <div className="max-w-md mx-auto px-4 py-12">
                     <motion.div
-                        initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
+                        initial={{ opacity: 0 }} animate={{ opacity: 1 }}
                         className="card space-y-6"
                     >
                         <div className="text-center">
@@ -319,7 +318,7 @@ export default function Kiosk() {
                             <div>
                                 <label className="form-label">Access Token</label>
                                 <input
-                                    className={`form-input text-center font-mono tracking-widest text-base ${tokenError ? 'border-red-400' : ''}`}
+                                    className={`form-input text-center font-mono text-base ${tokenError ? 'border-red-400' : ''}`}
                                     value={tokenInput}
                                     onChange={e => { setTokenInput(e.target.value); setTokenError(''); }}
                                     placeholder="Enter token here"
@@ -357,7 +356,7 @@ export default function Kiosk() {
                     {/* Welcome */}
                     {pageState === 'welcome' && (
                         <motion.div key="welcome"
-                            initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }}
+                            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
                             className="card text-center py-20">
                             <div className="w-28 h-28 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-8">
                                 <User className="w-14 h-14 text-primary" />
@@ -375,7 +374,7 @@ export default function Kiosk() {
                     {/* Success */}
                     {pageState === 'success' && (
                         <motion.div key="success"
-                            initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}
+                            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
                             className="card text-center py-14 px-6">
                             <div className={`w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-5
                                             ${wasUpdated ? 'bg-blue-100' : 'bg-green-100'}`}>
@@ -402,7 +401,7 @@ export default function Kiosk() {
                     {/* Form */}
                     {pageState === 'form' && (
                         <motion.form key="form"
-                            initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
+                            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
                             onSubmit={handleSubmit} className="space-y-5">
 
                             <div className="card bg-primary/5 border border-primary/20">
@@ -536,8 +535,8 @@ export default function Kiosk() {
                             <div className="card space-y-4">
                                 <div className="flex items-center gap-2 pb-2 border-b border-border">
                                     <Camera className="w-4 h-4 text-primary" />
-                                    <h3 className="text-sm font-semibold text-primary uppercase tracking-wide">Patient Photo</h3>
-                                    <span className="text-xs font-medium uppercase tracking-wide text-text-secondary">Optional</span>
+                                    <h3 className="text-sm font-semibold text-primary  ">Patient Photo</h3>
+                                    <span className="text-xs font-medium text-text-secondary">Optional</span>
                                 </div>
                                 {profilePhoto ? (
                                     <div className="flex flex-col items-center gap-3">

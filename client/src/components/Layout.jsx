@@ -44,10 +44,10 @@ function NotificationDropdown({ onClose }) {
 
     return (
         <motion.div ref={ref}
-            initial={{ opacity: 0, y: -6, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -6, scale: 0.97 }}
-            transition={{ duration: 0.16, ease: 'easeOut' }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.15, ease: 'easeOut' }}
             style={{ transformOrigin: 'top right' }}
             className="absolute right-0 top-full mt-2 w-[calc(100vw-2rem)] max-w-sm bg-white border border-slate-200 rounded-2xl shadow-modal z-50 overflow-hidden"
         >
@@ -74,7 +74,7 @@ function NotificationDropdown({ onClose }) {
                         {/* Pending requests */}
                         {data.pending.length > 0 && (
                             <div>
-                                <p className="px-4 pt-3 pb-1 text-xs font-bold uppercase tracking-widest text-slate-500">
+                                <p className="px-4 pt-3 pb-1 text-xs font-bold text-slate-500">
                                     Pending Requests
                                 </p>
                                 {data.pending.map(appt => (
@@ -100,7 +100,7 @@ function NotificationDropdown({ onClose }) {
                         {/* Today's schedule */}
                         {data.today.length > 0 && (
                             <div>
-                                <p className="px-4 pt-3 pb-1 text-xs font-bold uppercase tracking-widest text-slate-500">
+                                <p className="px-4 pt-3 pb-1 text-xs font-bold text-slate-500">
                                     Today's Schedule
                                 </p>
                                 {data.today.map(appt => (
@@ -189,7 +189,6 @@ export default function Layout() {
 
                 {/* ── Top Bar ── */}
                 <header className="h-16 bg-white border-b border-slate-200 flex items-center justify-between gap-4 px-4 sm:px-6 shrink-0"
-                    style={{ boxShadow: '0 1px 0 #E2E8F0' }}
                 >
                     {/* Left: hamburger + page context */}
                     <div className="flex items-center gap-3 min-w-0">

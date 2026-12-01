@@ -26,7 +26,7 @@ const ALL_TABS = [
 
 const ROLES = ['admin', 'dentist', 'hygienist', 'receptionist'];
 
-const fadeUp = { initial: { opacity: 0, y: 16 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.3 } };
+const fadeUp = { initial: { opacity: 0 }, animate: { opacity: 1 } };
 
 async function createBackupDownloadPayload(data) {
     const json = JSON.stringify(data, null, 2);
@@ -78,7 +78,7 @@ async function parseBackupFile(file) {
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
 function Label({ children }) {
-    return <label className="block text-xs font-semibold text-text-secondary uppercase tracking-wide mb-1">{children}</label>;
+    return <label className="block text-xs font-semibold text-text-secondary mb-1">{children}</label>;
 }
 
 function FieldGroup({ label, children }) {
@@ -467,9 +467,9 @@ function UserModal({ user, currentAdminId, onClose, onSaved }) {
     return (
         <DialogOverlay label={isEdit ? 'Edit staff member' : 'Add staff member'} onClose={onClose} className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/50">
             <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
                 className="bg-white rounded-t-2xl sm:rounded-2xl shadow-xl w-full max-w-md max-h-[92dvh] overflow-y-auto p-4 sm:p-6"
             >
                 <div className="flex items-center justify-between mb-5">
@@ -659,12 +659,12 @@ function UsersTab() {
                     <table className="w-full min-w-0 text-sm">
                         <thead className="bg-bg/80 border-b border-border">
                             <tr>
-                                <th className="px-4 py-3 text-left text-xs font-semibold text-text-secondary uppercase tracking-wide whitespace-nowrap">Name</th>
-                                <th className="hidden sm:table-cell px-4 py-3 text-left text-xs font-semibold text-text-secondary uppercase tracking-wide whitespace-nowrap">Username</th>
-                                <th className="px-4 py-3 text-left text-xs font-semibold text-text-secondary uppercase tracking-wide whitespace-nowrap">Role</th>
-                                <th className="px-4 py-3 text-left text-xs font-semibold text-text-secondary uppercase tracking-wide whitespace-nowrap">Status</th>
-                                <th className="hidden sm:table-cell px-4 py-3 text-left text-xs font-semibold text-text-secondary uppercase tracking-wide whitespace-nowrap">Last Login</th>
-                                {isAdmin && <th className="px-4 py-3 text-left text-xs font-semibold text-text-secondary uppercase tracking-wide whitespace-nowrap">Actions</th>}
+                                <th className="px-4 py-3 text-left text-xs font-semibold text-text-secondary whitespace-nowrap">Name</th>
+                                <th className="hidden sm:table-cell px-4 py-3 text-left text-xs font-semibold text-text-secondary whitespace-nowrap">Username</th>
+                                <th className="px-4 py-3 text-left text-xs font-semibold text-text-secondary whitespace-nowrap">Role</th>
+                                <th className="px-4 py-3 text-left text-xs font-semibold text-text-secondary whitespace-nowrap">Status</th>
+                                <th className="hidden sm:table-cell px-4 py-3 text-left text-xs font-semibold text-text-secondary whitespace-nowrap">Last Login</th>
+                                {isAdmin && <th className="px-4 py-3 text-left text-xs font-semibold text-text-secondary whitespace-nowrap">Actions</th>}
                             </tr>
                         </thead>
                         <tbody>
@@ -828,7 +828,7 @@ function FormSettingsCard({
                                 className="qr-download-target"
                                 value={formUrl}
                                 size={140}
-                                fgColor="#051f19"
+                                fgColor="#101828"
                                 bgColor="#ffffff"
                             />
                         </div>
@@ -981,7 +981,7 @@ function KioskCard() {
                 </FieldGroup>
                 <FieldGroup label="Step 2 — Enter this access token on the device">
                     <div className="flex flex-col sm:flex-row gap-2">
-                        <input className="form-input flex-1 font-mono text-sm bg-surface cursor-default select-all tracking-widest"
+                        <input className="form-input flex-1 font-mono text-sm bg-surface cursor-default select-all "
                             value={token || 'Generating…'} readOnly />
                         <button type="button" className="btn-secondary shrink-0 gap-1.5 w-full sm:w-auto" onClick={copyToken} disabled={!token}>
                             {copied === 'token' ? <><Check className="w-4 h-4 text-green-700" />Copied</> : <><Copy className="w-4 h-4" />Copy</>}

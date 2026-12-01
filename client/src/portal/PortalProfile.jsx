@@ -57,15 +57,15 @@ export default function PortalProfile() {
 
             <div className="mt-8 grid gap-4 rounded-2xl bg-slate-50 p-5 sm:grid-cols-3">
                 <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-text-secondary">Full Name</p>
+                    <p className="text-xs font-semibold text-text-secondary">Full Name</p>
                     <p className="mt-2 text-sm font-semibold text-text-primary">{patient?.full_name}</p>
                 </div>
                 <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-text-secondary">Date of Birth</p>
+                    <p className="text-xs font-semibold text-text-secondary">Date of Birth</p>
                     <p className="mt-2 text-sm font-semibold text-text-primary">{formatDate(patient?.date_of_birth)}</p>
                 </div>
                 <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-text-secondary">Patient ID</p>
+                    <p className="text-xs font-semibold text-text-secondary">Patient ID</p>
                     <p className="mt-2 text-sm font-semibold text-text-primary">{patient?.id}</p>
                 </div>
             </div>

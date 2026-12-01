@@ -50,8 +50,6 @@ export default function ToothButton({ number, status, isUpper, hasChange, style,
     return (
         <motion.button
             type="button"
-            whileHover={{ scale: 1.14, y: isUpper ? -3 : 3 }}
-            whileTap={{ scale: 0.93 }}
             className="relative flex flex-col items-center gap-[3px] cursor-pointer rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             style={style}
             onClick={onClick}

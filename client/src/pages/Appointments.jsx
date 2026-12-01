@@ -671,7 +671,7 @@ export default function Appointments() {
                                 <div key={i}
                                     className={`py-2 px-1 text-center border-l border-border
                                                 ${isToday(day) ? 'bg-primary/5' : ''}`}>
-                                    <p className={`text-xs font-semibold uppercase tracking-wide
+                                    <p className={`text-xs font-semibold  
                                                   ${isToday(day) ? 'text-primary' : 'text-text-secondary'}`}>
                                         {format(day, 'EEE')}
                                     </p>
@@ -766,15 +766,13 @@ export default function Appointments() {
             {modal?.mode === 'edit' && (
                 <Modal isOpen title="Edit Appointment" onClose={closeModal}>
                     <AppointmentForm
-                        initial={{
-                            ...modal.data,
+                        initial={{ ...modal.data,
                             patient: {
                                 id: modal.data.patient_id,
                                 first_name: modal.data.first_name,
                                 last_name: modal.data.last_name,
                                 phone: modal.data.phone,
-                            },
-                        }}
+                            }, }}
                         staff={staff}
                         onSave={() => { closeModal(); fetchAppointments(); }}
                         onClose={closeModal}

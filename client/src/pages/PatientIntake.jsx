@@ -49,7 +49,7 @@ function resizeImage(dataUrl, maxPx = 800) {
 
 function StatusScreen({ icon: Icon, iconBg, iconColor, title, subtitle, note }) {
     return (
-        <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="card text-center py-14 px-6">
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="card text-center py-14 px-6">
             <div className={`w-20 h-20 rounded-full ${iconBg} flex items-center justify-center mx-auto mb-5`}>
                 <Icon className={`w-10 h-10 ${iconColor}`} />
             </div>
@@ -70,7 +70,7 @@ function StatusScreen({ icon: Icon, iconBg, iconColor, title, subtitle, note }) 
 function ReviewItem({ label, value }) {
     return (
         <div>
-            <p className="text-xs uppercase tracking-wide text-text-secondary">{label}</p>
+            <p className="text-xs text-text-secondary">{label}</p>
             <p className="text-sm text-text-primary">{value || 'Not provided'}</p>
         </div>
     );
@@ -280,7 +280,7 @@ export default function PatientIntake() {
                     )}
 
                     {pageState === 'not_found' && (
-                        <motion.div key="not_found" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}>
+                        <motion.div key="not_found" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
                             <StatusScreen
                                 icon={AlertCircle}
                                 iconBg="bg-gray-100"
@@ -293,7 +293,7 @@ export default function PatientIntake() {
                     )}
 
                     {pageState === 'disabled' && (
-                        <motion.div key="disabled" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}>
+                        <motion.div key="disabled" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
                             <StatusScreen
                                 icon={Ban}
                                 iconBg="bg-amber-50"
@@ -306,7 +306,7 @@ export default function PatientIntake() {
                     )}
 
                     {pageState === 'success' && (
-                        <motion.div key="success" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="card text-center py-14 px-6">
+                        <motion.div key="success" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="card text-center py-14 px-6">
                             <div className={`w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-5 ${wasUpdated ? 'bg-blue-100' : 'bg-green-100'}`}>
                                 <CheckCircle className={`w-10 h-10 ${wasUpdated ? 'text-blue-600' : 'text-green-700'}`} />
                             </div>
@@ -328,7 +328,7 @@ export default function PatientIntake() {
                     )}
 
                     {pageState === 'form' && (
-                        <motion.form key="form" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} onSubmit={handleSubmit} className="space-y-5">
+                        <motion.form key="form" initial={{ opacity: 0 }} animate={{ opacity: 1 }} onSubmit={handleSubmit} className="space-y-5">
                             <div style={{ position: 'absolute', left: '-9999px', opacity: 0, height: 0, overflow: 'hidden' }} aria-hidden="true">
                                 <input name="fax" type="text" tabIndex={-1} autoComplete="off" value="" onChange={() => {}} />
                             </div>

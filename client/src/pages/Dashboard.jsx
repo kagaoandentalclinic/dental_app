@@ -6,12 +6,12 @@ import client from '../api/client';
 import { formatDate, formatName, calcAge, formatCurrency } from '../utils/helpers';
 import RevenueSection from './RevenueSection';
 import { useFeatureFlags } from '../context/FeatureFlagsContext';
-import CountUp from '../components/CountUp';
 
-const fadeUp = (i) => ({
-    initial: { opacity: 0, y: 18 },
-    animate: { opacity: 1, y: 0 },
-    transition: { delay: i * 0.07, duration: 0.38, ease: [0.22, 1, 0.36, 1] },
+// Opacity only: content fades in once, without movement.
+const fadeUp = () => ({
+    initial: { opacity: 0 },
+    animate: { opacity: 1 },
+    transition: { duration: 0.15, ease: 'easeOut' },
 });
 
 
@@ -46,34 +46,36 @@ const STAT_CARDS = [
 
 // Literal class names so Tailwind's content scanner can see them (dynamic template
 // strings like `bg-${color}` aren't detected by the JIT scanner).
-const STAT_BOX_BG = {
-    primary: 'bg-primary',
-    info: 'bg-info',
-    warning: 'bg-warning',
-    danger: 'bg-danger',
+const STAT_ICON_TONE = {
+    primary: 'bg-primary-50 text-primary',
+    info: 'bg-primary-50 text-primary',
+    warning: 'bg-warning-light text-warning',
+    danger: 'bg-danger-light text-danger',
 };
 
 function StatCard({ icon: Icon, label, value, color, to, hint, index, loading }) {
     return (
         <motion.div
             {...fadeUp(index)}
-            whileTap={{ scale: 0.98 }}
-            className={`stat-box ${STAT_BOX_BG[color]} group`}
+            className="stat-box"
         >
-            <Icon className="stat-box-icon w-24 h-24 transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-rotate-6" strokeWidth={1.5} />
-
             <Link to={to} className="stat-box-body no-underline">
+                <div className="flex items-center justify-between gap-3">
+                    <p className="stat-box-label">{label}</p>
+                    <span className={`stat-box-icon ${STAT_ICON_TONE[color]}`}>
+                        <Icon className="w-5 h-5" aria-hidden="true" />
+                    </span>
+                </div>
                 {loading ? (
-                    <span className="inline-block w-16 h-8 rounded bg-white/25 animate-pulse" />
+                    <span className="skeleton inline-block w-16 h-9" aria-label="Loading" />
                 ) : (
-                    <p className="stat-box-value"><CountUp value={value ?? 0} /></p>
+                    <p className="stat-box-value">{value ?? '0'}</p>
                 )}
-                <p className="stat-box-label">{label}</p>
             </Link>
 
-            <Link to={to} className="stat-box-footer text-white no-underline">
+            <Link to={to} className="stat-box-footer no-underline">
                 {hint}
-                <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
         </motion.div>
     );
@@ -275,7 +277,7 @@ export default function Dashboard() {
                                             <td>
                                                 <Link
                                                     to={`/patients/${p.id}`}
-                                                    className="btn-ghost text-xs py-1.5 px-3 gap-1.5 active:scale-95"
+                                                    className="btn-ghost text-xs py-1.5 px-3 gap-1.5 "
                                                 >
                                                     <Eye className="w-3.5 h-3.5" />
                                                     View
@@ -357,7 +359,7 @@ export default function Dashboard() {
                                             <td>
                                                 <Link
                                                     to={`/patients/${p.id}`}
-                                                    className="btn-ghost text-xs py-1.5 px-3 gap-1.5 active:scale-95"
+                                                    className="btn-ghost text-xs py-1.5 px-3 gap-1.5 "
                                                 >
                                                     <Eye className="w-3.5 h-3.5" />
                                                     View

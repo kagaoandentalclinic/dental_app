@@ -31,7 +31,7 @@ export default function Modal({ isOpen, onClose, title, children, size = 'md', f
                 <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
                     <motion.div
                         ref={overlayRef}
-                        className="absolute inset-0 bg-black/40 backdrop-blur-sm"
+                        className="absolute inset-0 bg-black/40 "
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
@@ -45,10 +45,10 @@ export default function Modal({ isOpen, onClose, title, children, size = 'md', f
                         aria-labelledby={titleId}
                         tabIndex={-1}
                         className={`relative bg-white rounded-t-2xl sm:rounded-2xl shadow-modal w-full ${sizeClasses[size] || sizeClasses.md} max-h-[92dvh] sm:max-h-[90vh] flex flex-col z-10`}
-                        initial={{ opacity: 0, scale: 0.92, y: 16 }}
-                        animate={{ opacity: 1, scale: 1, y: 0 }}
-                        exit={{ opacity: 0, scale: 0.92, y: 16 }}
-                        transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.15, ease: 'easeOut' }}
                     >
                         {/* Header */}
                         <div className="flex items-center justify-between gap-3 px-4 sm:px-6 py-4 border-b border-border shrink-0">

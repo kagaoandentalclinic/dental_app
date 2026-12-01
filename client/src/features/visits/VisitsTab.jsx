@@ -186,7 +186,7 @@ function TreatmentMultiPicker({ selected, onChange }) {
         <div className="space-y-3">
             {TREATMENT_OPTION_GROUPS.map((group) => (
                 <div key={group.label}>
-                    <p className="text-xs font-semibold uppercase tracking-wide text-text-secondary mb-2">
+                    <p className="text-xs font-semibold text-text-secondary mb-2">
                         {group.label}
                     </p>
                     <div className="flex flex-wrap gap-2">
@@ -211,7 +211,7 @@ function TreatmentMultiPicker({ selected, onChange }) {
                 </div>
             ))}
             <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-text-secondary mb-2">
+                <p className="text-xs font-semibold text-text-secondary mb-2">
                     Custom
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -583,15 +583,15 @@ function VisitForm({ patientId, visit, orthoCase, onSave, onClose }) {
                     </p>
                     <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2">
-                            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Total</p>
+                            <p className="text-xs font-semibold text-slate-500">Total</p>
                             <p className="text-sm font-bold text-slate-800">{formatMoneyPreview(form.cost)}</p>
                         </div>
                         <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2">
-                            <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700">Paid</p>
+                            <p className="text-xs font-semibold text-emerald-700">Paid</p>
                             <p className="text-sm font-bold text-emerald-700">{formatMoneyPreview(form.partial_amount_paid)}</p>
                         </div>
                         <div className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2">
-                            <p className="text-xs font-semibold uppercase tracking-wide text-amber-700">Balance</p>
+                            <p className="text-xs font-semibold text-amber-700">Balance</p>
                             <p className="text-sm font-bold text-amber-700">{formatCurrency(remainingPreview)}</p>
                         </div>
                     </div>
@@ -723,15 +723,15 @@ function FinancialSummary({ visits, orthoCase }) {
         <div className="space-y-2">
             <div className="grid grid-cols-3 gap-3">
                 <div className="card p-3 sm:p-4 text-center border-t-[3px] border-t-primary">
-                    <p className="text-xs text-text-secondary uppercase tracking-wide font-medium">Total Billed</p>
+                    <p className="text-xs text-text-secondary font-medium">Total Billed</p>
                     <p className="text-lg font-bold text-text-primary mt-0.5">{formatCurrency(billed)}</p>
                 </div>
                 <div className="card p-3 sm:p-4 text-center border-t-[3px] border-t-green-500">
-                    <p className="text-xs text-text-secondary uppercase tracking-wide font-medium">Collected</p>
+                    <p className="text-xs text-text-secondary font-medium">Collected</p>
                     <p className="text-lg font-bold text-green-700 mt-0.5">{formatCurrency(collected)}</p>
                 </div>
                 <div className={`card p-3 sm:p-4 text-center border-t-[3px] ${outstanding > 0 ? 'border-t-red-500' : 'border-t-gray-300'}`}>
-                    <p className="text-xs text-text-secondary uppercase tracking-wide font-medium">Outstanding</p>
+                    <p className="text-xs text-text-secondary font-medium">Outstanding</p>
                     <p className={`text-lg font-bold mt-0.5 ${outstanding > 0 ? 'text-red-700' : 'text-text-secondary'}`}>
                         {formatCurrency(Math.max(0, outstanding))}
                     </p>
@@ -756,11 +756,10 @@ function PaymentLedger({ visit, onPrint, onEdit, onDelete }) {
                 return (
                     <motion.div
                         key={payment.id}
-                        layout
                         initial={{ opacity: 0, backgroundColor: 'rgba(16,185,129,0.12)' }}
                         animate={{ opacity: 1, backgroundColor: 'rgba(16,185,129,0)' }}
-                        exit={{ opacity: 0, height: 0, transition: { duration: 0.18 } }}
-                        transition={{ duration: 0.6, layout: { duration: 0.25 } }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.15, ease: 'easeOut' }}
                         className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-3 px-3 py-2 text-xs"
                     >
                         <div className="flex flex-wrap items-center gap-2 min-w-0">
@@ -800,16 +799,15 @@ function PaymentLedger({ visit, onPrint, onEdit, onDelete }) {
     );
 }
 
-function OrthoVisitCard({ entry, index, onPrintReceipt }) {
+function OrthoVisitCard({ entry, onPrintReceipt }) {
     const paid = toAmount(entry.amount_paid);
     const balance = toAmount(entry.balance_after);
     return (
         <motion.div
-            layout
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, x: -16, transition: { duration: 0.18 } }}
-            transition={{ delay: index * 0.04, layout: { duration: 0.25 } }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.15, ease: 'easeOut' }}
             className="card border-l-4 border-l-purple-400"
         >
             <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
@@ -1031,7 +1029,6 @@ export default function VisitsTab({ patient }) {
                                 <OrthoVisitCard
                                     key={`ortho-${item.id}`}
                                     entry={item.data}
-                                    index={i}
                                     onPrintReceipt={handlePrintOrthoReceipt}
                                 />
                             );
@@ -1043,11 +1040,10 @@ export default function VisitsTab({ patient }) {
                         return (
                             <motion.div
                                 key={v.id}
-                                layout
-                                initial={{ opacity: 0, y: 8 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                exit={{ opacity: 0, x: -16, transition: { duration: 0.18 } }}
-                                transition={{ delay: i * 0.04, layout: { duration: 0.25 } }}
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                exit={{ opacity: 0 }}
+                                transition={{ duration: 0.15, ease: 'easeOut' }}
                                 className="card"
                             >
                                 <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
@@ -1118,10 +1114,10 @@ export default function VisitsTab({ patient }) {
                                             <AnimatePresence>
                                             {printMenu === v.id && (
                                                 <motion.div
-                                                    initial={{ opacity: 0, y: -4, scale: 0.96 }}
-                                                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                                                    exit={{ opacity: 0, y: -4, scale: 0.96 }}
-                                                    transition={{ duration: 0.14, ease: 'easeOut' }}
+                                                    initial={{ opacity: 0 }}
+                                                    animate={{ opacity: 1 }}
+                                                    exit={{ opacity: 0 }}
+                                                    transition={{ duration: 0.15, ease: 'easeOut' }}
                                                     style={{ transformOrigin: 'top right' }}
                                                     className="absolute right-0 top-8 z-20 bg-white border border-border rounded-xl shadow-lg py-1 w-44"
                                                     onMouseLeave={() => setPrintMenu(null)}>

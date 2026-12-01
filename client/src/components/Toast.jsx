@@ -63,10 +63,10 @@ function Toast({ message, type, onClose }) {
 
     return (
         <motion.div
-            initial={{ opacity: 0, x: 60, scale: 0.9 }}
-            animate={{ opacity: 1, x: 0, scale: 1 }}
-            exit={{ opacity: 0, x: 60, scale: 0.9 }}
-            transition={{ type: 'spring', damping: 20, stiffness: 300 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.15, ease: 'easeOut' }}
             className={`flex items-start gap-3 p-4 rounded-xl border shadow-lg ${cfg.bg}`}
         >
             <Icon className={`w-5 h-5 mt-0.5 shrink-0 ${cfg.icon_cls}`} />

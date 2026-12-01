@@ -6,7 +6,7 @@ export function Section({ title, icon: Icon, children, className = '' }) {
         <div className={`card space-y-4 ${className}`.trim()}>
             <div className="flex items-center gap-2 pb-2 border-b border-border">
                 <Icon className="w-4 h-4 text-primary" />
-                <h3 className="text-sm font-semibold text-primary uppercase tracking-wide">{title}</h3>
+                <h3 className="text-sm font-semibold text-primary  ">{title}</h3>
             </div>
             {children}
         </div>
@@ -207,7 +207,7 @@ export function InsuranceSection({ form, setField, embedded = false }) {
             <div className="space-y-4 border-t border-border pt-4">
                 <div className="flex items-center gap-2">
                     <Shield className="w-4 h-4 text-primary" />
-                    <h4 className="text-sm font-semibold text-primary uppercase tracking-wide">Insurance</h4>
+                    <h4 className="text-sm font-semibold text-primary  ">Insurance</h4>
                 </div>
                 {content}
             </div>

@@ -6,6 +6,7 @@ import client from '../api/client';
 import { formatName, calcAge, formatDate } from '../utils/helpers';
 import BackButton from '../components/BackButton';
 import { useFeatureFlags } from '../context/FeatureFlagsContext';
+import MedicalAlertBanner from '../features/medical/MedicalAlertBanner';
 import { useToast } from '../components/Toast';
 import ConfirmDialog from '../components/ConfirmDialog';
 import LoadingSpinner from '../components/LoadingSpinner';
@@ -122,12 +123,13 @@ export default function PatientDetail() {
                             )}
                         </div>
                         <div className="flex flex-wrap gap-2 mt-2">
+                            {/* Findings show as "N to treat" in warning; danger is kept for alerts. */}
                             {parseInt(patient.dental_issues) > 0
-                                ? <span className="badge-red">{patient.dental_issues} dental issue{patient.dental_issues !== '1' ? 's' : ''}</span>
-                                : <span className="badge-green">Healthy teeth</span>
+                                ? <span className="badge-amber">{patient.dental_issues} to treat</span>
+                                : <span className="badge-green">No findings</span>
                             }
-                            <span className="badge-gray">{patient.total_visits} visit{patient.total_visits !== '1' ? 's' : ''}</span>
-                            {patient.last_visit && <span className="badge-blue">Last visit: {formatDate(patient.last_visit)}</span>}
+                            <span className="badge-gray">{patient.total_visits} visit{Number(patient.total_visits) !== 1 ? 's' : ''}</span>
+                            {patient.last_visit && <span className="badge-gray">Last visit {formatDate(patient.last_visit)}</span>}
                         </div>
                     </div>
 
@@ -136,26 +138,29 @@ export default function PatientDetail() {
                         {flags.appointments && (
                             <Link
                                 to={`/appointments?patientId=${patient.id}`}
-                                className="btn-primary w-full sm:w-auto"
+                                className="btn-secondary w-full sm:w-auto"
                             >
-                                <Calendar className="w-4 h-4" /> Book Appointment
+                                <Calendar className="w-4 h-4" aria-hidden="true" /> Book appointment
                             </Link>
                         )}
                         <button
                             className="btn-secondary w-full sm:w-auto"
                             onClick={() => setTab('info')}
                         >
-                            <Pencil className="w-4 h-4" /> Edit
+                            <Pencil className="w-4 h-4" aria-hidden="true" /> Edit patient
                         </button>
+                        {/* Destructive actions only turn red inside the confirm dialog. */}
                         <button
-                            className="btn-danger w-full sm:w-auto"
+                            className="btn-secondary w-full sm:w-auto text-danger"
                             onClick={() => setDeleteOpen(true)}
                         >
-                            <Trash2 className="w-4 h-4" /> Delete
+                            <Trash2 className="w-4 h-4" aria-hidden="true" /> Delete record
                         </button>
                     </div>
                 </div>
             </div>
+
+            <MedicalAlertBanner patientId={patient.id} refreshKey={activeTab} />
 
             {/* Tabs — dropdown on mobile, horizontal tab bar from sm up */}
             <div className="sm:hidden">

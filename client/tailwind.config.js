@@ -101,9 +101,10 @@ export default {
         '3xl': '16px',
       },
       boxShadow: {
-        // Level 0: cards and tables use a 1px border, no shadow.
-        'card':       'none',
-        'card-hover': 'none',
+        // Level 0: tables and plain surfaces use a 1px border, no shadow.
+        // Cards keep the original soft shadow, deepening on hover.
+        'card':       '0 1px 3px rgba(15,23,42,0.06), 0 4px 16px rgba(15,23,42,0.06)',
+        'card-hover': '0 4px 20px rgba(10,99,82,0.12), 0 1px 4px rgba(15,23,42,0.08)',
         'sidebar':    'none',
         'btn':        'none',
         'sm':         '0 1px 2px rgba(16,24,40,0.05)',

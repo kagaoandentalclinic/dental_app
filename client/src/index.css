@@ -82,13 +82,17 @@
   }
 
   /* ─────────────────────────────────────────
-     CARDS — white, 1px gray-200 border, 12px radius, no shadow.
+     CARDS — original style: soft shadow, 16px radius, deeper shadow on hover.
   ───────────────────────────────────────── */
   .card {
-    @apply bg-white rounded-xl border border-slate-200 p-4 sm:p-5;
+    @apply bg-white rounded-2xl border border-slate-200 shadow-card p-5 sm:p-6
+           transition-shadow duration-200;
+  }
+  .card:hover {
+    @apply shadow-card-hover;
   }
   .card-sm {
-    @apply bg-white rounded-xl border border-slate-200 p-3 sm:p-4;
+    @apply bg-white rounded-xl border border-slate-200 shadow-card p-3 sm:p-4;
   }
   /* A clickable card: hover border, one clear target. */
   .card-interactive {

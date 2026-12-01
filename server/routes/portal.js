@@ -14,6 +14,7 @@ const { buildClinicAppointmentDateTime } = require('../utils/appointmentDate');
 const { createLoginRateLimiter } = require('../middleware/loginRateLimit');
 const { lastVisitSql } = require('../utils/visitLedger');
 const { isStrongPassword, PASSWORD_POLICY_MESSAGE } = require('../utils/passwordPolicy');
+const { FEATURES, getFeatureFlags, requireFeature } = require('../utils/featureFlags');
 
 const portalLoginRateLimit = createLoginRateLimiter();
 
@@ -266,6 +267,21 @@ async function issueVerificationRequiredResponse(res, detail, rawToken, fallback
         preview_link: delivery.previewLink,
     });
 }
+
+// GET /api/portal/features — public: tells the portal which options to show.
+router.get('/features', async (req, res) => {
+    try {
+        const flags = await getFeatureFlags();
+        res.json({ signupEnabled: flags.portalSignup, appointmentsEnabled: flags.appointments });
+    } catch (err) {
+        logger.error('Failed to load portal features', err);
+        res.status(500).json({ error: 'Server error' });
+    }
+});
+
+// Self sign-up and appointment pages are switched by the clinic admin.
+router.use('/register', requireFeature('portalSignup'));
+router.use(['/book', '/booked-times', '/history'], requireFeature('appointments'));
 
 router.post('/register',
     body('first_name').trim().notEmpty(),
@@ -624,6 +640,11 @@ router.post('/google',
                 }
 
                 const existingPortal = await findPortalPatientByEmail(db, profile.email);
+                if (!existingPortal && !(await getFeatureFlags(db)).portalSignup) {
+                    // Google may only sign in existing portal accounts while sign-up is off.
+                    await db.query('ROLLBACK');
+                    return res.status(403).json({ error: FEATURES.portalSignup.disabledMessage, feature: 'portalSignup', disabled: true });
+                }
                 const matchedPatient = existingPortal || await findMatchingPatientByEmail(db, profile.email);
 
                 let patientId;

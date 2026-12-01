@@ -8,6 +8,8 @@ const { requirePermission } = require('../middleware/permissions');
 const { PERMISSIONS, getRolePermissions } = require('../utils/permissions');
 const { isStrongPassword, PASSWORD_POLICY_MESSAGE } = require('../utils/passwordPolicy');
 const { BACKFILL_ORTHO_ENTRY_TYPE_SQL, BACKFILL_VISIT_PAYMENTS_SQL } = require('../utils/visitLedger');
+const { getFeatureFlags } = require('../utils/featureFlags');
+const { logAudit } = require('../utils/auditLogs');
 
 // All routes require authentication
 router.use(verifyToken);
@@ -482,6 +484,73 @@ router.put('/intake', requirePermission(PERMISSIONS.MANAGE_PUBLIC_FORMS), async 
     } catch (err) {
         console.error(err);
         res.status(500).json({ error: 'Server error' });
+    }
+});
+
+// ─── Feature switches ─────────────────────────────────────────────────────────
+
+// GET /api/settings/features — any signed-in staff member (drives navigation)
+router.get('/features', async (req, res) => {
+    try {
+        res.json(await getFeatureFlags());
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Server error' });
+    }
+});
+
+// PUT /api/settings/features — admins only
+router.put('/features', requirePermission(PERMISSIONS.MANAGE_FEATURES), async (req, res) => {
+    const { portalSignup, appointments } = req.body || {};
+    if (
+        (portalSignup !== undefined && typeof portalSignup !== 'boolean')
+        || (appointments !== undefined && typeof appointments !== 'boolean')
+    ) {
+        return res.status(400).json({ error: 'portalSignup and appointments must be true or false' });
+    }
+
+    const db = await pool.connect();
+    try {
+        await db.query('BEGIN');
+        const before = await getFeatureFlags(db);
+        const next = {
+            portalSignup: portalSignup ?? before.portalSignup,
+            appointments: appointments ?? before.appointments,
+        };
+
+        const existing = await db.query('SELECT id FROM clinic_settings ORDER BY id LIMIT 1');
+        if (existing.rows.length === 0) {
+            await db.query(
+                `INSERT INTO clinic_settings (clinic_name, portal_signup_enabled, appointments_enabled)
+                 VALUES ('Dental Clinic', $1, $2)`,
+                [next.portalSignup, next.appointments]
+            );
+        } else {
+            await db.query(
+                `UPDATE clinic_settings
+                 SET portal_signup_enabled = $1, appointments_enabled = $2, updated_at = NOW()
+                 WHERE id = $3`,
+                [next.portalSignup, next.appointments, existing.rows[0].id]
+            );
+        }
+
+        await logAudit(db, {
+            actorAdminId: req.admin.id,
+            actorRole: req.admin.role,
+            entityType: 'clinic_settings',
+            entityId: 'features',
+            action: 'settings.features_update',
+            beforeData: before,
+            afterData: next,
+        });
+        await db.query('COMMIT');
+        res.json(next);
+    } catch (err) {
+        await db.query('ROLLBACK');
+        console.error(err);
+        res.status(500).json({ error: 'Server error' });
+    } finally {
+        db.release();
     }
 });
 

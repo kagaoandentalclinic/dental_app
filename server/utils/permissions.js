@@ -8,6 +8,7 @@ const PERMISSIONS = {
     VIEW_AUDIT_LOGS: 'view_audit_logs',
     MANAGE_PATIENTS: 'manage_patients',
     MANAGE_APPOINTMENTS: 'manage_appointments',
+    MANAGE_FEATURES: 'manage_features',   // admin only: portal sign-up / appointment module switches
 };
 
 const ROLE_PERMISSIONS = {

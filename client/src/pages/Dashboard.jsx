@@ -46,36 +46,34 @@ const STAT_CARDS = [
 
 // Literal class names so Tailwind's content scanner can see them (dynamic template
 // strings like `bg-${color}` aren't detected by the JIT scanner).
-const STAT_ICON_TONE = {
-    primary: 'bg-primary-50 text-primary',
-    info: 'bg-primary-50 text-primary',
-    warning: 'bg-warning-light text-warning',
-    danger: 'bg-danger-light text-danger',
+// Tile colours keep white text at 5:1 or better (teal, blue, amber, red).
+const STAT_BOX_BG = {
+    primary: 'bg-primary',
+    info: 'bg-[#1D4ED8]',
+    warning: 'bg-[#B45309]',
+    danger: 'bg-[#B91C1C]',
 };
 
 function StatCard({ icon: Icon, label, value, color, to, hint, index, loading }) {
     return (
         <motion.div
             {...fadeUp(index)}
-            className="stat-box"
+            className={`stat-box ${STAT_BOX_BG[color]}`}
         >
+            <Icon className="stat-box-icon w-24 h-24" strokeWidth={1.5} aria-hidden="true" />
+
             <Link to={to} className="stat-box-body no-underline">
-                <div className="flex items-center justify-between gap-3">
-                    <p className="stat-box-label">{label}</p>
-                    <span className={`stat-box-icon ${STAT_ICON_TONE[color]}`}>
-                        <Icon className="w-5 h-5" aria-hidden="true" />
-                    </span>
-                </div>
                 {loading ? (
-                    <span className="skeleton inline-block w-16 h-9" aria-label="Loading" />
+                    <span className="inline-block w-16 h-8 rounded bg-white/25 animate-pulse" aria-label="Loading" />
                 ) : (
                     <p className="stat-box-value">{value ?? '0'}</p>
                 )}
+                <p className="stat-box-label">{label}</p>
             </Link>
 
-            <Link to={to} className="stat-box-footer no-underline">
+            <Link to={to} className="stat-box-footer text-white no-underline">
                 {hint}
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </Link>
         </motion.div>
     );

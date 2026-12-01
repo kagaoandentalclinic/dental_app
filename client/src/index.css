@@ -103,26 +103,26 @@
     @apply text-sm font-medium text-slate-500;
   }
 
-  /* Dashboard numbers: plain card, dark number, no decoration. */
+  /* Dashboard KPI tile (original style): solid colour, large faded icon, footer link. */
   .stat-box {
-    @apply relative flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white text-text-primary
-           transition-colors duration-150 hover:border-primary-200;
+    @apply relative flex flex-col overflow-hidden rounded-2xl text-white shadow-card
+           transition-shadow duration-200 hover:shadow-card-hover;
   }
   .stat-box-icon {
-    @apply flex h-9 w-9 items-center justify-center rounded-md;
+    @apply absolute -right-3 -bottom-3 opacity-20 pointer-events-none;
   }
   .stat-box-body {
-    @apply relative flex flex-col gap-1 px-5 pt-4 pb-3;
+    @apply relative px-5 pt-5 pb-4;
   }
   .stat-box-value {
-    @apply font-mono text-3xl font-medium tabular-nums leading-tight text-text-primary;
+    @apply text-3xl font-bold tabular-nums leading-tight;
   }
   .stat-box-label {
-    @apply text-sm font-medium text-slate-500;
+    @apply mt-1 text-sm font-medium text-white/90;
   }
   .stat-box-footer {
-    @apply relative flex items-center justify-between px-5 py-2.5 text-sm font-semibold text-primary
-           border-t border-divider transition-colors duration-150 hover:bg-primary-50;
+    @apply relative flex items-center justify-between px-5 py-2.5 text-xs font-semibold
+           bg-black/10 transition-colors duration-200 hover:bg-black/15;
   }
 
   /* ─────────────────────────────────────────

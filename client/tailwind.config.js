@@ -1,12 +1,12 @@
 /** @type {import('tailwindcss').Config} */
 
 // Kagaoan Dental design system v1 — "Clean and clinical" (2b).
-// Clinic blue is the only brand colour; status colours come as text / background / line sets.
+// Clinic teal is the only brand colour; status colours come as text / background / line sets.
 // Every text pairing used here meets WCAG 2.1 AA.
 const success = { DEFAULT: '#1A6B3E', light: '#EDF8F1', line: '#A6D9BC', dark: '#14532D' };
 const warning = { DEFAULT: '#7A4A00', light: '#FEF6E7', line: '#F2D49B', dark: '#5C3800' };
 const danger  = { DEFAULT: '#B42318', light: '#FDEEED', line: '#F4B8B2', dark: '#912018' };
-const info    = { DEFAULT: '#0B5D7A', light: '#E6F1F5', line: '#99C7D6', dark: '#08465C' };
+const info    = { DEFAULT: '#0A6352', light: '#EEF7F4', line: '#AEDFD2', dark: '#084C3F' };
 
 // Neutral scale (system grays). Overrides Tailwind's slate/gray so existing classes follow it.
 const gray = {
@@ -31,16 +31,16 @@ export default {
     extend: {
       colors: {
         primary: {
-          DEFAULT: '#0B5D7A',   // clinic blue 700 · 7.2:1 on white
-          light: '#08465C',     // legacy name, used as the hover shade (800)
-          hover: '#08465C',
-          dark: '#06334A',      // 900 · pressed
-          50:  '#E6F1F5',
-          100: '#CCE3EB',
-          200: '#99C7D6',
-          500: '#1A7898',       // icons, charts
-          600: '#08465C',
-          700: '#06334A',
+          DEFAULT: '#0A6352',   // clinic teal · 7.2:1 on white
+          light: '#084C3F',     // legacy name, used as the hover shade (800)
+          hover: '#084C3F',
+          dark: '#063D32',      // 900 · pressed
+          50:  '#EEF7F4',
+          100: '#D4ECE5',
+          200: '#AEDFD2',
+          500: '#1D7F6C',       // icons, charts
+          600: '#084C3F',
+          700: '#063D32',
         },
         slate: gray,
         gray,
@@ -51,7 +51,7 @@ export default {
         emerald: { 50: success.light, 100: success.light, 200: success.line, 300: success.line, 400: '#2E8B57', 500: success.DEFAULT, 600: success.DEFAULT, 700: success.DEFAULT, 800: success.dark },
         amber:   { 50: warning.light, 100: warning.light, 200: warning.line, 300: warning.line, 400: '#B76E00', 500: '#B76E00', 600: warning.DEFAULT, 700: warning.DEFAULT, 800: warning.dark },
         orange:  { 50: warning.light, 100: warning.light, 200: warning.line, 300: warning.line, 400: '#B76E00', 500: '#B76E00', 600: warning.DEFAULT, 700: warning.DEFAULT, 800: warning.dark },
-        blue:    { 50: info.light, 100: '#CCE3EB', 200: info.line, 300: info.line, 400: '#1A7898', 500: '#1A7898', 600: info.DEFAULT, 700: info.DEFAULT, 800: info.dark },
+        blue:    { 50: info.light, 100: '#D4ECE5', 200: info.line, 300: info.line, 400: '#1D7F6C', 500: '#1D7F6C', 600: info.DEFAULT, 700: info.DEFAULT, 800: info.dark },
         bg: '#F5F7F9',
         surface: '#FFFFFF',
         border: '#D9DEE3',

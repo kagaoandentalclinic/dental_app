@@ -33,9 +33,9 @@
     @apply font-display font-semibold;
   }
 
-  /* Focus ring: 2px white + 2px clinic blue, visible on any surface. */
+  /* Focus ring: 2px white + 2px clinic teal, visible on any surface. */
   :focus-visible {
-    outline: 2px solid #0B5D7A;
+    outline: 2px solid #0A6352;
     outline-offset: 2px;
   }
 
@@ -192,7 +192,7 @@
   }
   .nav-item.active {
     @apply bg-primary-50 text-primary font-semibold;
-    box-shadow: inset 3px 0 0 #0B5D7A;
+    box-shadow: inset 3px 0 0 #0A6352;
   }
 
   /* ─────────────────────────────────────────

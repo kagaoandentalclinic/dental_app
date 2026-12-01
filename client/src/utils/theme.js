@@ -1,9 +1,9 @@
 // Design-system colours for places that cannot use Tailwind classes
 // (Chart.js options, QR codes). Keep in sync with tailwind.config.js.
 export const THEME = {
-    primary: '#0B5D7A',
-    primary500: '#1A7898',
-    primary200: '#99C7D6',
+    primary: '#0A6352',
+    primary500: '#1D7F6C',
+    primary200: '#AEDFD2',
     ink: '#101828',
     textMuted: '#475467',
     border: '#D9DEE3',

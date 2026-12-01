@@ -332,9 +332,9 @@ export default function DentalChartTab({ patient }) {
                                 tooltip={{ placement: odontogramTooltipPlacement, content: renderTooltip }}
                                 className="w-full"
                                 colors={{
-                                    darkBlue: '#0B5D7A',
-                                    baseBlue: '#99C7D6',
-                                    lightBlue: '#E6F1F5',
+                                    darkBlue: '#0A6352',
+                                    baseBlue: '#AEDFD2',
+                                    lightBlue: '#EEF7F4',
                                 }}
                                 styles={{ maxWidth: odontogramMaxWidth }}
                             />

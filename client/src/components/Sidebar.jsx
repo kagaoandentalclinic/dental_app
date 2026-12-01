@@ -2,6 +2,7 @@ import { NavLink, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Home, Users, UserPlus, Calendar, Settings, LogOut, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { useFeatureFlags } from '../context/FeatureFlagsContext';
 import { getInitials, capitalize } from '../utils/helpers';
 
 const navItems = [
@@ -14,7 +15,12 @@ const navItems = [
 
 export default function Sidebar({ open, onClose }) {
     const { admin, logout } = useAuth();
+    const { flags } = useFeatureFlags();
     const location = useLocation();
+    // With the appointment module off, the same page lists form requests only.
+    const visibleNavItems = navItems.map(item => (
+        item.to === '/appointments' && !flags.appointments ? { ...item, label: 'Appointment Requests' } : item
+    ));
 
     return (
         <>
@@ -59,7 +65,7 @@ export default function Sidebar({ open, onClose }) {
 
                 {/* Nav */}
                 <nav aria-label="Main" className="flex-1 px-3 py-4 space-y-0.5 overflow-y-auto">
-                    {navItems.map((item) => {
+                    {visibleNavItems.map((item) => {
                         const isActive = location.pathname === item.to
                             || (item.to !== '/dashboard' && location.pathname.startsWith(item.to));
                         return (

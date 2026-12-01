@@ -4,6 +4,7 @@ import {
     User, Building2, Users, Eye, EyeOff, Plus, Pencil,
     ToggleLeft, ToggleRight, X, Save, ShieldCheck,
     ClipboardList, Copy, Check, RefreshCw, Link2, Tablet, Download, Upload, Camera, Trash2,
+    SlidersHorizontal,
 } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
 import client from '../api/client';
@@ -12,12 +13,14 @@ import { formatDate } from '../utils/helpers';
 import { useToast } from '../components/Toast';
 import ConfirmDialog from '../components/ConfirmDialog';
 import DialogOverlay from '../components/DialogOverlay';
+import { useFeatureFlags } from '../context/FeatureFlagsContext';
 
 const ALL_TABS = [
     { key: 'account', label: 'Account', icon: User },
     { key: 'clinic', label: 'Clinic Info', icon: Building2 },
     { key: 'users', label: 'Users', icon: Users, adminOnly: true },
     { key: 'forms', label: 'Forms', icon: ClipboardList },
+    { key: 'features', label: 'Features', icon: SlidersHorizontal, adminOnly: true },
     { key: 'backup', label: 'Backup', icon: Download, adminOnly: true },
 ];
 
@@ -1338,6 +1341,83 @@ function BackupTab() {
     );
 }
 
+// ─── Features tab (admin only) ────────────────────────────────────────────────
+const FEATURE_OPTIONS = [
+    {
+        key: 'portalSignup',
+        title: 'Patient portal sign-up',
+        on: 'Patients can create their own portal accounts (Register tab and Google sign-up).',
+        off: 'Register is hidden and blocked. Patients who already have an account can still sign in.',
+    },
+    {
+        key: 'appointments',
+        title: 'Appointment module',
+        on: 'Full appointment calendar, staff booking, dashboard counters and portal booking are available.',
+        off: 'Calendar and booking are hidden and blocked. Requests from the Appointment Request Form still appear under "Appointment Requests".',
+    },
+];
+
+function FeaturesTab() {
+    const { showToast } = useToast();
+    const { flags, loaded, setFlags } = useFeatureFlags();
+    const [savingKey, setSavingKey] = useState(null);
+
+    const toggle = async (key) => {
+        const nextValue = !flags[key];
+        setSavingKey(key);
+        try {
+            const res = await client.put('/settings/features', { [key]: nextValue });
+            setFlags(res.data);
+            showToast(`${FEATURE_OPTIONS.find(o => o.key === key).title} turned ${nextValue ? 'on' : 'off'}`, 'success');
+        } catch (err) {
+            showToast(err.response?.data?.error || 'Failed to update the setting', 'error');
+        } finally {
+            setSavingKey(null);
+        }
+    };
+
+    return (
+        <div className="space-y-4">
+            <p className="text-sm text-text-secondary">
+                Turn optional modules on or off. Changes apply right away for everyone. The New Patient Form,
+                the Appointment Request Form and the kiosk keep working either way.
+            </p>
+            {FEATURE_OPTIONS.map(option => {
+                const enabled = flags[option.key] === true;
+                return (
+                    <div key={option.key} className="card">
+                        <div className="flex items-start justify-between gap-4">
+                            <div className="min-w-0">
+                                <p className="font-semibold text-text-primary" id={`feature-${option.key}`}>{option.title}</p>
+                                <p className="text-sm text-text-secondary mt-0.5">
+                                    <span className={`font-semibold ${enabled ? 'text-emerald-700' : 'text-slate-500'}`}>
+                                        {enabled ? 'On' : 'Off'}
+                                    </span>
+                                    {' — '}{enabled ? option.on : option.off}
+                                </p>
+                            </div>
+                            <button
+                                type="button"
+                                role="switch"
+                                aria-checked={enabled}
+                                aria-labelledby={`feature-${option.key}`}
+                                disabled={!loaded || savingKey === option.key}
+                                onClick={() => toggle(option.key)}
+                                className="shrink-0 disabled:opacity-50"
+                                title={enabled ? 'Turn off' : 'Turn on'}
+                            >
+                                {enabled
+                                    ? <ToggleRight className="w-11 h-11 text-primary" aria-hidden="true" />
+                                    : <ToggleLeft className="w-11 h-11 text-text-secondary" aria-hidden="true" />}
+                            </button>
+                        </div>
+                    </div>
+                );
+            })}
+        </div>
+    );
+}
+
 export default function Settings() {
     const { admin } = useAuth();
     const isAdmin = admin?.role === 'admin';
@@ -1376,6 +1456,7 @@ export default function Settings() {
                     {activeTab === 'clinic' && <ClinicTab />}
                     {activeTab === 'users' && <UsersTab />}
                     {activeTab === 'forms' && <FormsTab />}
+                    {activeTab === 'features' && isAdmin && <FeaturesTab />}
                     {activeTab === 'backup' && isAdmin && <BackupTab />}
                 </motion.div>
             </AnimatePresence>

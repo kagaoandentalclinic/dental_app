@@ -1346,8 +1346,8 @@ const FEATURE_OPTIONS = [
     {
         key: 'portalSignup',
         title: 'Patient portal sign-up',
-        on: 'Patients can create their own portal accounts (Register tab and Google sign-up).',
-        off: 'Register is hidden and blocked. Patients who already have an account can still sign in.',
+        on: 'The "Choose Your Access" start page is shown and patients can create their own portal accounts (Register tab and Google sign-up).',
+        off: 'The start page is hidden (the site opens on the staff login) and Register is blocked. Existing portal accounts can still sign in at /portal.',
     },
     {
         key: 'appointments',

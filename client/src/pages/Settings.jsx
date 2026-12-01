@@ -828,7 +828,7 @@ function FormSettingsCard({
                                 className="qr-download-target"
                                 value={formUrl}
                                 size={140}
-                                fgColor="#051f19"
+                                fgColor="#101828"
                                 bgColor="#ffffff"
                             />
                         </div>

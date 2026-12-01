@@ -394,8 +394,8 @@ export default function PortalLogin() {
     };
 
     return (
-        <div className="relative flex min-h-screen items-center justify-center bg-[linear-gradient(180deg,#0f3328_0%,#1B4332_32%,#f8fafb_32%,#f8fafb_100%)] px-4 pt-16 pb-6 sm:py-16 sm:px-6">
-            <Link to="/" className="absolute left-4 top-4 inline-flex items-center rounded-full bg-white/10 px-4 py-2 text-sm font-semibold text-white hover:bg-white/15 sm:left-6 sm:top-6">
+        <div className="relative flex min-h-screen items-center justify-center bg-slate-50 px-4 pt-16 pb-6 sm:py-16 sm:px-6">
+            <Link to="/" className="back-button absolute left-4 top-4 sm:left-6 sm:top-6">
                 Back to Home
             </Link>
 

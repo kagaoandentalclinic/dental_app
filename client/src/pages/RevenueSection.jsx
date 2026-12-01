@@ -16,6 +16,7 @@ import {
 import { Bar } from 'react-chartjs-2';
 import client from '../api/client';
 import { formatDate, formatDateTime, formatName, toLocalDateInput } from '../utils/helpers';
+import { THEME, SERIES_COLORS } from '../utils/theme';
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Tooltip, Legend);
 
@@ -123,14 +124,14 @@ function RevenueTrendChart({
             {
                 label: 'Collected',
                 data: trend?.map((item) => item.collected) ?? [],
-                backgroundColor: '#0a6352',
+                backgroundColor: THEME.primary,
                 borderRadius: 6,
                 borderSkipped: false,
             },
             {
                 label: 'Balance Created',
                 data: trend?.map((item) => item.outstanding) ?? [],
-                backgroundColor: 'rgba(239,68,68,0.55)',
+                backgroundColor: THEME.danger,
                 borderRadius: 6,
                 borderSkipped: false,
             },
@@ -145,8 +146,8 @@ function RevenueTrendChart({
                 position: 'top',
                 align: 'end',
                 labels: {
-                    font: { size: 11, family: 'Inter, sans-serif', weight: '600' },
-                    color: '#64748b',
+                    font: { size: 14, family: 'IBM Plex Sans, sans-serif', weight: '600' },
+                    color: THEME.textMuted,
                     boxWidth: 10,
                     boxHeight: 10,
                     borderRadius: 3,
@@ -155,9 +156,9 @@ function RevenueTrendChart({
                 },
             },
             tooltip: {
-                backgroundColor: '#1e293b',
-                titleFont: { size: 12, family: 'Inter, sans-serif', weight: '600' },
-                bodyFont: { size: 12, family: 'Inter, sans-serif' },
+                backgroundColor: THEME.ink,
+                titleFont: { size: 12, family: 'IBM Plex Sans, sans-serif', weight: '600' },
+                bodyFont: { size: 12, family: 'IBM Plex Sans, sans-serif' },
                 padding: 12,
                 cornerRadius: 10,
                 callbacks: {
@@ -169,16 +170,16 @@ function RevenueTrendChart({
             x: {
                 grid: { display: false },
                 ticks: {
-                    font: { size: 11, family: 'Inter, sans-serif', weight: '500' },
-                    color: '#94a3b8',
+                    font: { size: 14, family: 'IBM Plex Sans, sans-serif', weight: '500' },
+                    color: THEME.textMuted,
                 },
                 border: { display: false },
             },
             y: {
-                grid: { color: '#f1f5f9', drawBorder: false },
+                grid: { color: THEME.divider, drawBorder: false },
                 ticks: {
-                    font: { size: 11, family: 'Inter, sans-serif' },
-                    color: '#94a3b8',
+                    font: { size: 14, family: 'IBM Plex Sans, sans-serif' },
+                    color: THEME.textMuted,
                     callback: (val) => pesoK(val),
                     maxTicksLimit: 5,
                 },
@@ -340,12 +341,12 @@ function RevenueTrendChart({
 }
 
 const SERVICE_CONFIG = [
-    { key: 'orthodontics', label: 'Orthodontics', color: '#0a6352' },
-    { key: 'restorations', label: 'Restorations', color: '#3B82F6' },
-    { key: 'extractions', label: 'Extractions', color: '#F59E0B' },
-    { key: 'cleaning', label: 'Cleaning', color: '#8B5CF6' },
-    { key: 'consultations', label: 'Consultations', color: '#06B6D4' },
-    { key: 'others', label: 'Others', color: '#94A3B8' },
+    { key: 'orthodontics', label: 'Orthodontics', color: SERIES_COLORS.orthodontics },
+    { key: 'restorations', label: 'Restorations', color: SERIES_COLORS.restorations },
+    { key: 'extractions', label: 'Extractions', color: SERIES_COLORS.extractions },
+    { key: 'cleaning', label: 'Cleaning', color: SERIES_COLORS.cleaning },
+    { key: 'consultations', label: 'Consultations', color: SERIES_COLORS.consultations },
+    { key: 'others', label: 'Others', color: SERIES_COLORS.others },
 ];
 
 function ServiceBreakdown({ services, loading }) {
@@ -359,7 +360,7 @@ function ServiceBreakdown({ services, loading }) {
     const featuredServices = rankedServices.slice(0, 4);
     const remainingTotal = rankedServices.slice(4).reduce((sum, service) => sum + service.amount, 0);
     const displayServices = remainingTotal > 0
-        ? [...featuredServices, { key: 'remainder', label: 'Other services', color: '#94A3B8', amount: remainingTotal }]
+        ? [...featuredServices, { key: 'remainder', label: 'Other services', color: SERIES_COLORS.others, amount: remainingTotal }]
         : featuredServices;
 
     return (

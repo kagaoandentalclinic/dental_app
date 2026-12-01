@@ -189,7 +189,6 @@ export default function Layout() {
 
                 {/* ── Top Bar ── */}
                 <header className="h-16 bg-white border-b border-slate-200 flex items-center justify-between gap-4 px-4 sm:px-6 shrink-0"
-                    style={{ boxShadow: '0 1px 0 #E2E8F0' }}
                 >
                     {/* Left: hamburger + page context */}
                     <div className="flex items-center gap-3 min-w-0">

@@ -1023,7 +1023,7 @@ export default function VisitsTab({ patient }) {
             ) : (
                 <div className="space-y-3">
                     <AnimatePresence initial={false}>
-                    {timeline.map((item, i) => {
+                    {timeline.map((item) => {
                         if (item.kind === 'ortho') {
                             return (
                                 <OrthoVisitCard

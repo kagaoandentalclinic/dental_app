@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AlertCircle, CheckCircle2, Eye, EyeOff, Mail, Phone, UserRound } from 'lucide-react';
 import { usePortalAuth } from '../context/PortalAuthContext';
+import usePortalFeatures from './usePortalFeatures';
 
 const GOOGLE_CLIENT_ID = String(import.meta.env.VITE_GOOGLE_CLIENT_ID || '').trim();
 const GOOGLE_ALLOWED_ORIGINS = String(import.meta.env.VITE_GOOGLE_ALLOWED_ORIGINS || '')
@@ -60,6 +61,8 @@ function isLocalDevelopmentOrigin(origin) {
 
 export default function PortalLogin() {
     const [mode, setMode] = useState('login');
+    const portalFeatures = usePortalFeatures();
+    const signupEnabled = portalFeatures?.signupEnabled === true;
     const [loginForm, setLoginForm] = useState({ email: '', password: '' });
     const [registerForm, setRegisterForm] = useState(emptyRegister);
     const [resetRequestEmail, setResetRequestEmail] = useState('');
@@ -258,6 +261,11 @@ export default function PortalLogin() {
         return () => observer.disconnect();
     }, [showGoogleButton]);
 
+    // Never stay on the register form once we know sign-up is switched off.
+    useEffect(() => {
+        if (portalFeatures && !signupEnabled && mode === 'register') setMode('login');
+    }, [portalFeatures, signupEnabled, mode]);
+
     const isRegister = mode === 'register';
     const isForgotPassword = mode === 'forgot';
     const isPasswordResetMode = Boolean(resetToken);
@@ -415,7 +423,12 @@ export default function PortalLogin() {
                                 </p>
                             )}
                         </div>
-                        {showAuthOptions && (
+                        {showAuthOptions && portalFeatures && !signupEnabled && (
+                            <p className="mb-4 rounded-xl bg-slate-100 px-4 py-3 text-center text-sm text-text-secondary">
+                                New to the portal? Online sign-up is currently unavailable. Please ask the clinic to set up your access.
+                            </p>
+                        )}
+                        {showAuthOptions && signupEnabled && (
                             <div className={`grid grid-cols-2 rounded-2xl bg-slate-100 ${isRegister ? 'gap-1.5 p-0.5' : 'gap-2 p-1'}`}>
                                 <button type="button" onClick={() => setMode('login')} className={`rounded-2xl px-4 font-semibold touch-manipulation ${isRegister ? 'py-2.5 text-sm' : 'py-3 text-sm'} ${mode === 'login' ? 'bg-white text-primary shadow-sm' : 'text-slate-500'}`}>Login</button>
                                 <button type="button" onClick={() => setMode('register')} className={`rounded-2xl px-4 font-semibold touch-manipulation ${isRegister ? 'py-2.5 text-sm' : 'py-3 text-sm'} ${mode === 'register' ? 'bg-white text-primary shadow-sm' : 'text-slate-500'}`}>Register</button>

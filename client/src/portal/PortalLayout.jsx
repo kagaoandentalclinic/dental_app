@@ -2,16 +2,19 @@ import { NavLink } from 'react-router-dom';
 import PageTransition from '../components/PageTransition';
 import { Calendar, Clock3, Home, LogOut, UserCircle2 } from 'lucide-react';
 import { usePortalAuth } from '../context/PortalAuthContext';
+import usePortalFeatures from './usePortalFeatures';
 
 const navItems = [
     { to: '/portal/dashboard', label: 'Home', icon: Home },
-    { to: '/portal/book', label: 'Book', icon: Calendar },
-    { to: '/portal/history', label: 'History', icon: Clock3 },
+    { to: '/portal/book', label: 'Book', icon: Calendar, needsAppointments: true },
+    { to: '/portal/history', label: 'History', icon: Clock3, needsAppointments: true },
     { to: '/portal/profile', label: 'Profile', icon: UserCircle2 },
 ];
 
 export default function PortalLayout() {
     const { patient, logout } = usePortalAuth();
+    const features = usePortalFeatures();
+    const visibleNavItems = navItems.filter(item => !item.needsAppointments || features?.appointmentsEnabled);
 
     return (
         <div className="min-h-screen bg-slate-50">
@@ -38,7 +41,7 @@ export default function PortalLayout() {
                     </div>
                 </div>
                 <div className="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-4 pb-3 sm:px-6">
-                    {navItems.map((item) => (
+                    {visibleNavItems.map((item) => (
                         <NavLink
                             key={item.to}
                             to={item.to}

@@ -5,6 +5,7 @@ import { Users, Calendar, Clock, Eye, AlertTriangle, Plus, ArrowRight } from 'lu
 import client from '../api/client';
 import { formatDate, formatName, calcAge, formatCurrency } from '../utils/helpers';
 import RevenueSection from './RevenueSection';
+import { useFeatureFlags } from '../context/FeatureFlagsContext';
 import CountUp from '../components/CountUp';
 
 const fadeUp = (i) => ({
@@ -110,6 +111,11 @@ function SkeletonRow({ cols = 5 }) {
 }
 
 export default function Dashboard() {
+    const { flags } = useFeatureFlags();
+    // Appointment counters only make sense while the appointment module is on.
+    const visibleStatCards = STAT_CARDS.filter(card =>
+        flags.appointments || !['appointmentsToday', 'upcomingAppointments'].includes(card.key)
+    );
     const [stats, setStats] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
@@ -158,14 +164,16 @@ export default function Dashboard() {
                 </div>
                 {/* Quick action buttons — like in the reference */}
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto shrink-0">
-                    <Link
-                        to="/appointments"
-                        className="btn-secondary text-sm py-2 px-4 w-full sm:w-auto"
-                    >
-                        <Calendar className="w-4 h-4" />
-                        <span className="hidden sm:inline">Make Appointment</span>
-                        <span className="sm:hidden">Make Appointment</span>
-                    </Link>
+                    {flags.appointments && (
+                        <Link
+                            to="/appointments"
+                            className="btn-secondary text-sm py-2 px-4 w-full sm:w-auto"
+                        >
+                            <Calendar className="w-4 h-4" />
+                            <span className="hidden sm:inline">Make Appointment</span>
+                            <span className="sm:hidden">Make Appointment</span>
+                        </Link>
+                    )}
                     <Link
                         to="/patients/new"
                         className="btn-primary text-sm py-2 px-4 w-full sm:w-auto"
@@ -179,7 +187,7 @@ export default function Dashboard() {
 
             {/* ── Stat Cards (3 summary metrics) ── */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                {STAT_CARDS.map((cfg, i) => (
+                {visibleStatCards.map((cfg, i) => (
                     <StatCard
                         key={cfg.key}
                         index={i}

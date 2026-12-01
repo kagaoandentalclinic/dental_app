@@ -7,6 +7,9 @@ import ProtectedRoute from './components/ProtectedRoute';
 import LoadingSpinner from './components/LoadingSpinner';
 import PortalProtectedRoute from './portal/PortalProtectedRoute';
 import PortalLayout from './portal/PortalLayout';
+import { FeatureFlagsProvider, useFeatureFlags } from './context/FeatureFlagsContext';
+import FeatureUnavailable from './components/FeatureUnavailable';
+import usePortalFeatures from './portal/usePortalFeatures';
 
 const LandingPage = lazy(() => import('./pages/LandingPage'));
 const Layout = lazy(() => import('./components/Layout'));
@@ -19,6 +22,7 @@ const PatientIntake = lazy(() => import('./pages/PatientIntake'));
 const AppointmentForm = lazy(() => import('./pages/AppointmentForm'));
 const Kiosk = lazy(() => import('./pages/Kiosk'));
 const Appointments = lazy(() => import('./pages/Appointments'));
+const AppointmentRequests = lazy(() => import('./pages/AppointmentRequests'));
 const Settings = lazy(() => import('./pages/Settings'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 const PortalLogin = lazy(() => import('./portal/PortalLogin'));
@@ -26,6 +30,31 @@ const PortalDashboard = lazy(() => import('./portal/PortalDashboard'));
 const PortalBook = lazy(() => import('./portal/PortalBook'));
 const PortalHistory = lazy(() => import('./portal/PortalHistory'));
 const PortalProfile = lazy(() => import('./portal/PortalProfile'));
+
+// Full calendar when the appointment module is on; otherwise just the request inbox,
+// so the public Appointment Request Form keeps working.
+function AppointmentsRoute() {
+    const { flags, loaded } = useFeatureFlags();
+    if (!loaded) return <RouteFallback />;
+    return flags.appointments ? <Appointments /> : <AppointmentRequests />;
+}
+
+// Portal booking and history pages need the appointment module.
+function PortalAppointmentsRoute({ children }) {
+    const features = usePortalFeatures();
+    if (!features) return <RouteFallback />;
+    if (!features.appointmentsEnabled) {
+        return (
+            <FeatureUnavailable
+                title="Online booking is not available"
+                message="Please contact the clinic to request or check an appointment."
+                backTo="/portal/dashboard"
+                backLabel="Back to home"
+            />
+        );
+    }
+    return children;
+}
 
 function RouteFallback() {
   return (
@@ -53,13 +82,13 @@ export default function App() {
             <Route path="/portal" element={<PortalLogin />} />
             <Route path="/portal" element={<PortalProtectedRoute><PortalLayout /></PortalProtectedRoute>}>
               <Route path="dashboard" element={<PortalDashboard />} />
-              <Route path="book" element={<PortalBook />} />
-              <Route path="history" element={<PortalHistory />} />
+              <Route path="book" element={<PortalAppointmentsRoute><PortalBook /></PortalAppointmentsRoute>} />
+              <Route path="history" element={<PortalAppointmentsRoute><PortalHistory /></PortalAppointmentsRoute>} />
               <Route path="profile" element={<PortalProfile />} />
             </Route>
-            <Route path="/" element={<ProtectedRoute><Layout /></ProtectedRoute>}>
+            <Route path="/" element={<ProtectedRoute><FeatureFlagsProvider><Layout /></FeatureFlagsProvider></ProtectedRoute>}>
               <Route path="dashboard" element={<Dashboard />} />
-              <Route path="appointments" element={<Appointments />} />
+              <Route path="appointments" element={<AppointmentsRoute />} />
               <Route path="patients" element={<PatientList />} />
               <Route path="patients/new" element={<PatientNew />} />
               <Route path="patients/:id" element={<PatientDetail />} />

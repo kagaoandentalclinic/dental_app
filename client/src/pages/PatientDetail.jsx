@@ -5,6 +5,7 @@ import { Pencil, Trash2, Phone, Mail, Heart, Stethoscope, Calendar, ClipboardLis
 import client from '../api/client';
 import { formatName, calcAge, formatDate } from '../utils/helpers';
 import BackButton from '../components/BackButton';
+import { useFeatureFlags } from '../context/FeatureFlagsContext';
 import { useToast } from '../components/Toast';
 import ConfirmDialog from '../components/ConfirmDialog';
 import LoadingSpinner from '../components/LoadingSpinner';
@@ -26,6 +27,7 @@ const TABS = [
 ];
 
 export default function PatientDetail() {
+    const { flags } = useFeatureFlags();
     const { id } = useParams();
     const [sp, setSp] = useSearchParams();
     const activeTab = sp.get('tab') || 'info';
@@ -131,12 +133,14 @@ export default function PatientDetail() {
 
                     {/* Actions */}
                     <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2 shrink-0 w-full sm:w-auto">
-                        <Link
-                            to={`/appointments?patientId=${patient.id}`}
-                            className="btn-primary w-full sm:w-auto"
-                        >
-                            <Calendar className="w-4 h-4" /> Book Appointment
-                        </Link>
+                        {flags.appointments && (
+                            <Link
+                                to={`/appointments?patientId=${patient.id}`}
+                                className="btn-primary w-full sm:w-auto"
+                            >
+                                <Calendar className="w-4 h-4" /> Book Appointment
+                            </Link>
+                        )}
                         <button
                             className="btn-secondary w-full sm:w-auto"
                             onClick={() => setTab('info')}

@@ -1,7 +1,20 @@
-import { Link } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import { ChevronRight, Stethoscope } from 'lucide-react';
+import usePortalFeatures from '../portal/usePortalFeatures';
+import LoadingSpinner from '../components/LoadingSpinner';
 
 export default function LandingPage() {
+    const features = usePortalFeatures();
+
+    // The patient-facing start page follows the "Patient portal sign-up" switch:
+    // while it is off, the site's home address goes straight to the staff login.
+    if (!features) {
+        return <div className="min-h-screen flex items-center justify-center bg-bg"><LoadingSpinner size="lg" /></div>;
+    }
+    if (!features.signupEnabled) {
+        return <Navigate to="/admin/login" replace />;
+    }
+
     return (
         <div className="min-h-screen bg-[linear-gradient(160deg,#0b2b21_0%,#1B4332_38%,#eef6f3_38%,#f8fafb_100%)]">
             <div className="mx-auto flex min-h-screen max-w-6xl flex-col items-center justify-center px-4 py-6 sm:px-6 sm:py-12">

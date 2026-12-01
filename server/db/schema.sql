@@ -429,6 +429,10 @@ ALTER TABLE clinic_settings ADD COLUMN IF NOT EXISTS appt_form_enabled BOOLEAN D
 ALTER TABLE clinic_settings ADD COLUMN IF NOT EXISTS appt_form_slug VARCHAR(100);
 ALTER TABLE clinic_settings ADD COLUMN IF NOT EXISTS appt_form_redirect_url VARCHAR(500);
 
+-- Admin feature switches (default OFF). The public forms do not depend on them.
+ALTER TABLE clinic_settings ADD COLUMN IF NOT EXISTS portal_signup_enabled BOOLEAN NOT NULL DEFAULT false;
+ALTER TABLE clinic_settings ADD COLUMN IF NOT EXISTS appointments_enabled BOOLEAN NOT NULL DEFAULT false;
+
 -- Add 'pending' status for patient-submitted appointment requests
 DO $$
 BEGIN

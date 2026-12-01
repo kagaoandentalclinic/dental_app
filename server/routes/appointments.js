@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const pool = require('../db/pool');
 const { verifyToken } = require('../middleware/auth');
+const { requireFeature } = require('../utils/featureFlags');
 
 // GET /api/appointments/notifications — pending requests + today's schedule
 router.get('/notifications', verifyToken, async (req, res) => {
@@ -36,6 +37,55 @@ router.get('/notifications', verifyToken, async (req, res) => {
         res.status(500).json({ error: 'Server error' });
     }
 });
+
+// ── Appointment requests ─────────────────────────────────────────────────────
+// Requests submitted through the public Appointment Request Form (and portal) are
+// always reviewable, even when the appointment module is switched off.
+
+// GET /api/appointments/requests — pending requests, oldest preferred date first
+router.get('/requests', verifyToken, async (req, res) => {
+    try {
+        const result = await pool.query(`
+            SELECT a.id, a.patient_id, a.appointment_date, a.appointment_type, a.notes,
+                   a.status, a.source, a.created_at,
+                   p.first_name, p.last_name, p.phone, p.profile_photo
+            FROM appointments a
+            JOIN patients p ON a.patient_id = p.id
+            WHERE a.status = 'pending'
+            ORDER BY a.appointment_date ASC, a.created_at ASC
+        `);
+        res.json(result.rows);
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Server error' });
+    }
+});
+
+// PATCH /api/appointments/requests/:id — confirm (scheduled) or decline (cancelled) a pending request
+router.patch('/requests/:id', verifyToken, async (req, res) => {
+    const { status } = req.body || {};
+    if (!['scheduled', 'cancelled'].includes(status)) {
+        return res.status(400).json({ error: 'Status must be scheduled or cancelled' });
+    }
+    try {
+        const result = await pool.query(
+            `UPDATE appointments SET status = $1
+             WHERE id = $2 AND status = 'pending'
+             RETURNING id, status`,
+            [status, req.params.id]
+        );
+        if (result.rows.length === 0) {
+            return res.status(404).json({ error: 'Pending request not found' });
+        }
+        res.json(result.rows[0]);
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Server error' });
+    }
+});
+
+// Everything below (calendar, staff booking, edits) needs the appointment module.
+router.use(verifyToken, requireFeature('appointments'));
 
 // GET /api/appointments/staff — list active staff for dentist dropdown
 router.get('/staff', verifyToken, async (req, res) => {

@@ -1,4 +1,27 @@
 /** @type {import('tailwindcss').Config} */
+
+// Kagaoan Dental design system v1 — "Clean and clinical" (2b).
+// Clinic blue is the only brand colour; status colours come as text / background / line sets.
+// Every text pairing used here meets WCAG 2.1 AA.
+const success = { DEFAULT: '#1A6B3E', light: '#EDF8F1', line: '#A6D9BC', dark: '#14532D' };
+const warning = { DEFAULT: '#7A4A00', light: '#FEF6E7', line: '#F2D49B', dark: '#5C3800' };
+const danger  = { DEFAULT: '#B42318', light: '#FDEEED', line: '#F4B8B2', dark: '#912018' };
+const info    = { DEFAULT: '#0B5D7A', light: '#E6F1F5', line: '#99C7D6', dark: '#08465C' };
+
+// Neutral scale (system grays). Overrides Tailwind's slate/gray so existing classes follow it.
+const gray = {
+  50:  '#F5F7F9',   // Gray 25: page, table head
+  100: '#EAECF0',   // row dividers
+  200: '#D9DEE3',   // card borders
+  300: '#C4CAD3',
+  400: '#868FA0',   // input borders (3.2:1)
+  500: '#475467',   // secondary text (7.6:1)
+  600: '#475467',
+  700: '#344054',   // neutral badge text
+  800: '#1D2939',
+  900: '#101828',   // ink
+};
+
 export default {
   content: [
     "./index.html",
@@ -8,83 +31,111 @@ export default {
     extend: {
       colors: {
         primary: {
-          DEFAULT: '#0a6352',   // deep saturated teal
-          light: '#0d8a6e',     // richer hover teal
-          dark: '#051f19',      // near-black for dark accents
-          50:  '#f0faf7',
-          100: '#d6f0e9',
-          200: '#aedfd2',
-          500: '#0a6352',
-          600: '#085546',
-          700: '#063d32',
+          DEFAULT: '#0B5D7A',   // clinic blue 700 · 7.2:1 on white
+          light: '#08465C',     // legacy name, used as the hover shade (800)
+          hover: '#08465C',
+          dark: '#06334A',      // 900 · pressed
+          50:  '#E6F1F5',
+          100: '#CCE3EB',
+          200: '#99C7D6',
+          500: '#1A7898',       // icons, charts
+          600: '#08465C',
+          700: '#06334A',
         },
-        // Clean slate grays for the new sidebar/layout
-        slate: {
-          50:  '#f8fafc',
-          100: '#f1f5f9',
-          200: '#e2e8f0',
-          300: '#cbd5e1',
-          400: '#94a3b8',
-          500: '#64748b',
-          600: '#475569',
-          700: '#334155',
-          800: '#1e293b',
-          900: '#0f172a',
-        },
-        bg: '#F8FAFC',          // ultra-clean off-white
+        slate: gray,
+        gray,
+        // Status palettes: Tailwind's red/green/emerald/amber/orange/blue map onto the
+        // system sets so existing status classes follow it.
+        red:     { 50: danger.light, 100: danger.light, 200: danger.line, 300: danger.line, 400: '#C0362C', 500: '#C0362C', 600: danger.DEFAULT, 700: danger.dark, 800: danger.dark },
+        green:   { 50: success.light, 100: success.light, 200: success.line, 300: success.line, 400: '#2E8B57', 500: success.DEFAULT, 600: success.DEFAULT, 700: success.DEFAULT, 800: success.dark },
+        emerald: { 50: success.light, 100: success.light, 200: success.line, 300: success.line, 400: '#2E8B57', 500: success.DEFAULT, 600: success.DEFAULT, 700: success.DEFAULT, 800: success.dark },
+        amber:   { 50: warning.light, 100: warning.light, 200: warning.line, 300: warning.line, 400: '#B76E00', 500: '#B76E00', 600: warning.DEFAULT, 700: warning.DEFAULT, 800: warning.dark },
+        orange:  { 50: warning.light, 100: warning.light, 200: warning.line, 300: warning.line, 400: '#B76E00', 500: '#B76E00', 600: warning.DEFAULT, 700: warning.DEFAULT, 800: warning.dark },
+        blue:    { 50: info.light, 100: '#CCE3EB', 200: info.line, 300: info.line, 400: '#1A7898', 500: '#1A7898', 600: info.DEFAULT, 700: info.DEFAULT, 800: info.dark },
+        bg: '#F5F7F9',
         surface: '#FFFFFF',
-        border: '#E2E8F0',      // soft blue-gray border
+        border: '#D9DEE3',
+        divider: '#EAECF0',
         text: {
-          primary: '#0f172a',   // deep slate for readability
-          secondary: '#64748b', // mid slate for labels/muted
+          primary: '#101828',
+          secondary: '#475467',
         },
-        // Status / accent colors
-        // DEFAULT shades meet WCAG AA (4.5:1+) as text on white and behind white text.
-        success: { DEFAULT: '#047857', light: '#d1fae5', dark: '#065f46' },
-        warning: { DEFAULT: '#b45309', light: '#fef3c7', dark: '#92400e' },
-        danger:  { DEFAULT: '#b91c1c', light: '#fee2e2', dark: '#991b1b' },
-        info:    { DEFAULT: '#1d4ed8', light: '#dbeafe', dark: '#1e40af' },
+        success,
+        warning,
+        danger,
+        info,
+        // Dental chart groups (each state also carries a letter code)
+        tooth: {
+          treat: '#C0362C',     // needs treatment: C, RF
+          restored: '#1F5FAD',  // F, Cr, RC, V, Br, Im
+          absent: '#667085',    // M dashed, X crossed
+        },
       },
       fontFamily: {
-        sans:    ['"Inter"', '"DM Sans"', 'system-ui', 'sans-serif'],
-        display: ['"Inter"', '"DM Sans"', 'system-ui', 'sans-serif'],
-        mono:    ['"JetBrains Mono"', 'monospace'],
+        sans:    ['"IBM Plex Sans"', 'system-ui', '-apple-system', '"Segoe UI"', 'sans-serif'],
+        display: ['"IBM Plex Sans"', 'system-ui', '-apple-system', '"Segoe UI"', 'sans-serif'],
+        mono:    ['"IBM Plex Mono"', 'ui-monospace', 'Consolas', 'monospace'],
+      },
+      // Type scale: nothing under 14px; patient body text is 17px (text-lg).
+      fontSize: {
+        xs:   ['0.875rem', { lineHeight: '1.25rem' }],    // 14 caption (minimum)
+        sm:   ['0.9375rem', { lineHeight: '1.375rem' }],  // 15 body small / label
+        base: ['1rem', { lineHeight: '1.5rem' }],         // 16 body
+        lg:   ['1.0625rem', { lineHeight: '1.625rem' }],  // 17 body large / heading 3
+        xl:   ['1.25rem', { lineHeight: '1.75rem' }],     // 20 heading 2
+        '2xl': ['1.5rem', { lineHeight: '2rem' }],        // 24 heading 1
+        '3xl': ['2rem', { lineHeight: '2.5rem' }],        // 32 display
+      },
+      // Two weights (400, 600) plus 500 for nav and table cells.
+      fontWeight: {
+        bold: '600',
+        extrabold: '600',
       },
       borderRadius: {
-        '2xl': '16px',
-        xl:    '12px',
-        lg:    '10px',
-        md:    '8px',
-        sm:    '6px',
+        xs:    '4px',    // checkbox
+        sm:    '6px',    // badge, tooth focus
+        md:    '8px',    // button, input
+        lg:    '8px',
+        xl:    '12px',   // card, table
+        '2xl': '16px',   // modal, sheet
+        '3xl': '16px',
       },
       boxShadow: {
-        'card':       '0 1px 3px rgba(15,23,42,0.06), 0 4px 16px rgba(15,23,42,0.06)',
-        'card-hover': '0 4px 20px rgba(10,99,82,0.12), 0 1px 4px rgba(15,23,42,0.08)',
-        'sidebar':    '2px 0 20px rgba(15,23,42,0.06)',
-        'modal':      '0 20px 60px rgba(15,23,42,0.18), 0 8px 24px rgba(15,23,42,0.10)',
-        'sm':         '0 1px 2px rgba(15,23,42,0.06)',
-        'btn':        '0 2px 8px rgba(10,99,82,0.25)',
+        // Level 0: cards and tables use a 1px border, no shadow.
+        'card':       'none',
+        'card-hover': 'none',
+        'sidebar':    'none',
+        'btn':        'none',
+        'sm':         '0 1px 2px rgba(16,24,40,0.05)',
+        // Level 1: menus, date pop-over, toasts.
+        'md':         '0 8px 16px -4px rgba(16,24,40,0.12), 0 2px 4px rgba(16,24,40,0.06)',
+        'lg':         '0 8px 16px -4px rgba(16,24,40,0.12), 0 2px 4px rgba(16,24,40,0.06)',
+        // Level 2: modals.
+        'xl':         '0 20px 40px -8px rgba(16,24,40,0.18), 0 4px 8px rgba(16,24,40,0.06)',
+        '2xl':        '0 20px 40px -8px rgba(16,24,40,0.18), 0 4px 8px rgba(16,24,40,0.06)',
+        'modal':      '0 20px 40px -8px rgba(16,24,40,0.18), 0 4px 8px rgba(16,24,40,0.06)',
       },
+      // Motion: 150ms ease-out, colour and opacity only.
       keyframes: {
         pop: {
-          '0%':   { opacity: '0', transform: 'scale(0.85)' },
-          '100%': { opacity: '1', transform: 'scale(1)' },
+          '0%':   { opacity: '0' },
+          '100%': { opacity: '1' },
         },
         fadeUp: {
-          '0%':   { opacity: '0', transform: 'translateY(16px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
+          '0%':   { opacity: '0' },
+          '100%': { opacity: '1' },
         },
         fadeIn: {
           '0%':   { opacity: '0' },
           '100%': { opacity: '1' },
         },
         slideInLeft: {
-          '0%':   { opacity: '0', transform: 'translateX(-12px)' },
-          '100%': { opacity: '1', transform: 'translateX(0)' },
+          '0%':   { opacity: '0' },
+          '100%': { opacity: '1' },
         },
         shimmer: {
-          '0%':   { backgroundPosition: '-200% 0' },
-          '100%': { backgroundPosition: '200% 0' },
+          '0%, 100%': { opacity: '1' },
+          '50%':      { opacity: '0.55' },
         },
         pulse_dot: {
           '0%, 100%': { opacity: '1' },
@@ -92,12 +143,15 @@ export default {
         },
       },
       animation: {
-        'pop':           'pop 0.35s cubic-bezier(0.22, 1, 0.36, 1) both',
-        'fade-up':       'fadeUp 0.4s ease-out',
-        'fade-in':       'fadeIn 0.3s ease-out',
-        'slide-in-left': 'slideInLeft 0.35s ease-out',
-        'shimmer':       'shimmer 1.5s infinite',
+        'pop':           'pop 150ms ease-out both',
+        'fade-up':       'fadeUp 150ms ease-out',
+        'fade-in':       'fadeIn 150ms ease-out',
+        'slide-in-left': 'slideInLeft 150ms ease-out',
+        'shimmer':       'shimmer 1.2s ease-in-out infinite',
         'pulse-dot':     'pulse_dot 2s ease-in-out infinite',
+      },
+      transitionDuration: {
+        DEFAULT: '150ms',
       },
     },
   },

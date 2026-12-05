@@ -132,9 +132,6 @@ export default function PatientInfoTab({ detail, patient, onSave }) {
                     <button type="button" className="btn-secondary" onClick={() => printPatientRecord(printForm, patient)}>
                         Print Record
                     </button>
-                    <div className="rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-700">
-                        Height and weight are now edited in Medical History.
-                    </div>
                 </div>
             </div>
 

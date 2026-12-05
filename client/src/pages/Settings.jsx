@@ -14,6 +14,8 @@ import { useToast } from '../components/Toast';
 import ConfirmDialog from '../components/ConfirmDialog';
 import DialogOverlay from '../components/DialogOverlay';
 import { useFeatureFlags } from '../context/FeatureFlagsContext';
+import SaveLabel from '../components/SaveLabel';
+import useSavedFlash from '../components/useSavedFlash';
 
 const ALL_TABS = [
     { key: 'account', label: 'Account', icon: User },
@@ -94,11 +96,10 @@ function SectionTitle({ children }) {
     return <h3 className="font-semibold text-text-primary mb-4">{children}</h3>;
 }
 
-function SaveButton({ loading, label = 'Save Changes' }) {
+function SaveButton({ loading, saved = false, label = 'Save Changes' }) {
     return (
         <button type="submit" disabled={loading} className="btn-primary w-full sm:w-auto">
-            <Save className="w-4 h-4" />
-            {loading ? 'Saving…' : label}
+            <SaveLabel saving={loading} saved={saved} idle={<><Save className="w-4 h-4" /> {label}</>} />
         </button>
     );
 }
@@ -114,6 +115,7 @@ function AccountTab() {
     const [profileLoading, setProfileLoading] = useState(false);
     const [photoPreview, setPhotoPreview] = useState(null); // local preview before upload
     const [photoLoading, setPhotoLoading] = useState(false);
+    const { flash: flashSaved, isSaved } = useSavedFlash();
 
     useEffect(() => {
         if (admin) {
@@ -128,6 +130,7 @@ function AccountTab() {
             await client.put('/settings/profile', profile);
             await fetchMe();
             showToast('Profile updated successfully', 'success');
+            flashSaved();
         } catch (err) {
             showToast(err.response?.data?.error || 'Failed to update profile', 'error');
         } finally {
@@ -245,7 +248,7 @@ function AccountTab() {
                                     className="btn-primary text-xs py-1.5 px-3 gap-1.5"
                                 >
                                     <Save className="w-3.5 h-3.5" />
-                                    {photoLoading ? 'Saving…' : 'Save Photo'}
+                                    <SaveLabel saving={photoLoading} idle="Save Photo" />
                                 </button>
                             )}
 
@@ -312,7 +315,7 @@ function AccountTab() {
                         />
                     </FieldGroup>
                     <div className="pt-1">
-                        <SaveButton loading={profileLoading} />
+                        <SaveButton loading={profileLoading} saved={isSaved()} />
                     </div>
                 </form>
             </div>
@@ -335,6 +338,7 @@ function ClinicTab() {
     const [form, setForm] = useState({ clinic_name: '', address: '', phone: '', email: '', website: '' });
     const [loading, setLoading] = useState(false);
     const [fetching, setFetching] = useState(true);
+    const { flash: flashSaved, isSaved } = useSavedFlash();
 
     useEffect(() => {
         client.get('/settings/clinic')
@@ -355,6 +359,7 @@ function ClinicTab() {
         try {
             await client.put('/settings/clinic', form);
             showToast('Clinic info saved', 'success');
+            flashSaved();
         } catch (err) {
             showToast(err.response?.data?.error || 'Failed to save clinic info', 'error');
         } finally {
@@ -416,7 +421,7 @@ function ClinicTab() {
                     />
                 </FieldGroup>
                 <div className="pt-1">
-                    <SaveButton loading={loading} />
+                    <SaveButton loading={loading} saved={isSaved()} />
                 </div>
             </form>
         </div>
@@ -568,7 +573,7 @@ function UserModal({ user, currentAdminId, onClose, onSaved }) {
                     <div className="flex flex-col-reverse sm:flex-row gap-3 pt-2">
                         <button type="button" onClick={onClose} className="btn-ghost flex-1">Cancel</button>
                         <button type="submit" disabled={loading} className="btn-primary flex-1">
-                            {loading ? 'Saving…' : (isEdit ? 'Save Changes' : 'Add Staff')}
+                            <SaveLabel saving={loading} idle={isEdit ? 'Save Changes' : 'Add Staff'} />
                         </button>
                     </div>
                 </form>
@@ -777,7 +782,7 @@ function FormSettingsCard({
     enabled, slug, redirectUrl,
     onToggle, onSlugChange, onRedirectChange,
     onRegenerate, onSave,
-    saving, regenerating, copied, onCopy,
+    saving, saved, regenerating, copied, onCopy,
 }) {
     const formUrl = slug ? `${window.location.origin}/${formPath}/${slug}` : '';
 
@@ -894,7 +899,7 @@ function FormSettingsCard({
 
             <div className="flex justify-end">
                 <div className="w-full sm:w-auto">
-                    <SaveButton loading={saving} />
+                    <SaveButton loading={saving} saved={saved} />
                 </div>
             </div>
         </form>
@@ -1009,6 +1014,7 @@ function FormsTab() {
     const { admin } = useAuth();
     const isAdmin = admin?.role === 'admin';
     const [activeForm, setActiveForm] = useState('intake');
+    const { flash: flashSaved, isSaved } = useSavedFlash();
 
     // ── Intake form state ──────────────────────────────────────────────────────
     const [intake, setIntake] = useState({ enabled: true, slug: '', redirect: '' });
@@ -1039,6 +1045,7 @@ function FormsTab() {
             });
             setIntake(s => ({ ...s, slug: res.data.intake_slug, enabled: res.data.intake_enabled }));
             showToast('New patient form settings saved', 'success');
+            flashSaved('intake');
         } catch (err) {
             showToast(err.response?.data?.error || 'Failed to save', 'error');
         } finally {
@@ -1092,6 +1099,7 @@ function FormsTab() {
             });
             setAppt(s => ({ ...s, slug: res.data.appt_form_slug, enabled: res.data.appt_form_enabled }));
             showToast('Appointment form settings saved', 'success');
+            flashSaved('appt');
         } catch (err) {
             showToast(err.response?.data?.error || 'Failed to save', 'error');
         } finally {
@@ -1161,6 +1169,7 @@ function FormsTab() {
                     onRegenerate={regenIntake}
                     onSave={saveIntake}
                     saving={intakeSaving}
+                    saved={isSaved('intake')}
                     regenerating={intakeRegen}
                     copied={intakeCopied}
                     onCopy={copyIntake}
@@ -1181,6 +1190,7 @@ function FormsTab() {
                     onRegenerate={regenAppt}
                     onSave={saveAppt}
                     saving={apptSaving}
+                    saved={isSaved('appt')}
                     regenerating={apptRegen}
                     copied={apptCopied}
                     onCopy={copyAppt}

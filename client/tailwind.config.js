@@ -142,6 +142,10 @@ export default {
           '0%, 100%': { opacity: '1' },
           '50%':      { opacity: '0.4' },
         },
+        // New or changed row: soft green tint that fades into the row's own background.
+        flash: {
+          '0%, 30%': { backgroundColor: '#EDF8F1', boxShadow: '0 0 0 2px #A6D9BC' },
+        },
       },
       animation: {
         'pop':           'pop 150ms ease-out both',
@@ -150,6 +154,7 @@ export default {
         'slide-in-left': 'slideInLeft 150ms ease-out',
         'shimmer':       'shimmer 1.2s ease-in-out infinite',
         'pulse-dot':     'pulse_dot 2s ease-in-out infinite',
+        'flash':         'flash 1.8s ease-out',
       },
       transitionDuration: {
         DEFAULT: '150ms',

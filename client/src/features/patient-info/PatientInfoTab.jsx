@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { Save, Shield } from 'lucide-react';
 import client from '../../api/client';
 import { useToast } from '../../components/Toast';
+import SaveLabel from '../../components/SaveLabel';
+import useSavedFlash from '../../components/useSavedFlash';
 import { printPatientRecord } from '../../utils/print';
 import { createPatientFormState, validatePatientForm } from '../patient-form/utils';
 import { BasicInfoSection, ContactSection, Field, InsuranceSection, Section } from '../patient-form/PatientFormFields';
@@ -13,6 +15,7 @@ export default function PatientInfoTab({ detail, patient, onSave }) {
     const [errors, setErrors] = useState({});
     const [saving, setSaving] = useState({ core: false, contact: false, preferences: false });
     const [savedAt, setSavedAt] = useState(null);
+    const { flash: flashSaved, isSaved } = useSavedFlash();
     const [showBusinessFields, setShowBusinessFields] = useState(false);
 
     useEffect(() => {
@@ -46,8 +49,9 @@ export default function PatientInfoTab({ detail, patient, onSave }) {
         ...form.medical,
     }), [form]);
 
-    const saveSuccess = () => {
+    const saveSuccess = (section) => {
         setSavedAt(new Date());
+        flashSaved(section);
         onSave?.();
     };
 
@@ -61,7 +65,7 @@ export default function PatientInfoTab({ detail, patient, onSave }) {
         try {
             await client.put(`/patients/${patient.id}/core`, { patient: form.patient });
             toast.success('Basic info saved');
-            saveSuccess();
+            saveSuccess('core');
         } catch (err) {
             toast.error(err.response?.data?.error || 'Failed to save basic info');
         } finally {
@@ -75,7 +79,7 @@ export default function PatientInfoTab({ detail, patient, onSave }) {
         try {
             await client.put(`/patients/${patient.id}/contact`, { contact: form.contact });
             toast.success('Contact info saved');
-            saveSuccess();
+            saveSuccess('contact');
         } catch (err) {
             toast.error(err.response?.data?.error || 'Failed to save contact info');
         } finally {
@@ -96,7 +100,7 @@ export default function PatientInfoTab({ detail, patient, onSave }) {
                 },
             });
             toast.success('Insurance and preferences saved');
-            saveSuccess();
+            saveSuccess('preferences');
         } catch (err) {
             toast.error(err.response?.data?.error || 'Failed to save insurance and preferences');
         } finally {
@@ -135,7 +139,7 @@ export default function PatientInfoTab({ detail, patient, onSave }) {
                 <BasicInfoSection form={form} setField={setField} errors={errors} showRecordDate showClinicalNote />
                 <div className="flex justify-end">
                     <button type="submit" className="btn-primary" disabled={saving.core}>
-                        {saving.core ? 'Saving...' : <><Save className="w-4 h-4" /> Save Basic Info</>}
+                        <SaveLabel saving={saving.core} saved={isSaved('core')} idle={<><Save className="w-4 h-4" /> Save Basic Info</>} />
                     </button>
                 </div>
             </form>
@@ -149,7 +153,7 @@ export default function PatientInfoTab({ detail, patient, onSave }) {
                 />
                 <div className="flex justify-end">
                     <button type="submit" className="btn-primary" disabled={saving.contact}>
-                        {saving.contact ? 'Saving...' : <><Save className="w-4 h-4" /> Save Contact</>}
+                        <SaveLabel saving={saving.contact} saved={isSaved('contact')} idle={<><Save className="w-4 h-4" /> Save Contact</>} />
                     </button>
                 </div>
             </form>
@@ -203,7 +207,7 @@ export default function PatientInfoTab({ detail, patient, onSave }) {
                 <div className="flex items-center justify-between gap-3 flex-wrap">
                     <p className="text-xs text-text-secondary">{timeSince(savedAt)}</p>
                     <button type="submit" className="btn-primary" disabled={saving.preferences}>
-                        {saving.preferences ? 'Saving...' : <><Save className="w-4 h-4" /> Save Insurance & Preferences</>}
+                        <SaveLabel saving={saving.preferences} saved={isSaved('preferences')} idle={<><Save className="w-4 h-4" /> Save Insurance & Preferences</>} />
                     </button>
                 </div>
             </form>

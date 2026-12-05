@@ -9,6 +9,9 @@ import { TOOTH_STATUSES, TOOTH_STATUS_MAP } from '../../utils/constants';
 import ToothStatusModal from './ToothStatusModal';
 import ConfirmDialog from '../../components/ConfirmDialog';
 import DialogOverlay from '../../components/DialogOverlay';
+import SaveLabel from '../../components/SaveLabel';
+import { SkeletonPanel } from '../../components/Skeletons';
+import useSavedFlash from '../../components/useSavedFlash';
 
 const STANDARD_TOOTH_NUMBERS = Array.from({ length: 32 }, (_, index) => index + 1);
 const NOTATION_OPTIONS = ['Universal', 'FDI', 'Palmer'];
@@ -86,6 +89,9 @@ export default function DentalChartTab({ patient }) {
     const [addingExtra, setAddingExtra] = useState(false);
     const [deleteExtraTarget, setDeleteExtraTarget] = useState(null);
 
+    const [hasLoaded, setHasLoaded] = useState(false);
+    const { flash: flashSaved, isSaved } = useSavedFlash();
+
     const fetchChart = useCallback(async () => {
         setLoading(true);
         try {
@@ -95,6 +101,7 @@ export default function DentalChartTab({ patient }) {
             setTeeth(map);
             setChanges({});
         } finally {
+            setHasLoaded(true);
             setLoading(false);
         }
     }, [patient.id]);
@@ -140,6 +147,7 @@ export default function DentalChartTab({ patient }) {
             const teethArr = Object.values(changes);
             await client.put(`/patients/${patient.id}/dental-chart/bulk`, { teeth: teethArr });
             toast.success('Dental chart saved!');
+            flashSaved();
             await fetchChart();
         } catch (err) {
             toast.error(err.response?.data?.error || 'Failed to save chart');
@@ -295,20 +303,22 @@ export default function DentalChartTab({ patient }) {
                             <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" />
                         </button>
                         <button
-                            className={`btn-primary text-sm flex-1 sm:flex-none ${!hasChanges ? 'opacity-50 cursor-not-allowed' : ''}`}
+                            className={`btn-primary text-sm flex-1 sm:flex-none ${!hasChanges && !isSaved() ? 'opacity-50 cursor-not-allowed' : ''}`}
                             onClick={handleSave}
                             disabled={!hasChanges || saving}
                         >
-                            <Save className="w-4 h-4" />
-                            {saving ? 'Saving...' : `Save ${hasChanges ? `(${Object.keys(changes).length})` : ''}`}
+                            <SaveLabel
+                                saving={saving}
+                                saved={isSaved()}
+                                idle={<><Save className="w-4 h-4" /> {`Save ${hasChanges ? `(${Object.keys(changes).length})` : ''}`}</>}
+                            />
                         </button>
                     </div>
                 </div>
 
-                {loading ? (
-                    <div className="flex justify-center py-16">
-                        <div className="text-text-secondary text-sm">Loading dental chart...</div>
-                    </div>
+                {/* Skeleton on the first load only; a refresh keeps the chart on screen. */}
+                {!hasLoaded ? (
+                    <SkeletonPanel height="h-80" label="Loading dental chart" />
                 ) : (
                     <div className="rounded-xl border border-slate-200 bg-white p-3 sm:p-5 lg:p-6 overflow-x-auto">
                         <div className="min-w-0 mx-auto w-full">

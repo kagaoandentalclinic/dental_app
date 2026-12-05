@@ -3,6 +3,8 @@ import { useEffect, useState } from 'react';
 import portalClient from '../api/portalClient';
 import { usePortalAuth } from '../context/PortalAuthContext';
 import { formatDate } from '../utils/helpers';
+import SaveLabel from '../components/SaveLabel';
+import useSavedFlash from '../components/useSavedFlash';
 
 export default function PortalProfile() {
     const { patient, fetchMe } = usePortalAuth();
@@ -16,6 +18,7 @@ export default function PortalProfile() {
     const [error, setError] = useState('');
     const [message, setMessage] = useState('');
     const [loading, setLoading] = useState(false);
+    const { flash: flashSaved, isSaved } = useSavedFlash();
 
     useEffect(() => {
         if (patient) {
@@ -38,6 +41,7 @@ export default function PortalProfile() {
             await portalClient.put('/portal/profile', form);
             await fetchMe();
             setMessage('Profile updated successfully.');
+            flashSaved();
         } catch (err) {
             setError(err.response?.data?.error || 'Failed to update profile');
         } finally {
@@ -94,7 +98,7 @@ export default function PortalProfile() {
                 {error && <div className="sm:col-span-2 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{error}</div>}
                 {message && <div className="sm:col-span-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-700">{message}</div>}
                 <div className="sm:col-span-2">
-                    <button type="submit" disabled={loading} className="btn-primary w-full justify-center sm:w-auto">{loading ? 'Saving…' : 'Save Changes'}</button>
+                    <button type="submit" disabled={loading} className="btn-primary w-full justify-center sm:w-auto"><SaveLabel saving={loading} saved={isSaved()} idle="Save Changes" /></button>
                 </div>
             </form>
         </div>

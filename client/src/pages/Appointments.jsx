@@ -10,7 +10,9 @@ import { useToast } from '../components/Toast';
 import { formatName, debounce, capitalize } from '../utils/helpers';
 import Modal from '../components/Modal';
 import ConfirmDialog from '../components/ConfirmDialog';
-import LoadingSpinner from '../components/LoadingSpinner';
+import SaveLabel from '../components/SaveLabel';
+import { SkeletonBlock } from '../components/Skeletons';
+import useFlashRows from '../components/useFlashRows';
 import { VISIT_TYPES, APPOINTMENT_STATUSES, APPOINTMENT_STATUS_STYLES } from '../utils/constants';
 import { flattenPatientDetail } from '../features/patient-form/utils';
 
@@ -56,7 +58,7 @@ function apptPosition(appt) {
 }
 
 // ── Mobile Agenda View ───────────────────────────────────
-function MobileAgendaView({ weekDays, appointments, onApptClick, onSlotClick, loading }) {
+function MobileAgendaView({ weekDays, appointments, onApptClick, onSlotClick, loading, isFlashing }) {
     if (loading) {
         return (
             <div className="space-y-3">
@@ -109,7 +111,7 @@ function MobileAgendaView({ weekDays, appointments, onApptClick, onSlotClick, lo
                                     return (
                                         <button
                                             key={appt.id}
-                                            className="w-full text-left px-4 py-3 hover:bg-slate-50 transition-colors flex items-center gap-3"
+                                            className={`w-full text-left px-4 py-3 hover:bg-slate-50 transition-colors flex items-center gap-3 ${isFlashing(appt.id) ? 'animate-flash' : ''}`}
                                             onClick={() => onApptClick(appt)}
                                         >
                                             <div className={`w-1 self-stretch rounded-full ${style.dot}`} />
@@ -137,7 +139,7 @@ function MobileAgendaView({ weekDays, appointments, onApptClick, onSlotClick, lo
 }
 
 // ── Appointment card ──────────────────────────────────────
-function ApptCard({ appt, onClick }) {
+function ApptCard({ appt, onClick, flash }) {
     const style = APPOINTMENT_STATUS_STYLES[appt.status] || APPOINTMENT_STATUS_STYLES.scheduled;
     const { top, height } = apptPosition(appt);
     const time = format(new Date(appt.appointment_date), 'h:mm a');
@@ -148,7 +150,7 @@ function ApptCard({ appt, onClick }) {
             onClick={(e) => { e.stopPropagation(); onClick(appt); }}
             className={`absolute left-0.5 right-0.5 rounded-lg border-l-4 px-1.5 py-0.5 text-left overflow-hidden
                         transition-opacity hover:opacity-90 cursor-pointer z-10
-                        ${style.bg} ${style.border} ${style.text}`}
+                        ${style.bg} ${style.border} ${style.text} ${flash ? 'animate-flash' : ''}`}
             style={{ top, height }}
             title={`${name} — ${time}`}
         >
@@ -427,7 +429,7 @@ function AppointmentForm({ initial, staff, onSave, onClose }) {
             <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2 pt-1">
                 <button type="button" className="btn-secondary w-full sm:w-auto" onClick={onClose}>Cancel</button>
                 <button type="submit" className="btn-primary w-full sm:w-auto" disabled={saving}>
-                    {saving ? 'Saving…' : initial?.id ? 'Update Appointment' : 'Book Appointment'}
+                    <SaveLabel saving={saving} idle={initial?.id ? 'Update Appointment' : 'Book Appointment'} />
                 </button>
             </div>
         </form>
@@ -518,6 +520,8 @@ export default function Appointments() {
     const [weekStart, setWeekStart] = useState(() => getMonday(new Date()));
     const [appointments, setAppointments] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [loadedWeek, setLoadedWeek] = useState(null);
+    const { track, mark, isFlashing } = useFlashRows();
     const [staff, setStaff] = useState([]);
     const prefillPatientId = searchParams.get('patientId');
     const handledPrefillRef = useRef(null);
@@ -562,12 +566,19 @@ export default function Appointments() {
             const end = addDays(weekStart, 6).toISOString().replace('T00', 'T23').replace(/\d{2}:\d{2}Z$/, '59:59Z');
             const res = await client.get(`/appointments?start=${start}&end=${end}`);
             setAppointments(res.data);
+            // New bookings glow briefly; switching weeks does not.
+            track(res.data.map((appt) => appt.id), weekStart.getTime());
+            setLoadedWeek(weekStart.getTime());
         } catch {
             toast.error('Failed to load appointments');
         } finally {
             setLoading(false);
         }
-    }, [weekStart]);
+    }, [weekStart, track]);
+
+    // Placeholders only while a different week is loading; a refresh of the
+    // same week keeps the calendar on screen.
+    const showSkeleton = loading && loadedWeek !== weekStart.getTime();
 
     useEffect(() => { fetchAppointments(); }, [fetchAppointments]);
 
@@ -656,7 +667,8 @@ export default function Appointments() {
                     appointments={appointments}
                     onApptClick={handleApptClick}
                     onSlotClick={handleSlotClick}
-                    loading={loading}
+                    loading={showSkeleton}
+                    isFlashing={isFlashing}
                 />
             </div>
 
@@ -684,9 +696,9 @@ export default function Appointments() {
                         </div>
 
                         {/* Time grid */}
-                        {loading ? (
-                            <div className="flex items-center justify-center py-20">
-                                <LoadingSpinner />
+                        {showSkeleton ? (
+                            <div className="p-3" role="status" aria-label="Loading appointments">
+                                <SkeletonBlock className="h-96 w-full rounded-xl" />
                             </div>
                         ) : (
                             <div className="overflow-y-auto" style={{ maxHeight: '70vh' }}>
@@ -719,7 +731,7 @@ export default function Appointments() {
                                             ))}
                                             {/* Appointments */}
                                             {dayAppointments(day).map(appt => (
-                                                <ApptCard key={appt.id} appt={appt} onClick={handleApptClick} />
+                                                <ApptCard key={appt.id} appt={appt} onClick={handleApptClick} flash={isFlashing(appt.id)} />
                                             ))}
                                         </div>
                                     ))}
@@ -774,7 +786,7 @@ export default function Appointments() {
                                 phone: modal.data.phone,
                             }, }}
                         staff={staff}
-                        onSave={() => { closeModal(); fetchAppointments(); }}
+                        onSave={() => { mark(modal.data.id); closeModal(); fetchAppointments(); }}
                         onClose={closeModal}
                     />
                 </Modal>

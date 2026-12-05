@@ -4,6 +4,7 @@ import { AlertCircle, ChevronLeft, ChevronRight, Save } from 'lucide-react';
 import client from '../api/client';
 import BackButton from '../components/BackButton';
 import { useToast } from '../components/Toast';
+import SaveLabel from '../components/SaveLabel';
 import { toLocalDateInput } from '../utils/helpers';
 import { BasicInfoSection, ContactSection, InsuranceSection, PreferencesSection, Section } from '../features/patient-form/PatientFormFields';
 import { buildPatientPayload, createPatientFormState, validatePatientForm } from '../features/patient-form/utils';
@@ -115,7 +116,7 @@ export default function PatientNew() {
                 </div>
                 {step === STEPS.length - 1 && (
                     <button type="submit" className="btn-primary w-full sm:w-auto" disabled={saving}>
-                        {saving ? 'Saving...' : <><Save className="w-4 h-4" /> Save Patient</>}
+                        <SaveLabel saving={saving} idle={<><Save className="w-4 h-4" /> Save Patient</>} />
                     </button>
                 )}
             </div>
@@ -201,7 +202,7 @@ export default function PatientNew() {
                         </button>
                     ) : (
                         <button type="submit" className="btn-primary w-full sm:w-auto" disabled={saving}>
-                            {saving ? 'Saving...' : <><Save className="w-4 h-4" /> Save Patient</>}
+                            <SaveLabel saving={saving} idle={<><Save className="w-4 h-4" /> Save Patient</>} />
                         </button>
                     )}
                 </div>

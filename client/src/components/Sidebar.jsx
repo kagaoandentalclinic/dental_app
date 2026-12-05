@@ -37,27 +37,25 @@ export default function Sidebar({ open, onClose }) {
                 )}
             </AnimatePresence>
 
-            {/* Sidebar panel — white; the drawer slides in on phones */}
+            {/* Sidebar panel — deep teal so the white logo sits on it without a box */}
             <aside
                 className={`
-                    fixed inset-y-0 left-0 z-40 w-64 flex flex-col bg-white border-r border-divider
+                    fixed inset-y-0 left-0 z-40 w-64 flex flex-col bg-primary-700 text-white
                     lg:static lg:z-auto transition-transform duration-150 ease-out
                     lg:translate-x-0 ${open ? 'translate-x-0' : '-translate-x-full'}
                 `}
             >
                 {/* Logo area */}
-                <div className="flex items-center justify-between gap-2 px-4 py-4 border-b border-divider">
-                    <div className="rounded-xl bg-primary px-3 py-2">
-                        <img
-                            src="/logo.png"
-                            alt="Kagaoan Dental Clinic"
-                            className="w-36 h-auto object-contain"
-                        />
-                    </div>
+                <div className="flex items-center justify-between gap-2 px-5 py-5 border-b border-white/10">
+                    <img
+                        src="/logo.png"
+                        alt="Kagaoan Dental Clinic"
+                        className="w-40 h-auto object-contain"
+                    />
                     <button
                         onClick={onClose}
                         aria-label="Close menu"
-                        className="lg:hidden btn-icon min-w-[44px] min-h-[44px]"
+                        className="lg:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-md text-white/85 hover:bg-white/10 hover:text-white focus-visible:outline-white"
                     >
                         <X className="w-5 h-5" aria-hidden="true" />
                     </button>
@@ -86,24 +84,24 @@ export default function Sidebar({ open, onClose }) {
                 </nav>
 
                 {/* User footer */}
-                <div className="px-3 py-4 border-t border-divider">
+                <div className="px-3 py-4 border-t border-white/10">
                     <div className="flex items-center gap-3 px-2 py-2 mb-2">
                         {admin?.profile_photo ? (
                             <img
                                 src={admin.profile_photo}
                                 alt={admin.full_name}
-                                className="w-9 h-9 avatar"
+                                className="w-9 h-9 rounded-full object-cover shrink-0 border border-white/30"
                             />
                         ) : (
-                            <div className="w-9 h-9 avatar-placeholder text-sm">
+                            <div className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 bg-white/15 text-white font-semibold text-sm">
                                 {getInitials(admin?.full_name || 'Admin')}
                             </div>
                         )}
                         <div className="flex-1 min-w-0">
-                            <p className="text-text-primary text-sm font-semibold truncate leading-tight">
+                            <p className="text-white text-sm font-semibold truncate leading-tight">
                                 {admin?.full_name}
                             </p>
-                            <p className="text-slate-500 text-xs leading-tight">
+                            <p className="text-white/75 text-xs leading-tight">
                                 {capitalize(admin?.role || 'admin')}
                             </p>
                         </div>
@@ -111,7 +109,7 @@ export default function Sidebar({ open, onClose }) {
 
                     <button
                         onClick={logout}
-                        className="w-full nav-item hover:text-danger hover:bg-danger-light"
+                        className="w-full nav-item"
                     >
                         <LogOut className="w-5 h-5" aria-hidden="true" />
                         <span>Sign out</span>

@@ -3,7 +3,8 @@ import { Camera, Upload, Trash2, X, ZoomIn, ImageOff } from 'lucide-react';
 import client from '../../api/client';
 import { useToast } from '../../components/Toast';
 import ConfirmDialog from '../../components/ConfirmDialog';
-import LoadingSpinner from '../../components/LoadingSpinner';
+import SaveLabel from '../../components/SaveLabel';
+import { SkeletonTiles } from '../../components/Skeletons';
 import DialogOverlay from '../../components/DialogOverlay';
 
 const TYPE_LABELS = {
@@ -177,13 +178,7 @@ export default function PhotosTab({ patient }) {
         return acc;
     }, {});
 
-    if (loading) {
-        return (
-            <div className="flex items-center justify-center h-40">
-                <LoadingSpinner size="lg" className="text-primary" />
-            </div>
-        );
-    }
+    if (loading) return <SkeletonTiles />;
 
     return (
         <div className="space-y-6">
@@ -372,8 +367,7 @@ export default function PhotosTab({ patient }) {
                                     onClick={handleSave}
                                     disabled={saving}
                                 >
-                                    {saving ? <LoadingSpinner size="sm" /> : null}
-                                    {saving ? 'Saving…' : 'Save Photo'}
+                                    <SaveLabel saving={saving} idle="Save Photo" />
                                 </button>
                             </div>
                         </div>

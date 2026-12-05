@@ -2,6 +2,9 @@ import { useState, useEffect } from 'react';
 import { Save, Heart, Pill, AlertTriangle, Activity } from 'lucide-react';
 import client from '../../api/client';
 import { useToast } from '../../components/Toast';
+import SaveLabel from '../../components/SaveLabel';
+import { SkeletonCardList } from '../../components/Skeletons';
+import useSavedFlash from '../../components/useSavedFlash';
 import { formatDate, toLocalDateInput } from '../../utils/helpers';
 
 const Section = ({ title, icon: Icon, children }) => (
@@ -30,6 +33,8 @@ export default function MedicalHistoryTab({ patient }) {
     const toast = useToast();
     const [saving, setSaving] = useState(false);
     const [lastUpdated, setLastUpdated] = useState(null);
+    const [loaded, setLoaded] = useState(false);
+    const { flash: flashSaved, isSaved } = useSavedFlash();
 
     const defaultForm = {
         height: '', weight: '',
@@ -58,6 +63,8 @@ export default function MedicalHistoryTab({ patient }) {
                 }
             } catch {
                 toast.error('Failed to load medical history');
+            } finally {
+                setLoaded(true);
             }
         };
         fetch();
@@ -73,12 +80,15 @@ export default function MedicalHistoryTab({ patient }) {
             const res = await client.put(`/patients/${patient.id}/medical-history`, form);
             setLastUpdated(res.data.updated_at);
             toast.success('Medical history saved successfully!');
+            flashSaved();
         } catch (err) {
             toast.error(err.response?.data?.error || 'Failed to save medical history');
         } finally {
             setSaving(false);
         }
     };
+
+    if (!loaded) return <SkeletonCardList label="Loading medical history" />;
 
     return (
         <form onSubmit={handleSubmit} className="space-y-5">
@@ -228,7 +238,7 @@ export default function MedicalHistoryTab({ patient }) {
                     {lastUpdated ? `Last updated ${formatDate(lastUpdated)}` : 'Not yet saved'}
                 </p>
                 <button type="submit" className="btn-primary w-full sm:w-auto" disabled={saving}>
-                    {saving ? 'Saving...' : <><Save className="w-4 h-4" /> Save Medical History</>}
+                    <SaveLabel saving={saving} saved={isSaved()} idle={<><Save className="w-4 h-4" /> Save Medical History</>} />
                 </button>
             </div>
         </form>

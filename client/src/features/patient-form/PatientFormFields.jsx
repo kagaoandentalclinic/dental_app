@@ -26,7 +26,7 @@ export function Field({ label, required = false, error, children }) {
     );
 }
 
-export function BasicInfoSection({ form, setField, errors = {}, showRecordDate = true, showClinicalNote = false }) {
+export function BasicInfoSection({ form, setField, errors = {}, showRecordDate = true }) {
     return (
         <Section title="Basic Info" icon={User}>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -62,11 +62,6 @@ export function BasicInfoSection({ form, setField, errors = {}, showRecordDate =
                 )}
             </div>
 
-            {showClinicalNote && (
-                <div className="rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-700">
-                    Height and weight now live under Medical History so the patient master record stays lighter.
-                </div>
-            )}
         </Section>
     );
 }

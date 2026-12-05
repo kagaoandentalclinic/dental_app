@@ -159,7 +159,7 @@ export default function PatientNew() {
             )}
 
             {step === 0 && (
-                <BasicInfoSection form={form} setField={setField} errors={errors} showRecordDate showClinicalNote />
+                <BasicInfoSection form={form} setField={setField} errors={errors} showRecordDate />
             )}
 
             {step === 1 && (

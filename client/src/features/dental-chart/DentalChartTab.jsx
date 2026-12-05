@@ -362,10 +362,11 @@ export default function DentalChartTab({ patient }) {
                                 }}
                                 styles={{ maxWidth: odontogramMaxWidth }}
                             />
-                            <p className="text-xs text-text-secondary mt-3 text-center">
-                                Healthy teeth use the default odontogram outline. Colored teeth show charted conditions.
-                                {hasChanges && ' Teeth with a dashed amber outline have changes that are not saved yet.'}
-                            </p>
+                            {hasChanges && (
+                                <p className="text-xs text-text-secondary mt-3 text-center">
+                                    Dashed amber outline = not saved yet.
+                                </p>
+                            )}
                             <ul className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-2" aria-label="Chart legend">
                                 {TOOTH_STATUSES.filter(s => s.value !== 'healthy').map(s => (
                                     <li key={s.value} className="inline-flex items-center gap-1.5 text-xs text-text-secondary">

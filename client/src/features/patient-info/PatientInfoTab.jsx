@@ -139,7 +139,7 @@ export default function PatientInfoTab({ detail, patient, onSave }) {
             </div>
 
             <form onSubmit={handleSaveCore} className="space-y-4">
-                <BasicInfoSection form={form} setField={setField} errors={errors} showRecordDate showClinicalNote />
+                <BasicInfoSection form={form} setField={setField} errors={errors} showRecordDate />
                 <div className="flex justify-end">
                     <button type="submit" className="btn-primary" disabled={saving.core}>
                         <SaveLabel saving={saving.core} saved={isSaved('core')} idle={<><Save className="w-4 h-4" /> Save Basic Info</>} />

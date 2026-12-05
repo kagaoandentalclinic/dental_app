@@ -193,11 +193,6 @@ function RevenueTrendChart({
             <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <div>
                     <h3 className="font-semibold text-slate-800">Revenue Trend</h3>
-                    <p className="text-xs text-slate-500 mt-0.5">
-                        {isCustom ? 'Daily collected revenue and new balances' : 'Monthly collected revenue and new balances'}
-                        {' • '}
-                        {dateBasis === 'recorded' ? 'using record entry date' : 'using activity date'}
-                    </p>
                 </div>
                 <div className="flex flex-wrap items-center justify-end gap-2">
                     <button
@@ -332,9 +327,6 @@ function RevenueTrendChart({
 
             {!loading && trend?.length && drilldownEnabled ? (
                 <p className="mt-3 text-xs text-slate-500">Click a bar to open the exact records behind that day.</p>
-            ) : null}
-            {!loading && trend?.length && !drilldownEnabled ? (
-                <p className="mt-3 text-xs text-slate-500">Drilldown is available in Custom range so each click opens a single-day record view.</p>
             ) : null}
         </motion.div>
     );
@@ -816,10 +808,7 @@ export default function RevenueSection() {
 
             <div className="flex items-center gap-2">
                 <BarChart2 className="w-4 h-4 text-primary" />
-                <div>
-                    <h2 className="text-sm font-bold text-slate-700  ">Revenue Overview</h2>
-                    <p className="text-xs text-slate-500">A simpler snapshot of collections, balances, and service mix.</p>
-                </div>
+                <h2 className="text-sm font-bold text-slate-700">Revenue Overview</h2>
             </div>
 
             <div className={`grid grid-cols-1 sm:grid-cols-2 gap-4 ${showComparisonCard ? 'xl:grid-cols-4' : 'xl:grid-cols-3'}`}>

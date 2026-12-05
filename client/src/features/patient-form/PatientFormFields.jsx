@@ -93,7 +93,6 @@ export function ContactSection({ form, setField, showBusinessFields, setShowBusi
                 <label className="flex items-center justify-between gap-3 cursor-pointer">
                     <div>
                         <p className="text-sm font-medium text-text-primary">Business Contact</p>
-                        <p className="text-xs text-text-secondary">Only fill this out if the clinic needs alternate work details.</p>
                     </div>
                     <input
                         type="checkbox"
@@ -173,7 +172,6 @@ export function InsuranceSection({ form, setField, embedded = false }) {
                 <label className="flex items-center justify-between gap-3 cursor-pointer">
                     <div>
                         <p className="text-sm font-medium text-text-primary">Has insurance or HMO coverage</p>
-                        <p className="text-xs text-text-secondary">Leave this off if the patient pays directly.</p>
                     </div>
                     <input
                         type="checkbox"

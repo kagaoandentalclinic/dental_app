@@ -11,11 +11,11 @@ import client from '../api/client';
 
 // Page title map
 const PAGE_TITLES = {
-    '/dashboard':    { title: 'Dashboard',    subtitle: 'Overview of today\'s clinic activity' },
-    '/appointments': { title: 'Appointments', subtitle: 'Manage patient appointments' },
-    '/patients':     { title: 'Patients',     subtitle: 'Manage patient records' },
-    '/patients/new': { title: 'New Patient',  subtitle: 'Register a new patient' },
-    '/settings':     { title: 'Settings',     subtitle: 'Configure clinic settings' },
+    '/dashboard':    { title: 'Dashboard' },
+    '/appointments': { title: 'Appointments' },
+    '/patients':     { title: 'Patients' },
+    '/patients/new': { title: 'New Patient' },
+    '/settings':     { title: 'Settings' },
 };
 
 function NotificationDropdown({ onClose }) {
@@ -148,8 +148,8 @@ export default function Layout() {
     // Resolve page title from current path
     const pageInfo = PAGE_TITLES[location.pathname]
         || (location.pathname.startsWith('/patients/') && location.pathname !== '/patients/new'
-            ? { title: 'Patient Profile', subtitle: 'Detailed patient record' }
-            : { title: 'Clinic', subtitle: '' });
+            ? { title: 'Patient Profile' }
+            : { title: 'Clinic' });
 
     const greeting = () => {
         const h = new Date().getHours();

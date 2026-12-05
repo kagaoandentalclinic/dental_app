@@ -294,9 +294,7 @@ export default function DentalChartTab({ patient }) {
                     <div>
                         <h2 className="font-semibold text-text-primary">Interactive Dental Chart</h2>
                         <p className="text-xs text-text-secondary">
-                            {isMobile
-                                ? 'Tap any tooth to update its status. Mobile uses a compact layout for easier viewing.'
-                                : 'Click any tooth in the odontogram to update its status.'}
+                            {isMobile ? 'Tap a tooth to update it.' : 'Click a tooth to update it.'}
                         </p>
                     </div>
                     <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
@@ -386,7 +384,7 @@ export default function DentalChartTab({ patient }) {
                                     Charted conditions{chartedTeeth.length > 0 ? ` (${chartedTeeth.length})` : ''}
                                 </h4>
                                 {chartedTeeth.length === 0 ? (
-                                    <p className="text-sm text-text-secondary">All teeth are marked healthy. Select a tooth to record a condition.</p>
+                                    <p className="text-sm text-text-secondary">All teeth are healthy.</p>
                                 ) : (
                                     <ul className="flex flex-wrap gap-2">
                                         {chartedTeeth.map(tooth => {
@@ -511,7 +509,7 @@ export default function DentalChartTab({ patient }) {
                         </div>
                         <div className="p-5 space-y-4">
                             <p className="text-sm text-text-secondary">
-                                Give this supernumerary tooth a descriptive label, e.g. "Mesiodens", "Upper Right 4th Molar", "Lower Extra Premolar".
+                                Label, e.g. "Mesiodens".
                             </p>
                             <div>
                                 <label className="form-label">Tooth Label <span className="text-red-700">*</span></label>

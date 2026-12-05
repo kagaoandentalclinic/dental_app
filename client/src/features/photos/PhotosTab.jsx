@@ -212,9 +212,6 @@ export default function PhotosTab({ patient }) {
                 <div className="card flex flex-col items-center justify-center py-16 text-center">
                     <ImageOff className="w-12 h-12 text-text-secondary mb-3 opacity-40" />
                     <p className="text-text-secondary font-medium">No photos yet</p>
-                    <p className="text-sm text-text-secondary mt-1 opacity-70">
-                        Take a photo or upload an image to start the patient's photo record.
-                    </p>
                 </div>
             ) : (
                 <div className="space-y-6">

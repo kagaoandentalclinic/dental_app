@@ -381,7 +381,7 @@ export default function OrthodonticsTab({ patient }) {
         <EmptyState
             icon={Smile}
             title="No orthodontic case"
-            message="This patient has no braces or orthodontic treatment on record."
+            message="No braces or orthodontic treatment on record."
             action={
                 <>
                     <button className="btn-primary" onClick={() => setCaseModal(true)}>
@@ -602,7 +602,7 @@ export default function OrthodonticsTab({ patient }) {
                     <EmptyState
                         icon={Calendar}
                         title="No adjustments yet"
-                        message="Record the first adjustment visit for this orthodontic case."
+                        message=""
                         action={
                             <button className="btn-primary text-sm" onClick={() => setAdjModal('new')}>
                                 <Plus className="w-4 h-4" /> Add Adjustment

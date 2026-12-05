@@ -223,7 +223,6 @@ export default function Dashboard() {
                     <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100">
                         <div>
                             <h2 className="font-semibold text-text-primary">Recent Patients</h2>
-                            <p className="text-xs text-slate-500 mt-0.5">Latest registered patients</p>
                         </div>
                         <Link
                             to="/patients?sort=created_at&order=desc"
@@ -305,7 +304,6 @@ export default function Dashboard() {
                             </div>
                             <div>
                                 <h2 className="font-semibold text-text-primary">Outstanding Balances</h2>
-                                <p className="text-xs text-slate-500 mt-0.5">Patients with unpaid visits</p>
                             </div>
                         </div>
                         <Link

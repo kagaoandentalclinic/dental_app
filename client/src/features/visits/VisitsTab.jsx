@@ -562,9 +562,6 @@ function VisitForm({ patientId, visit, orthoCase, onSave, onClose }) {
                         Paid <span className="font-semibold text-emerald-700">{formatCurrency(ledgerPaid)}</span>
                         {' / '}Balance <span className="font-semibold text-amber-700">{formatCurrency(editBalancePreview)}</span>
                     </p>
-                    <p className="text-xs text-text-secondary mt-0.5">
-                        Record payments with "Add Payment" on the visit card. Each payment keeps its own date and balance.
-                    </p>
                 </div>
             )}
             <Collapse open={!isEdit && form.payment_status === 'partial'}>
@@ -581,9 +578,6 @@ function VisitForm({ patientId, visit, orthoCase, onSave, onClose }) {
                         onChange={set('partial_amount_paid')}
                         onWheel={preventWheelChange}
                     />
-                    <p className="text-xs text-text-secondary mt-1">
-                        Enter the actual amount paid. The remaining balance will be based on the total cost.
-                    </p>
                     <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2">
                             <p className="text-xs font-semibold text-slate-500">Total</p>
@@ -1024,7 +1018,7 @@ export default function VisitsTab({ patient }) {
                 <EmptyState
                     icon={Calendar}
                     title="No visits recorded"
-                    message="Add the first visit record for this patient."
+                    message=""
                     action={
                         <button className="btn-primary text-sm" onClick={openAdd}>
                             <Plus className="w-4 h-4" /> Add Visit

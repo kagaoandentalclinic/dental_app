@@ -360,7 +360,6 @@ function ServiceBreakdown({ services, loading }) {
             <div className="mb-4 flex items-start justify-between gap-3">
                 <div>
                     <h3 className="font-semibold text-slate-800">Revenue by Service</h3>
-                    <p className="text-xs text-slate-500 mt-0.5">Top contributors this month</p>
                 </div>
                 {!loading ? (
                     <span className="badge-gray">
@@ -625,7 +624,6 @@ function OutstandingMiniList({ patients, loading }) {
                     </div>
                     <div>
                         <h3 className="font-semibold text-slate-800 text-sm">Outstanding Balances</h3>
-                        <p className="text-xs text-slate-500">Top 5 patients by amount owed</p>
                     </div>
                 </div>
                 <Link to="/patients?outstanding=1" className="flex items-center gap-1 text-xs font-semibold text-primary hover:text-primary-light transition-colors">

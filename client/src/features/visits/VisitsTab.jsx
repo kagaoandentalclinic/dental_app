@@ -8,7 +8,9 @@ import { formatDate, formatCurrency, capitalize, toLocalDateInput } from '../../
 
 import { VISIT_TYPES, PAYMENT_STATUSES, VISIT_TYPE_COLORS, RESTORATION_CLASSES } from '../../utils/constants';
 import Modal from '../../components/Modal';
-import LoadingSpinner from '../../components/LoadingSpinner';
+import SaveLabel from '../../components/SaveLabel';
+import { SkeletonSummaryAndList } from '../../components/Skeletons';
+import useFlashRows from '../../components/useFlashRows';
 import EmptyState from '../../components/EmptyState';
 import ConfirmDialog from '../../components/ConfirmDialog';
 import Collapse from '../../components/Collapse';
@@ -615,7 +617,7 @@ function VisitForm({ patientId, visit, orthoCase, onSave, onClose }) {
             <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-3 pt-2">
                 <button type="button" className="btn-secondary w-full sm:w-auto" onClick={onClose}>Cancel</button>
                 <button type="submit" className="btn-primary w-full sm:w-auto" disabled={saving}>
-                    {saving ? 'Saving...' : (visit ? 'Update Visit' : (orthoMode ? 'Record Adjustment' : 'Add Visit'))}
+                    <SaveLabel saving={saving} idle={visit ? 'Update Visit' : (orthoMode ? 'Record Adjustment' : 'Add Visit')} />
                 </button>
             </div>
         </form>
@@ -703,7 +705,7 @@ function PaymentForm({ patientId, visit, payment, onSave, onClose }) {
             <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-3 pt-2">
                 <button type="button" className="btn-secondary w-full sm:w-auto" onClick={onClose}>Cancel</button>
                 <button type="submit" className="btn-primary w-full sm:w-auto" disabled={saving}>
-                    {saving ? 'Saving...' : (payment ? 'Update Payment' : 'Record Payment')}
+                    <SaveLabel saving={saving} idle={payment ? 'Update Payment' : 'Record Payment'} />
                 </button>
             </div>
         </form>
@@ -799,7 +801,7 @@ function PaymentLedger({ visit, onPrint, onEdit, onDelete }) {
     );
 }
 
-function OrthoVisitCard({ entry, onPrintReceipt }) {
+function OrthoVisitCard({ entry, onPrintReceipt, flash }) {
     const paid = toAmount(entry.amount_paid);
     const balance = toAmount(entry.balance_after);
     return (
@@ -808,7 +810,7 @@ function OrthoVisitCard({ entry, onPrintReceipt }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.15, ease: 'easeOut' }}
-            className="card border-l-4 border-l-purple-400"
+            className={`card border-l-4 border-l-purple-400 ${flash ? 'animate-flash' : ''}`}
         >
             <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
                 <div className="flex-1 min-w-0">
@@ -867,6 +869,7 @@ export default function VisitsTab({ patient }) {
     const [markingPaid, setMarkingPaid] = useState(null);
     const [paymentModal, setPaymentModal] = useState(null); // { visit, payment }
     const [deletePayment, setDeletePayment] = useState(null); // { visit, payment }
+    const { track, mark, isFlashing } = useFlashRows();
 
     const fetchVisits = useCallback(async () => {
         setLoading(true);
@@ -874,6 +877,11 @@ export default function VisitsTab({ patient }) {
             const res = await client.get(`/patients/${patient.id}/visits`);
             setVisits(res.data.visits);
             setOrthoEntries(res.data.ortho_entries || []);
+            // New visits and adjustments glow briefly once they appear.
+            track([
+                ...res.data.visits.map((v) => `v${v.id}`),
+                ...(res.data.ortho_entries || []).map((e) => `o${e.id}`),
+            ]);
             setOrthoCase(res.data.ortho_case || null);
         } catch {
             toast.error('Failed to load visits');
@@ -881,7 +889,7 @@ export default function VisitsTab({ patient }) {
             setHasLoaded(true);
             setLoading(false);
         }
-    }, [patient.id]);
+    }, [patient.id, track]);
 
     useEffect(() => { fetchVisits(); }, [fetchVisits]);
 
@@ -894,6 +902,7 @@ export default function VisitsTab({ patient }) {
     ].sort((a, b) => new Date(b.date) - new Date(a.date));
 
     const handleSaved = () => {
+        if (editVisit) mark(`v${editVisit.id}`);
         setModalOpen(false);
         setEditVisit(null);
         fetchVisits();
@@ -935,6 +944,7 @@ export default function VisitsTab({ patient }) {
                 payment_date: toLocalDateInput(new Date()),
             });
             toast.success('Marked as paid');
+            mark(`v${v.id}`);
             fetchVisits();
         } catch (err) {
             toast.error(err.response?.data?.error || 'Failed to update payment status');
@@ -1006,9 +1016,9 @@ export default function VisitsTab({ patient }) {
 
             {hasLoaded && <FinancialSummary visits={visits} orthoCase={orthoCase} />}
 
-            {/* Spinner only on first load; refreshes keep the list so changes can animate in place. */}
+            {/* Skeleton only on first load; refreshes keep the list so changes can animate in place. */}
             {!hasLoaded ? (
-                <div className="flex justify-center py-12"><LoadingSpinner size="lg" /></div>
+                <SkeletonSummaryAndList label="Loading visits" />
             ) : timeline.length === 0 ? (
                 <EmptyState
                     icon={Calendar}
@@ -1029,6 +1039,7 @@ export default function VisitsTab({ patient }) {
                                 <OrthoVisitCard
                                     key={`ortho-${item.id}`}
                                     entry={item.data}
+                                    flash={isFlashing(`o${item.id}`)}
                                     onPrintReceipt={handlePrintOrthoReceipt}
                                 />
                             );
@@ -1044,7 +1055,7 @@ export default function VisitsTab({ patient }) {
                                 animate={{ opacity: 1 }}
                                 exit={{ opacity: 0 }}
                                 transition={{ duration: 0.15, ease: 'easeOut' }}
-                                className="card"
+                                className={`card ${isFlashing(`v${v.id}`) ? 'animate-flash' : ''}`}
                             >
                                 <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
                                     <div className="flex-1 min-w-0">
@@ -1178,7 +1189,7 @@ export default function VisitsTab({ patient }) {
                         patientId={patient.id}
                         visit={paymentModal.visit}
                         payment={paymentModal.payment}
-                        onSave={() => { setPaymentModal(null); fetchVisits(); }}
+                        onSave={() => { mark(`v${paymentModal.visit.id}`); setPaymentModal(null); fetchVisits(); }}
                         onClose={() => setPaymentModal(null)}
                     />
                 )}

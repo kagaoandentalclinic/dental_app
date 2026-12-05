@@ -7,7 +7,9 @@ import { formatDate, formatCurrency, toLocalDateInput } from '../../utils/helper
 import { BRACKET_TYPES, ORTHO_STATUSES } from '../../utils/constants';
 import Modal from '../../components/Modal';
 import ConfirmDialog from '../../components/ConfirmDialog';
-import LoadingSpinner from '../../components/LoadingSpinner';
+import SaveLabel from '../../components/SaveLabel';
+import { SkeletonSummaryAndList } from '../../components/Skeletons';
+import useFlashRows from '../../components/useFlashRows';
 import EmptyState from '../../components/EmptyState';
 import { printOrthoPaymentReceipt } from '../../utils/print';
 
@@ -95,7 +97,7 @@ function CaseModal({ patientId, orthoCase, onSave, onClose }) {
             <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-3 pt-2">
                 <button type="button" className="btn-secondary w-full sm:w-auto" onClick={onClose}>Cancel</button>
                 <button type="submit" className="btn-primary w-full sm:w-auto" disabled={saving}>
-                    {saving ? 'Saving...' : (orthoCase ? 'Update Case' : 'Start Case')}
+                    <SaveLabel saving={saving} idle={orthoCase ? 'Update Case' : 'Start Case'} />
                 </button>
             </div>
         </form>
@@ -192,7 +194,7 @@ function PaymentModal({ patientId, orthoCase, onSave, onClose }) {
             <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-3 pt-2">
                 <button type="button" className="btn-secondary w-full sm:w-auto" onClick={onClose}>Cancel</button>
                 <button type="submit" className="btn-primary w-full sm:w-auto" disabled={saving}>
-                    {saving ? 'Saving...' : 'Record Payment'}
+                    <SaveLabel saving={saving} idle="Record Payment" />
                 </button>
             </div>
         </form>
@@ -288,7 +290,7 @@ function AdjustmentModal({ patientId, caseId, adjustment, orthoCase, onSave, onC
             <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-3 pt-2">
                 <button type="button" className="btn-secondary w-full sm:w-auto" onClick={onClose}>Cancel</button>
                 <button type="submit" className="btn-primary w-full sm:w-auto" disabled={saving}>
-                    {saving ? 'Saving...' : (adjustment ? 'Update' : 'Record Adjustment')}
+                    <SaveLabel saving={saving} idle={adjustment ? 'Update' : 'Record Adjustment'} />
                 </button>
             </div>
         </form>
@@ -306,19 +308,21 @@ export default function OrthodonticsTab({ patient }) {
     const [paymentModal, setPaymentModal] = useState(false);
     const [adjModal, setAdjModal] = useState(null); // null | 'new' | adjustment object
     const [deleteAdj, setDeleteAdj] = useState(null);
+    const { track, mark, isFlashing } = useFlashRows();
 
+    // The skeleton shows on the first load only; refreshes keep the page in place.
     const fetchData = useCallback(async () => {
-        setLoading(true);
         try {
             const res = await client.get(`/patients/${patient.id}/orthodontics`);
             setOrthoCase(res.data.case);
             setAdjustments(res.data.adjustments);
+            track((res.data.adjustments || []).map((a) => a.id));
         } catch {
             toast.error('Failed to load orthodontic records');
         } finally {
             setLoading(false);
         }
-    }, [patient.id]);
+    }, [patient.id, track]);
 
     useEffect(() => { fetchData(); }, [fetchData]);
 
@@ -370,7 +374,7 @@ export default function OrthodonticsTab({ patient }) {
     const paidPct = totalCost > 0 ? Math.min(100, (totalPaid / totalCost) * 100) : 0;
     const barColor = paidPct >= 100 ? 'bg-green-500' : paidPct > 0 ? 'bg-amber-400' : 'bg-red-400';
 
-    if (loading) return <div className="flex justify-center py-16"><LoadingSpinner size="lg" /></div>;
+    if (loading) return <SkeletonSummaryAndList label="Loading orthodontic records" />;
 
     if (!orthoCase) return (
         <EmptyState
@@ -610,7 +614,7 @@ export default function OrthodonticsTab({ patient }) {
                                 initial={{ opacity: 0 }}
                                 animate={{ opacity: 1 }}
                                 transition={{ duration: 0.15, ease: 'easeOut' }}
-                                className="card flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3"
+                                className={`card flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 ${isFlashing(adj.id) ? 'animate-flash' : ''}`}
                             >
                                 <div className="flex-1 min-w-0">
                                     <div className="flex flex-wrap items-center gap-2 mb-1">
@@ -691,7 +695,7 @@ export default function OrthodonticsTab({ patient }) {
                         caseId={orthoCase.id}
                         adjustment={adjModal !== 'new' ? adjModal : null}
                         orthoCase={orthoCase}
-                        onSave={() => { setAdjModal(null); fetchData(); }}
+                        onSave={() => { if (adjModal !== 'new') mark(adjModal.id); setAdjModal(null); fetchData(); }}
                         onClose={() => setAdjModal(null)}
                     />
                 )}

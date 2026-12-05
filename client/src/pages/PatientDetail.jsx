@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useParams, useNavigate, useSearchParams, Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Pencil, Trash2, Phone, Mail, Heart, Stethoscope, Calendar, ClipboardList, Smile, Camera, ZoomIn, ZoomOut, X } from 'lucide-react';
 import client from '../api/client';
 import { formatName, calcAge, formatDate } from '../utils/helpers';
@@ -9,7 +9,7 @@ import { useFeatureFlags } from '../context/FeatureFlagsContext';
 import MedicalAlertBanner from '../features/medical/MedicalAlertBanner';
 import { useToast } from '../components/Toast';
 import ConfirmDialog from '../components/ConfirmDialog';
-import LoadingSpinner from '../components/LoadingSpinner';
+import { SkeletonRecord } from '../components/Skeletons';
 import PatientInfoTab from '../features/patient-info/PatientInfoTab';
 import DentalChartTab from '../features/dental-chart/DentalChartTab';
 import VisitsTab from '../features/visits/VisitsTab';
@@ -68,13 +68,7 @@ export default function PatientDetail() {
         setDeleteOpen(false);
     };
 
-    if (loading) {
-        return (
-            <div className="flex items-center justify-center h-64">
-                <LoadingSpinner size="xl" className="text-primary" />
-            </div>
-        );
-    }
+    if (loading) return <SkeletonRecord />;
 
     if (!detail) return null;
     const patient = flattenPatientDetail(detail);
@@ -191,23 +185,23 @@ export default function PatientDetail() {
                 </div>
             </div>
 
-            {/* Tab content */}
-            <AnimatePresence mode="wait">
-                <motion.div
-                    key={activeTab}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.15, ease: 'easeOut' }}
-                >
-                    {activeTab === 'info' && <PatientInfoTab detail={detail} patient={patient} onSave={fetchPatient} />}
-                    {activeTab === 'dental' && <DentalChartTab patient={patient} />}
-                    {activeTab === 'visits' && <VisitsTab patient={patient} />}
-                    {activeTab === 'medical' && <MedicalHistoryTab patient={patient} />}
-                    {activeTab === 'orthodontics' && <OrthodonticsTab patient={patient} />}
-                    {activeTab === 'photos' && <PhotosTab patient={patient} />}
-                </motion.div>
-            </AnimatePresence>
+            {/* Tab content: the new tab fades in straight away (no blank gap while the old
+                one fades out), and the panel keeps its height so the page does not jump. */}
+            <motion.div
+                key={activeTab}
+                role="tabpanel"
+                className="min-h-[24rem]"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.15, ease: 'easeOut' }}
+            >
+                {activeTab === 'info' && <PatientInfoTab detail={detail} patient={patient} onSave={fetchPatient} />}
+                {activeTab === 'dental' && <DentalChartTab patient={patient} />}
+                {activeTab === 'visits' && <VisitsTab patient={patient} />}
+                {activeTab === 'medical' && <MedicalHistoryTab patient={patient} />}
+                {activeTab === 'orthodontics' && <OrthodonticsTab patient={patient} />}
+                {activeTab === 'photos' && <PhotosTab patient={patient} />}
+            </motion.div>
 
             <ConfirmDialog
                 isOpen={deleteOpen}

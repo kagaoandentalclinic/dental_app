@@ -6,7 +6,9 @@ import client from '../api/client';
 import { useToast } from '../components/Toast';
 import { useAuth } from '../context/AuthContext';
 import { capitalize, formatDateTime } from '../utils/helpers';
-import LoadingSpinner from '../components/LoadingSpinner';
+import SaveLabel from '../components/SaveLabel';
+import { SkeletonCardList } from '../components/Skeletons';
+import useFlashRows from '../components/useFlashRows';
 import EmptyState from '../components/EmptyState';
 import ConfirmDialog from '../components/ConfirmDialog';
 
@@ -19,12 +21,15 @@ export default function AppointmentRequests() {
     const [loading, setLoading] = useState(true);
     const [busyId, setBusyId] = useState(null);
     const [declineTarget, setDeclineTarget] = useState(null);
+    const { track, isFlashing } = useFlashRows();
 
     const fetchRequests = useCallback(async () => {
         setLoading(true);
         try {
             const res = await client.get('/appointments/requests');
             setRequests(res.data);
+            // Requests that arrived since the last refresh glow briefly.
+            track(res.data.map((item) => item.id));
         } catch {
             toast.error('Failed to load appointment requests');
         } finally {
@@ -66,7 +71,7 @@ export default function AppointmentRequests() {
             </div>
 
             {loading && requests.length === 0 ? (
-                <div className="flex justify-center py-16"><LoadingSpinner size="lg" /></div>
+                <SkeletonCardList label="Loading appointment requests" />
             ) : requests.length === 0 ? (
                 <div className="card">
                     <EmptyState
@@ -85,7 +90,7 @@ export default function AppointmentRequests() {
                                 animate={{ opacity: 1 }}
                                 exit={{ opacity: 0 }}
                                 transition={{ duration: 0.15, ease: 'easeOut' }}
-                                className="card"
+                                className={`card ${isFlashing(request.id) ? 'animate-flash' : ''}`}
                             >
                                 <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
                                     <div className="min-w-0 flex-1">
@@ -128,7 +133,11 @@ export default function AppointmentRequests() {
                                             disabled={busyId === request.id}
                                             onClick={() => updateStatus(request, 'scheduled')}
                                         >
-                                            <Check className="w-4 h-4" aria-hidden="true" /> Confirm
+                                            <SaveLabel
+                                                saving={busyId === request.id}
+                                                busy="Saving…"
+                                                idle={<><Check className="w-4 h-4" aria-hidden="true" /> Confirm</>}
+                                            />
                                         </button>
                                     </div>
                                 </div>

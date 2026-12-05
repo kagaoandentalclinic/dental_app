@@ -321,6 +321,51 @@
   @apply h-4 w-4 shrink-0 text-primary;
 }
 
+/* ─────────────────────────────────────────
+   FEEDBACK — colour only, no movement.
+───────────────────────────────────────── */
+
+/* Fields with a validation error: red border; the tint replays on each failed save. */
+.field-error .form-input,
+.field-error .form-select,
+.field-error .form-textarea {
+  border-color: #B42318;
+}
+.input-invalid-flash {
+  animation: invalid-tint 1.6s ease-out;
+}
+@keyframes invalid-tint {
+  0%, 30% { background-color: #FDEEED; }
+}
+.form-error {
+  animation: feedback-fade-in 150ms ease-out;
+}
+@keyframes feedback-fade-in {
+  from { opacity: 0; }
+}
+
+/* A money figure that just changed: green when it went the good way, amber otherwise. */
+.value-flash-good,
+.value-flash-warn {
+  border-radius: 6px;
+  margin-inline: -0.25rem;
+  padding-inline: 0.25rem;
+}
+.value-flash-good { animation: value-good 1.8s ease-out; }
+.value-flash-warn { animation: value-warn 1.8s ease-out; }
+@keyframes value-good { 0%, 30% { background-color: #EDF8F1; } }
+@keyframes value-warn { 0%, 30% { background-color: #FEF6E7; } }
+
+/* Dental chart: teeth changed but not saved yet pulse gently with a dashed amber outline. */
+@keyframes unsaved-pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.5; }
+}
+.unsaved-chip {
+  border-style: dashed !important;
+  border-color: #B76E00 !important;
+}
+
 /* Turn off CSS animations for people who ask the OS to reduce motion. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

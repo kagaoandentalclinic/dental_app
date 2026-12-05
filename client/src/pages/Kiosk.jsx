@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import axios from 'axios';
 import DialogOverlay from '../components/DialogOverlay';
+import useRevealErrors from '../components/useRevealErrors';
 
 const API_BASE = import.meta.env.VITE_API_URL || '/api';
 const api = axios.create({ baseURL: API_BASE });
@@ -43,7 +44,7 @@ const Section = ({ title, icon: Icon, children }) => (
 );
 
 const Field = ({ label, required, error, children }) => (
-    <div>
+    <div className={error ? 'field-error' : undefined}>
         <label className="form-label">
             {label}{required && <span className="text-red-700 ml-0.5">*</span>}
         </label>
@@ -77,6 +78,7 @@ export default function Kiosk() {
     const [wasUpdated, setWasUpdated] = useState(false);
     const [form, setForm] = useState(EMPTY);
     const [errors, setErrors] = useState({});
+    const revealErrors = useRevealErrors();
     const [saving, setSaving] = useState(false);
     const [countdown, setCountdown] = useState(15);
 
@@ -225,6 +227,7 @@ export default function Kiosk() {
         if (!form.last_name.trim()) errs.last_name = 'Last name is required';
         if (!form.first_name.trim()) errs.first_name = 'First name is required';
         setErrors(errs);
+        revealErrors(errs);
         return Object.keys(errs).length === 0;
     };
 

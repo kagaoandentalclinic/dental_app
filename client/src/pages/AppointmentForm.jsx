@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle, User, Calendar, Ban, AlertCircle, Stethoscope, MessageSquare } from 'lucide-react';
 import axios from 'axios';
 import { VISIT_TYPES } from '../utils/constants';
+import useRevealErrors from '../components/useRevealErrors';
 
 const API_BASE = import.meta.env.VITE_API_URL || '/api';
 const api = axios.create({ baseURL: API_BASE });
@@ -22,7 +23,7 @@ function getDeviceId() {
 }
 
 const Field = ({ label, required, error, children }) => (
-    <div>
+    <div className={error ? 'field-error' : undefined}>
         <label className="form-label">
             {label}{required && <span className="text-red-700 ml-0.5">*</span>}
         </label>
@@ -64,6 +65,7 @@ export default function AppointmentForm() {
     const [patientName, setPatientName] = useState('');
     const [saving, setSaving] = useState(false);
     const [errors, setErrors] = useState({});
+    const revealErrors = useRevealErrors();
     const [formStartTime] = useState(() => Date.now());
 
     const d = new Date();
@@ -111,6 +113,7 @@ export default function AppointmentForm() {
         if (!form.preferred_date) errs.preferred_date = 'Preferred date is required';
         if (form.preferred_date < today) errs.preferred_date = 'Please choose a future date';
         setErrors(errs);
+        revealErrors(errs);
         return Object.keys(errs).length === 0;
     };
 

@@ -8,6 +8,7 @@ import SaveLabel from '../components/SaveLabel';
 import { toLocalDateInput } from '../utils/helpers';
 import { BasicInfoSection, ContactSection, InsuranceSection, PreferencesSection, Section } from '../features/patient-form/PatientFormFields';
 import { buildPatientPayload, createPatientFormState, validatePatientForm } from '../features/patient-form/utils';
+import useRevealErrors from '../components/useRevealErrors';
 
 const STEPS = ['Basic Info', 'Contact', 'Insurance & Preferences', 'Review'];
 
@@ -26,6 +27,7 @@ export default function PatientNew() {
     const [step, setStep] = useState(0);
     const [saving, setSaving] = useState(false);
     const [errors, setErrors] = useState({});
+    const revealErrors = useRevealErrors();
     const [duplicate, setDuplicate] = useState(null);
     const [showBusinessFields, setShowBusinessFields] = useState(false);
     const [form, setForm] = useState(() => createPatientFormState(null, {
@@ -60,6 +62,7 @@ export default function PatientNew() {
         if (step !== 0) return true;
         const nextErrors = validatePatientForm(form);
         setErrors(nextErrors);
+        revealErrors(nextErrors);
         return Object.keys(nextErrors).length === 0;
     };
 
@@ -76,6 +79,7 @@ export default function PatientNew() {
 
         const nextErrors = validatePatientForm(form);
         setErrors(nextErrors);
+        revealErrors(nextErrors);
         if (Object.keys(nextErrors).length > 0) {
             setStep(0);
             return;
@@ -95,6 +99,7 @@ export default function PatientNew() {
                 const mapped = {};
                 err.response.data.errors.forEach(item => { mapped[item.path] = item.msg; });
                 setErrors(mapped);
+                revealErrors(mapped);
                 setStep(0);
             } else {
                 toast.error(err.response?.data?.error || 'Failed to add patient');

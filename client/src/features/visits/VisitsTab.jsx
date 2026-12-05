@@ -11,6 +11,7 @@ import Modal from '../../components/Modal';
 import SaveLabel from '../../components/SaveLabel';
 import { SkeletonSummaryAndList } from '../../components/Skeletons';
 import useFlashRows from '../../components/useFlashRows';
+import FlashValue from '../../components/FlashValue';
 import EmptyState from '../../components/EmptyState';
 import ConfirmDialog from '../../components/ConfirmDialog';
 import Collapse from '../../components/Collapse';
@@ -726,16 +727,16 @@ function FinancialSummary({ visits, orthoCase }) {
             <div className="grid grid-cols-3 gap-3">
                 <div className="card p-3 sm:p-4 text-center border-t-[3px] border-t-primary">
                     <p className="text-xs text-text-secondary font-medium">Total Billed</p>
-                    <p className="text-lg font-bold text-text-primary mt-0.5">{formatCurrency(billed)}</p>
+                    <p className="text-lg font-bold text-text-primary mt-0.5"><FlashValue value={billed}>{formatCurrency(billed)}</FlashValue></p>
                 </div>
                 <div className="card p-3 sm:p-4 text-center border-t-[3px] border-t-green-500">
                     <p className="text-xs text-text-secondary font-medium">Collected</p>
-                    <p className="text-lg font-bold text-green-700 mt-0.5">{formatCurrency(collected)}</p>
+                    <p className="text-lg font-bold text-green-700 mt-0.5"><FlashValue value={collected}>{formatCurrency(collected)}</FlashValue></p>
                 </div>
                 <div className={`card p-3 sm:p-4 text-center border-t-[3px] ${outstanding > 0 ? 'border-t-red-500' : 'border-t-gray-300'}`}>
                     <p className="text-xs text-text-secondary font-medium">Outstanding</p>
                     <p className={`text-lg font-bold mt-0.5 ${outstanding > 0 ? 'text-red-700' : 'text-text-secondary'}`}>
-                        {formatCurrency(Math.max(0, outstanding))}
+                        <FlashValue value={Math.max(0, outstanding)} goodWhen="down">{formatCurrency(Math.max(0, outstanding))}</FlashValue>
                     </p>
                 </div>
             </div>

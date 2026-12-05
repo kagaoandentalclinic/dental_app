@@ -15,7 +15,7 @@ export function Section({ title, icon: Icon, children, className = '' }) {
 
 export function Field({ label, required = false, error, children }) {
     return (
-        <div>
+        <div className={error ? 'field-error' : undefined}>
             <label className="form-label">
                 {label}
                 {required && <span className="text-red-700 ml-0.5">*</span>}

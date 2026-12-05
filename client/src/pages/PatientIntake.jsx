@@ -9,6 +9,7 @@ import axios from 'axios';
 import { BasicInfoSection, ContactSection, InsuranceSection, PreferencesSection, Section } from '../features/patient-form/PatientFormFields';
 import { buildPatientPayload, createPatientFormState, validatePatientForm } from '../features/patient-form/utils';
 import DialogOverlay from '../components/DialogOverlay';
+import useRevealErrors from '../components/useRevealErrors';
 
 const API_BASE = import.meta.env.VITE_API_URL || '/api';
 const api = axios.create({ baseURL: API_BASE });
@@ -85,6 +86,7 @@ export default function PatientIntake() {
     const [formStartTime] = useState(() => Date.now());
     const [saving, setSaving] = useState(false);
     const [errors, setErrors] = useState({});
+    const revealErrors = useRevealErrors();
     const [step, setStep] = useState(0);
     const [showBusinessFields, setShowBusinessFields] = useState(false);
     const [form, setForm] = useState(() => createPatientFormState(null, {
@@ -204,6 +206,7 @@ export default function PatientIntake() {
         if (step !== 0) return true;
         const nextErrors = validatePatientForm(form);
         setErrors(nextErrors);
+        revealErrors(nextErrors);
         return Object.keys(nextErrors).length === 0;
     };
 
@@ -218,6 +221,7 @@ export default function PatientIntake() {
         e.preventDefault();
         const nextErrors = validatePatientForm(form);
         setErrors(nextErrors);
+        revealErrors(nextErrors);
 
         if (Object.keys(nextErrors).length > 0) {
             if (nextErrors.last_name || nextErrors.first_name || nextErrors.date_of_birth) {
@@ -250,6 +254,7 @@ export default function PatientIntake() {
                 const mapped = {};
                 apiErrors.forEach(item => { mapped[item.path] = item.msg; });
                 setErrors(mapped);
+                revealErrors(mapped);
             } else {
                 setErrors({ _global: err.response?.data?.error || 'Something went wrong. Please try again.' });
             }

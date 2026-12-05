@@ -15,7 +15,7 @@ export function Section({ title, icon: Icon, children, className = '' }) {
 
 export function Field({ label, required = false, error, children }) {
     return (
-        <div>
+        <div className={error ? 'field-error' : undefined}>
             <label className="form-label">
                 {label}
                 {required && <span className="text-red-700 ml-0.5">*</span>}
@@ -26,7 +26,7 @@ export function Field({ label, required = false, error, children }) {
     );
 }
 
-export function BasicInfoSection({ form, setField, errors = {}, showRecordDate = true, showClinicalNote = false }) {
+export function BasicInfoSection({ form, setField, errors = {}, showRecordDate = true }) {
     return (
         <Section title="Basic Info" icon={User}>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -62,11 +62,6 @@ export function BasicInfoSection({ form, setField, errors = {}, showRecordDate =
                 )}
             </div>
 
-            {showClinicalNote && (
-                <div className="rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-700">
-                    Height and weight now live under Medical History so the patient master record stays lighter.
-                </div>
-            )}
         </Section>
     );
 }
@@ -98,7 +93,6 @@ export function ContactSection({ form, setField, showBusinessFields, setShowBusi
                 <label className="flex items-center justify-between gap-3 cursor-pointer">
                     <div>
                         <p className="text-sm font-medium text-text-primary">Business Contact</p>
-                        <p className="text-xs text-text-secondary">Only fill this out if the clinic needs alternate work details.</p>
                     </div>
                     <input
                         type="checkbox"
@@ -178,7 +172,6 @@ export function InsuranceSection({ form, setField, embedded = false }) {
                 <label className="flex items-center justify-between gap-3 cursor-pointer">
                     <div>
                         <p className="text-sm font-medium text-text-primary">Has insurance or HMO coverage</p>
-                        <p className="text-xs text-text-secondary">Leave this off if the patient pays directly.</p>
                     </div>
                     <input
                         type="checkbox"

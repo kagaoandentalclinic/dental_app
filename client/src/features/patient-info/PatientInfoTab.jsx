@@ -8,11 +8,13 @@ import { printPatientRecord } from '../../utils/print';
 import { createPatientFormState, validatePatientForm } from '../patient-form/utils';
 import { BasicInfoSection, ContactSection, Field, InsuranceSection, Section } from '../patient-form/PatientFormFields';
 import { toLocalDateInput } from '../../utils/helpers';
+import useRevealErrors from '../../components/useRevealErrors';
 
 export default function PatientInfoTab({ detail, patient, onSave }) {
     const toast = useToast();
     const [form, setForm] = useState(() => createPatientFormState(detail));
     const [errors, setErrors] = useState({});
+    const revealErrors = useRevealErrors();
     const [saving, setSaving] = useState({ core: false, contact: false, preferences: false });
     const [savedAt, setSavedAt] = useState(null);
     const { flash: flashSaved, isSaved } = useSavedFlash();
@@ -59,6 +61,7 @@ export default function PatientInfoTab({ detail, patient, onSave }) {
         e.preventDefault();
         const nextErrors = validatePatientForm(form);
         setErrors(nextErrors);
+        revealErrors(nextErrors);
         if (Object.keys(nextErrors).length > 0) return;
 
         setSaving(current => ({ ...current, core: true }));
@@ -129,14 +132,11 @@ export default function PatientInfoTab({ detail, patient, onSave }) {
                     <button type="button" className="btn-secondary" onClick={() => printPatientRecord(printForm, patient)}>
                         Print Record
                     </button>
-                    <div className="rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-700">
-                        Height and weight are now edited in Medical History.
-                    </div>
                 </div>
             </div>
 
             <form onSubmit={handleSaveCore} className="space-y-4">
-                <BasicInfoSection form={form} setField={setField} errors={errors} showRecordDate showClinicalNote />
+                <BasicInfoSection form={form} setField={setField} errors={errors} showRecordDate />
                 <div className="flex justify-end">
                     <button type="submit" className="btn-primary" disabled={saving.core}>
                         <SaveLabel saving={saving.core} saved={isSaved('core')} idle={<><Save className="w-4 h-4" /> Save Basic Info</>} />

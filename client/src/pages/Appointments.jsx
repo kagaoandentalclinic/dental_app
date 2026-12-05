@@ -15,6 +15,7 @@ import { SkeletonBlock } from '../components/Skeletons';
 import useFlashRows from '../components/useFlashRows';
 import { VISIT_TYPES, APPOINTMENT_STATUSES, APPOINTMENT_STATUS_STYLES } from '../utils/constants';
 import { flattenPatientDetail } from '../features/patient-form/utils';
+import useRevealErrors from '../components/useRevealErrors';
 
 // ── Calendar constants ────────────────────────────────────
 const START_HOUR = 8;
@@ -243,6 +244,7 @@ function AppointmentForm({ initial, staff, onSave, onClose }) {
     const toast = useToast();
     const [saving, setSaving] = useState(false);
     const [errors, setErrors] = useState({});
+    const revealErrors = useRevealErrors();
     const [bookedIntervals, setBookedIntervals] = useState([]);
     const [loadingSlots, setLoadingSlots] = useState(false);
 
@@ -299,6 +301,7 @@ function AppointmentForm({ initial, staff, onSave, onClose }) {
         if (!form.time) errs.time = 'Time is required';
         else if (isSlotTaken(form.time)) errs.time = 'This time slot is already booked';
         setErrors(errs);
+        revealErrors(errs);
         return Object.keys(errs).length === 0;
     };
 

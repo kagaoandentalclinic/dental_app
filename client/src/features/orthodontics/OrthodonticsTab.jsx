@@ -10,6 +10,7 @@ import ConfirmDialog from '../../components/ConfirmDialog';
 import SaveLabel from '../../components/SaveLabel';
 import { SkeletonSummaryAndList } from '../../components/Skeletons';
 import useFlashRows from '../../components/useFlashRows';
+import FlashValue from '../../components/FlashValue';
 import EmptyState from '../../components/EmptyState';
 import { printOrthoPaymentReceipt } from '../../utils/print';
 
@@ -380,7 +381,7 @@ export default function OrthodonticsTab({ patient }) {
         <EmptyState
             icon={Smile}
             title="No orthodontic case"
-            message="This patient has no braces or orthodontic treatment on record."
+            message="No braces or orthodontic treatment on record."
             action={
                 <>
                     <button className="btn-primary" onClick={() => setCaseModal(true)}>
@@ -442,14 +443,16 @@ export default function OrthodonticsTab({ patient }) {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
                     {[
-                        { label: 'Total Cost', value: formatCurrency(totalCost), color: 'text-text-primary' },
-                        { label: 'Downpayment', value: formatCurrency(orthoCase.downpayment), color: 'text-primary' },
-                        { label: 'Total Paid', value: formatCurrency(totalPaid), color: 'text-green-700' },
-                        { label: 'Remaining', value: formatCurrency(remaining), color: remaining > 0 ? 'text-red-700' : 'text-green-700' },
+                        { label: 'Total Cost', amount: totalCost, color: 'text-text-primary' },
+                        { label: 'Downpayment', amount: parseFloat(orthoCase.downpayment) || 0, color: 'text-primary' },
+                        { label: 'Total Paid', amount: totalPaid, color: 'text-green-700' },
+                        { label: 'Remaining', amount: remaining, goodWhen: 'down', color: remaining > 0 ? 'text-red-700' : 'text-green-700' },
                     ].map(item => (
                         <div key={item.label} className="bg-bg rounded-xl p-3 text-center">
                             <p className="text-xs text-text-secondary mb-1">{item.label}</p>
-                            <p className={`text-base font-bold ${item.color}`}>{item.value}</p>
+                            <p className={`text-base font-bold ${item.color}`}>
+                                <FlashValue value={item.amount} goodWhen={item.goodWhen}>{formatCurrency(item.amount)}</FlashValue>
+                            </p>
                         </div>
                     ))}
                 </div>
@@ -599,7 +602,7 @@ export default function OrthodonticsTab({ patient }) {
                     <EmptyState
                         icon={Calendar}
                         title="No adjustments yet"
-                        message="Record the first adjustment visit for this orthodontic case."
+                        message=""
                         action={
                             <button className="btn-primary text-sm" onClick={() => setAdjModal('new')}>
                                 <Plus className="w-4 h-4" /> Add Adjustment

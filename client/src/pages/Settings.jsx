@@ -276,7 +276,7 @@ function AccountTab() {
                         </div>
 
                         <p className="text-xs text-slate-500 mt-2">
-                            JPG, PNG or WebP · Max 2 MB · Click on the photo to browse
+                            JPG, PNG or WebP · max 2 MB
                         </p>
                     </div>
                 </div>
@@ -555,7 +555,7 @@ function UserModal({ user, currentAdminId, onClose, onSaved }) {
                                 </button>
                             </div>
                             <p className="mt-1 text-xs text-text-secondary">
-                                Enter a new password only if you want to reset this staff member&apos;s login.
+                                Leave blank to keep the current password.
                             </p>
                         </FieldGroup>
                     )}
@@ -795,8 +795,8 @@ function FormSettingsCard({
                         <p className="font-semibold text-text-primary">{title}</p>
                         <p className="text-sm text-text-secondary mt-0.5">
                             {enabled
-                                ? 'Active — patients with the link can access and submit'
-                                : 'Disabled — patients will see a "Form Unavailable" page'}
+                                ? 'On'
+                                : 'Off — patients see a "Form unavailable" page'}
                         </p>
                     </div>
                     <button type="button" onClick={onToggle} className="shrink-0" title={enabled ? 'Disable' : 'Enable'}>
@@ -821,9 +821,6 @@ function FormSettingsCard({
                             {copied ? <><Check className="w-4 h-4 text-green-700" />Copied</> : <><Copy className="w-4 h-4" />Copy</>}
                         </button>
                     </div>
-                    <p className="text-xs text-text-secondary mt-1">
-                        Share this link with patients. Keep it private — anyone with the link can submit.
-                    </p>
                 </FieldGroup>
 
                 {formUrl && enabled && (
@@ -839,9 +836,6 @@ function FormSettingsCard({
                         </div>
                         <div className="flex-1 space-y-2 w-full">
                             <p className="text-sm font-medium text-text-primary">QR Code</p>
-                            <p className="text-xs text-text-secondary">
-                                Print or display this QR code at the front desk. Patients scan it with their phone camera to open the registration form on their own device — no URL needed.
-                            </p>
                             <button
                                 type="button"
                                 className="btn-secondary text-xs gap-1.5 w-full sm:w-auto"
@@ -879,7 +873,7 @@ function FormSettingsCard({
                         </button>
                     </div>
                     <p className="text-xs text-text-secondary mt-1">
-                        Letters, numbers, hyphens, underscores only. Change anytime to invalidate old links.
+                        Letters, numbers, - and _ only. Changing it stops old links.
                     </p>
                 </FieldGroup>
             </div>
@@ -893,7 +887,7 @@ function FormSettingsCard({
                         placeholder="https://example.com/thank-you" />
                 </FieldGroup>
                 <p className="text-xs text-text-secondary">
-                    If set, patients are redirected here 2.5 seconds after submission. Leave blank to show the built-in thank-you screen.
+                    Leave blank to show the built-in thank-you screen.
                 </p>
             </div>
 
@@ -963,8 +957,7 @@ function KioskCard() {
                     <div>
                         <p className="font-semibold text-text-primary">Clinic iPad / Kiosk</p>
                         <p className="text-sm text-text-secondary mt-0.5">
-                            A dedicated registration form for in-clinic use. No rate limiting — designed for a shared device at the front desk.
-                            Open the kiosk URL on the iPad, then enter the access token once to activate the device. Future visits will skip the setup screen.
+                            Open the kiosk link on the front-desk iPad and enter the access token once.
                         </p>
                     </div>
                 </div>
@@ -992,12 +985,9 @@ function KioskCard() {
                             {copied === 'token' ? <><Check className="w-4 h-4 text-green-700" />Copied</> : <><Copy className="w-4 h-4" />Copy</>}
                         </button>
                     </div>
-                    <p className="text-xs text-text-secondary mt-1">
-                        Keep this token private — it acts as the password for the kiosk device. The token is saved on the device after first entry.
-                    </p>
                 </FieldGroup>
                 <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 pt-1">
-                    <p className="text-xs text-text-secondary">Regenerating invalidates the old token. You will need to re-enter the new token on the kiosk iPad.</p>
+                    <p className="text-xs text-text-secondary">A new token must be entered again on the iPad.</p>
                     <button type="button" className="btn-secondary gap-1.5 shrink-0 w-full sm:w-auto"
                         onClick={regenerate} disabled={regenerating}>
                         <RefreshCw className={`w-4 h-4 ${regenerating ? 'animate-spin' : ''}`} />
@@ -1272,7 +1262,7 @@ function BackupTab() {
                         <div>
                             <p className="font-semibold text-text-primary">Data Backup</p>
                             <p className="text-sm text-text-secondary mt-0.5">
-                                Download a full clinic backup as a compressed `.gz` file when supported, with `.json` fallback for older browsers. Both formats can be restored here.
+                                Download all clinic data as one file.
                             </p>
                         </div>
                     </div>
@@ -1295,7 +1285,7 @@ function BackupTab() {
                         <div>
                             <p className="font-semibold text-text-primary">Restore Backup</p>
                             <p className="text-sm text-text-secondary mt-0.5">
-                                Restore replaces the current clinic data with the contents of the selected backup file, including staff, patients, appointments, forms, and photos.
+                                Replaces all current clinic data with the backup file.
                             </p>
                         </div>
                     </div>
@@ -1331,7 +1321,7 @@ function BackupTab() {
                     <p className="text-xs text-text-secondary">
                         {restoreFile
                             ? `Selected file: ${restoreFile.name}`
-                            : 'Accepted file types: .gz or .json. Compressed gzip backups and plain JSON backups are both supported.'}
+                            : '.gz or .json file'}
                     </p>
                 </div>
             </div>
@@ -1356,14 +1346,14 @@ const FEATURE_OPTIONS = [
     {
         key: 'portalSignup',
         title: 'Patient portal sign-up',
-        on: 'The "Choose Your Access" start page is shown and patients can create their own portal accounts (Register tab and Google sign-up).',
-        off: 'The start page is hidden (the site opens on the staff login) and Register is blocked. Existing portal accounts can still sign in at /portal.',
+        on: 'Patients can create their own portal accounts.',
+        off: 'Site opens on the staff login. Existing accounts can still sign in at /portal.',
     },
     {
         key: 'appointments',
         title: 'Appointment module',
-        on: 'Full appointment calendar, staff booking, dashboard counters and portal booking are available.',
-        off: 'Calendar and booking are hidden and blocked. Requests from the Appointment Request Form still appear under "Appointment Requests".',
+        on: 'Calendar and booking are available.',
+        off: 'Calendar and booking hidden. Form requests still arrive in "Appointment Requests".',
     },
 ];
 
@@ -1388,10 +1378,6 @@ function FeaturesTab() {
 
     return (
         <div className="space-y-4">
-            <p className="text-sm text-text-secondary">
-                Turn optional modules on or off. Changes apply right away for everyone. The New Patient Form,
-                the Appointment Request Form and the kiosk keep working either way.
-            </p>
             {FEATURE_OPTIONS.map(option => {
                 const enabled = flags[option.key] === true;
                 return (

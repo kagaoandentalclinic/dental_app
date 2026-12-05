@@ -4,7 +4,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { CalendarClock, Check, X, Phone, RefreshCw, Inbox } from 'lucide-react';
 import client from '../api/client';
 import { useToast } from '../components/Toast';
-import { useAuth } from '../context/AuthContext';
 import { capitalize, formatDateTime } from '../utils/helpers';
 import SaveLabel from '../components/SaveLabel';
 import { SkeletonCardList } from '../components/Skeletons';
@@ -16,7 +15,6 @@ import ConfirmDialog from '../components/ConfirmDialog';
 // so requests from the public Appointment Request Form can still be handled.
 export default function AppointmentRequests() {
     const toast = useToast();
-    const { admin } = useAuth();
     const [requests, setRequests] = useState([]);
     const [loading, setLoading] = useState(true);
     const [busyId, setBusyId] = useState(null);
@@ -58,12 +56,6 @@ export default function AppointmentRequests() {
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                 <div>
                     <h1 className="text-xl font-bold text-text-primary">Appointment Requests</h1>
-                    <p className="text-sm text-slate-500 mt-0.5">
-                        Requests sent through the online Appointment Request Form.
-                        {admin?.role === 'admin'
-                            ? ' The full appointment calendar can be turned on in Settings → Features.'
-                            : ' The full appointment calendar is currently turned off.'}
-                    </p>
                 </div>
                 <button type="button" className="btn-secondary w-full sm:w-auto" onClick={fetchRequests} disabled={loading}>
                     <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" /> Refresh
@@ -77,7 +69,7 @@ export default function AppointmentRequests() {
                     <EmptyState
                         icon={Inbox}
                         title="No pending requests"
-                        message="New requests from the Appointment Request Form will appear here."
+                        message="New requests will appear here."
                     />
                 </div>
             ) : (

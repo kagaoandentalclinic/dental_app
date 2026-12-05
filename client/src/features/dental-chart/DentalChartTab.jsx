@@ -234,6 +234,19 @@ export default function DentalChartTab({ patient }) {
         }))
         .filter(group => group.teeth.length > 0);
 
+    // Teeth changed but not saved yet: dashed amber outline that pulses gently
+    // until Save (keyframes in index.css). The odontogram draws each tooth as
+    // <g class="teeth-<FDI>">, so the style targets those groups.
+    const unsavedTeeth = Object.keys(changes)
+        .map(Number)
+        .filter(num => UNIVERSAL_TO_FDI[num])
+        .map(num => `.dental-chart-unsaved .Odontogram g.teeth-${UNIVERSAL_TO_FDI[num]}`);
+    const unsavedToothCss = unsavedTeeth.length === 0 ? '' : `
+        ${unsavedTeeth.join(',\n')} { animation: unsaved-pulse 1.6s ease-in-out infinite; }
+        ${unsavedTeeth.map(sel => `${sel} path:first-of-type`).join(',\n')} {
+            stroke: #B76E00 !important; stroke-width: 1.75; stroke-dasharray: 3 2;
+        }`;
+
     const renderTooltip = (payload) => {
         if (!payload) return null;
 
@@ -281,9 +294,7 @@ export default function DentalChartTab({ patient }) {
                     <div>
                         <h2 className="font-semibold text-text-primary">Interactive Dental Chart</h2>
                         <p className="text-xs text-text-secondary">
-                            {isMobile
-                                ? 'Tap any tooth to update its status. Mobile uses a compact layout for easier viewing.'
-                                : 'Click any tooth in the odontogram to update its status.'}
+                            {isMobile ? 'Tap a tooth to update it.' : 'Click a tooth to update it.'}
                         </p>
                     </div>
                     <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
@@ -321,7 +332,8 @@ export default function DentalChartTab({ patient }) {
                     <SkeletonPanel height="h-80" label="Loading dental chart" />
                 ) : (
                     <div className="rounded-xl border border-slate-200 bg-white p-3 sm:p-5 lg:p-6 overflow-x-auto">
-                        <div className="min-w-0 mx-auto w-full">
+                        <div className="dental-chart-unsaved min-w-0 mx-auto w-full">
+                            {unsavedToothCss && <style>{unsavedToothCss}</style>}
                             <div className={`flex justify-between ${isMobile ? 'px-2 pb-3' : 'px-6 pb-2'}`}>
                                 <span className="text-xs font-semibold text-text-secondary  ">Patient's Right</span>
                                 <span className="text-xs font-semibold text-text-secondary  ">Patient's Left</span>
@@ -348,9 +360,11 @@ export default function DentalChartTab({ patient }) {
                                 }}
                                 styles={{ maxWidth: odontogramMaxWidth }}
                             />
-                            <p className="text-xs text-text-secondary mt-3 text-center">
-                                Healthy teeth use the default odontogram outline. Colored teeth indicate saved or unsaved chart conditions.
-                            </p>
+                            {hasChanges && (
+                                <p className="text-xs text-text-secondary mt-3 text-center">
+                                    Dashed amber outline = not saved yet.
+                                </p>
+                            )}
                             <ul className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-2" aria-label="Chart legend">
                                 {TOOTH_STATUSES.filter(s => s.value !== 'healthy').map(s => (
                                     <li key={s.value} className="inline-flex items-center gap-1.5 text-xs text-text-secondary">
@@ -370,7 +384,7 @@ export default function DentalChartTab({ patient }) {
                                     Charted conditions{chartedTeeth.length > 0 ? ` (${chartedTeeth.length})` : ''}
                                 </h4>
                                 {chartedTeeth.length === 0 ? (
-                                    <p className="text-sm text-text-secondary">All teeth are marked healthy. Select a tooth to record a condition.</p>
+                                    <p className="text-sm text-text-secondary">All teeth are healthy.</p>
                                 ) : (
                                     <ul className="flex flex-wrap gap-2">
                                         {chartedTeeth.map(tooth => {
@@ -380,7 +394,7 @@ export default function DentalChartTab({ patient }) {
                                                     <button
                                                         type="button"
                                                         onClick={() => setSelectedTooth({ number: tooth.tooth_number, tooth, isExtra: false })}
-                                                        className="inline-flex items-center gap-2 rounded-md border pl-1 pr-2.5 py-1 text-sm font-medium min-h-[40px] transition-colors"
+                                                        className={`inline-flex items-center gap-2 rounded-md border pl-1 pr-2.5 py-1 text-sm font-medium min-h-[40px] transition-colors ${changes[tooth.tooth_number] ? 'unsaved-chip' : ''}`}
                                                         style={{ backgroundColor: cfg.bg, borderColor: cfg.color, color: cfg.text }}
                                                     >
                                                         <span className="tooth-code" style={{ backgroundColor: cfg.color, color: '#FFFFFF' }} aria-hidden="true">{cfg.code}</span>
@@ -474,7 +488,7 @@ export default function DentalChartTab({ patient }) {
                                         <p className="text-xs text-text-secondary mt-1">{current.surface}</p>
                                     )}
                                     {changes[et.tooth_number] && (
-                                        <span className="absolute top-1.5 left-1.5 w-2 h-2 rounded-full bg-amber-400" />
+                                        <span className="absolute top-1.5 left-1.5 w-2 h-2 rounded-full bg-amber-400 animate-pulse-dot" title="Not saved yet" />
                                     )}
                                 </motion.div>
                             );
@@ -495,7 +509,7 @@ export default function DentalChartTab({ patient }) {
                         </div>
                         <div className="p-5 space-y-4">
                             <p className="text-sm text-text-secondary">
-                                Give this supernumerary tooth a descriptive label, e.g. "Mesiodens", "Upper Right 4th Molar", "Lower Extra Premolar".
+                                Label, e.g. "Mesiodens".
                             </p>
                             <div>
                                 <label className="form-label">Tooth Label <span className="text-red-700">*</span></label>
